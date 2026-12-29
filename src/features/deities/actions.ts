@@ -72,3 +72,31 @@ export async function deleteDeity(formData: FormData) {
   if (error) throw new Error(error.message);
   revalidateDeities();
 }
+
+export async function updateDeity(formData: FormData) {
+  const ctx = await requireSuperAdmin();
+  const supabase = await createSupabaseServerClient();
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+
+  const name_te = String(formData.get("name_te") ?? "").trim() || null;
+  const name_en = String(formData.get("name_en") ?? "").trim() || null;
+  if (!name_te && !name_en) throw new Error("Please enter a deity name.");
+
+  const { error } = await supabase
+    .from("deities")
+    .update({
+      name_te,
+      name_en,
+      description_te: String(formData.get("description_te") ?? "").trim() || null,
+      description_en: String(formData.get("description_en") ?? "").trim() || null,
+      image_key: String(formData.get("image_key") ?? "").trim() || "/images/hanuman.jpg",
+      is_main: formData.get("is_main") === "on",
+      display_order: Number(formData.get("display_order") ?? 0) || 0,
+      status: formData.get("status") === "published" ? "published" : "draft",
+      updated_by: ctx.profile.id,
+    })
+    .eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidateDeities();
+}

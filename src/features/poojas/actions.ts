@@ -96,6 +96,40 @@ export async function deletePooja(formData: FormData) {
   revalidatePoojas();
 }
 
+export async function updatePooja(formData: FormData) {
+  const ctx = await requireSuperAdmin();
+  const supabase = await createSupabaseServerClient();
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+
+  const pooja_name_te = String(formData.get("pooja_name_te") ?? "").trim() || null;
+  const pooja_name_en = String(formData.get("pooja_name_en") ?? "").trim() || null;
+  if (!pooja_name_te && !pooja_name_en) throw new Error("Please enter a pooja name.");
+
+  const kind = formData.get("kind") === "special" ? "special" : "daily";
+  const special_date = String(formData.get("special_date") ?? "").trim() || null;
+  const start_time = String(formData.get("start_time") ?? "").trim() || null;
+  const dayRaw = String(formData.get("weekday") ?? "").trim();
+  const days_of_week = dayRaw !== "" && Number.isInteger(Number(dayRaw)) ? [Number(dayRaw)] : null;
+  const status = formData.get("status") === "published" ? "published" : "draft";
+
+  const { error } = await supabase
+    .from("pooja_schedule")
+    .update({
+      pooja_name_te,
+      pooja_name_en,
+      kind,
+      days_of_week,
+      special_date: kind === "special" ? special_date : null,
+      start_time,
+      status,
+      updated_by: ctx.profile.id,
+    })
+    .eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePoojas();
+}
+
 export async function savePoojaCosts(formData: FormData) {
   const ctx = await requireSuperAdmin();
   const supabase = await createSupabaseServerClient();

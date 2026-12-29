@@ -5,6 +5,7 @@ import {
   createAnnouncement,
   setAnnouncementStatus,
   softDeleteAnnouncement,
+  updateAnnouncement,
 } from "@/features/announcements/actions";
 
 export default async function AdminAnnouncementsPage() {
@@ -129,55 +130,123 @@ export default async function AdminAnnouncementsPage() {
         ) : (
           <ul className="mt-4 divide-y divide-sand">
             {rows.map((row) => (
-              <li key={row.id} className="flex flex-wrap items-start justify-between gap-4 py-4">
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-stone-900">
-                      {row.title_te || row.title_en}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        row.status === "published"
-                          ? "bg-green-100 text-green-800"
-                          : "bg-amber-100 text-amber-800"
-                      }`}
-                    >
-                      {row.status}
-                    </span>
+              <li key={row.id} className="space-y-3 py-4">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-stone-900">
+                        {row.title_te || row.title_en}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                          row.status === "published"
+                            ? "bg-green-100 text-green-800"
+                            : "bg-amber-100 text-amber-800"
+                        }`}
+                      >
+                        {row.status}
+                      </span>
+                    </div>
+                    {row.title_te && row.title_en ? (
+                      <p className="text-sm text-stone-600">{row.title_en}</p>
+                    ) : null}
+                    <p className="mt-1 text-xs text-stone-500">
+                      {row.start_date}
+                      {row.end_date ? ` → ${row.end_date}` : ""}
+                    </p>
                   </div>
-                  {row.title_te && row.title_en ? (
-                    <p className="text-sm text-stone-600">{row.title_en}</p>
-                  ) : null}
-                  <p className="mt-1 text-xs text-stone-500">
-                    {row.start_date}
-                    {row.end_date ? ` → ${row.end_date}` : ""}
-                  </p>
+                  <div className="flex items-center gap-2">
+                    <form action={setAnnouncementStatus}>
+                      <input type="hidden" name="id" value={row.id} />
+                      <input
+                        type="hidden"
+                        name="status"
+                        value={row.status === "published" ? "draft" : "published"}
+                      />
+                      <button
+                        type="submit"
+                        className="rounded-full border border-maroon/30 px-3 py-1 text-xs font-semibold text-maroon hover:bg-sand"
+                      >
+                        {row.status === "published" ? "Unpublish" : "Publish"}
+                      </button>
+                    </form>
+                    <form action={softDeleteAnnouncement}>
+                      <input type="hidden" name="id" value={row.id} />
+                      <button
+                        type="submit"
+                        className="rounded-full border border-red-200 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
+                      >
+                        Delete
+                      </button>
+                    </form>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <form action={setAnnouncementStatus}>
+                <details className="rounded-xl border border-sand bg-ivory px-3 py-2">
+                  <summary className="cursor-pointer text-xs font-semibold text-maroon">
+                    Edit Announcement
+                  </summary>
+                  <form action={updateAnnouncement} className="mt-3 space-y-3">
                     <input type="hidden" name="id" value={row.id} />
-                    <input
-                      type="hidden"
-                      name="status"
-                      value={row.status === "published" ? "draft" : "published"}
+                    <TranslateBar
+                      pairs={[
+                        { enName: "title_en", teName: "title_te" },
+                        { enName: "content_en", teName: "content_te" },
+                      ]}
                     />
-                    <button
-                      type="submit"
-                      className="rounded-full border border-maroon/30 px-3 py-1 text-xs font-semibold text-maroon hover:bg-sand"
-                    >
-                      {row.status === "published" ? "Unpublish" : "Publish"}
-                    </button>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      <input
+                        name="title_te"
+                        defaultValue={row.title_te ?? ""}
+                        placeholder="Title (Telugu)"
+                        className="rounded-lg border border-sand bg-white px-2.5 py-1.5 text-xs"
+                      />
+                      <input
+                        name="title_en"
+                        defaultValue={row.title_en ?? ""}
+                        placeholder="Title (English)"
+                        className="rounded-lg border border-sand bg-white px-2.5 py-1.5 text-xs"
+                      />
+                      <textarea
+                        name="content_te"
+                        rows={2}
+                        defaultValue={row.content_te ?? ""}
+                        placeholder="Details (Telugu)"
+                        className="rounded-lg border border-sand bg-white px-2.5 py-1.5 text-xs"
+                      />
+                      <textarea
+                        name="content_en"
+                        rows={2}
+                        defaultValue={row.content_en ?? ""}
+                        placeholder="Details (English)"
+                        className="rounded-lg border border-sand bg-white px-2.5 py-1.5 text-xs"
+                      />
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <select
+                        name="status"
+                        defaultValue={row.status}
+                        className="rounded-lg border border-sand bg-white px-2.5 py-1.5 text-xs"
+                      >
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                      </select>
+                      <label className="flex items-center gap-1.5 text-xs text-stone-700">
+                        <input
+                          type="checkbox"
+                          name="is_important"
+                          defaultChecked={Boolean(row.is_important)}
+                        />
+                        Pin as important
+                      </label>
+                      <button
+                        type="submit"
+                        className="rounded-full bg-maroon px-4 py-1.5 text-xs font-semibold text-white hover:bg-maroon-dark"
+                      >
+                        Save Changes
+                      </button>
+                    </div>
                   </form>
-                  <form action={softDeleteAnnouncement}>
-                    <input type="hidden" name="id" value={row.id} />
-                    <button
-                      type="submit"
-                      className="rounded-full border border-red-200 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
-                    >
-                      Delete
-                    </button>
-                  </form>
-                </div>
+                </details>
               </li>
             ))}
           </ul>

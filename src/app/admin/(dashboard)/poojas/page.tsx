@@ -8,6 +8,7 @@ import {
   saveOpeningHours,
   savePoojaCosts,
   setPoojaStatus,
+  updatePooja,
 } from "@/features/poojas/actions";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -259,45 +260,104 @@ export default async function AdminPoojasPage() {
           (poojas ?? []).map((p) => (
             <div
               key={p.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5D5C0] bg-white p-4"
+              className="space-y-3 rounded-xl border border-[#E5D5C0] bg-white p-4"
             >
-              <div>
-                <p className="font-semibold text-[#2D1A12]">
-                  {p.pooja_name_te || p.pooja_name_en}
-                  {p.pooja_name_en && p.pooja_name_te ? ` (${p.pooja_name_en})` : ""}
-                </p>
-                <p className="text-xs text-[#6B5A4E]">
-                  {p.kind}
-                  {p.start_time ? ` · ${String(p.start_time).slice(0, 5)}` : ""}
-                  {p.special_date ? ` · ${p.special_date}` : ""}
-                  {` · ${p.status}`}
-                </p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="font-semibold text-[#2D1A12]">
+                    {p.pooja_name_te || p.pooja_name_en}
+                    {p.pooja_name_en && p.pooja_name_te ? ` (${p.pooja_name_en})` : ""}
+                  </p>
+                  <p className="text-xs text-[#6B5A4E]">
+                    {p.kind}
+                    {p.start_time ? ` · ${String(p.start_time).slice(0, 5)}` : ""}
+                    {p.special_date ? ` · ${p.special_date}` : ""}
+                    {` · ${p.status}`}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <form action={setPoojaStatus}>
+                    <input type="hidden" name="id" value={p.id} />
+                    <input
+                      type="hidden"
+                      name="status"
+                      value={p.status === "published" ? "draft" : "published"}
+                    />
+                    <button
+                      type="submit"
+                      className="rounded-lg border border-[#E5D5C0] px-3 py-1.5 text-xs font-semibold text-[#2D1A12] hover:bg-[#FAF6F0]"
+                    >
+                      {p.status === "published" ? "Unpublish" : "Publish"}
+                    </button>
+                  </form>
+                  <form action={deletePooja}>
+                    <input type="hidden" name="id" value={p.id} />
+                    <button
+                      type="submit"
+                      className="rounded-lg border border-[#7A1C1C]/30 px-3 py-1.5 text-xs font-semibold text-[#7A1C1C] hover:bg-[#7A1C1C]/5"
+                    >
+                      Delete
+                    </button>
+                  </form>
+                </div>
               </div>
-              <div className="flex gap-2">
-                <form action={setPoojaStatus}>
+              <details className="rounded-lg border border-[#E5D5C0]/70 bg-[#FAF6F0]/60 px-3 py-2">
+                <summary className="cursor-pointer text-xs font-semibold text-[#7A1C1C]">
+                  Edit Pooja
+                </summary>
+                <form action={updatePooja} className="mt-3 space-y-3">
                   <input type="hidden" name="id" value={p.id} />
-                  <input
-                    type="hidden"
-                    name="status"
-                    value={p.status === "published" ? "draft" : "published"}
-                  />
+                  <TranslateBar pairs={[{ enName: "pooja_name_en", teName: "pooja_name_te" }]} />
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <input
+                      name="pooja_name_te"
+                      defaultValue={p.pooja_name_te ?? ""}
+                      placeholder="Telugu name"
+                      className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs"
+                    />
+                    <input
+                      name="pooja_name_en"
+                      defaultValue={p.pooja_name_en ?? ""}
+                      placeholder="English name"
+                      className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs"
+                    />
+                    <select
+                      name="kind"
+                      defaultValue={p.kind}
+                      className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs"
+                    >
+                      <option value="daily">Daily / Weekly</option>
+                      <option value="special">Special Date</option>
+                    </select>
+                    <input
+                      name="start_time"
+                      type="time"
+                      defaultValue={p.start_time ? String(p.start_time).slice(0, 5) : ""}
+                      className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs"
+                    />
+                    <input
+                      name="special_date"
+                      type="date"
+                      defaultValue={p.special_date ?? ""}
+                      className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs"
+                    />
+                    <select
+                      name="status"
+                      defaultValue={p.status}
+                      className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs"
+                    >
+                      <option value="published">Published</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
                   <button
                     type="submit"
-                    className="rounded-lg border border-[#E5D5C0] px-3 py-1.5 text-xs font-semibold text-[#2D1A12] hover:bg-[#FAF6F0]"
+                    className="rounded-lg bg-[#D9531E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#b84315]"
                   >
-                    {p.status === "published" ? "Unpublish" : "Publish"}
+                    Save Changes
                   </button>
                 </form>
-                <form action={deletePooja}>
-                  <input type="hidden" name="id" value={p.id} />
-                  <button
-                    type="submit"
-                    className="rounded-lg border border-[#7A1C1C]/30 px-3 py-1.5 text-xs font-semibold text-[#7A1C1C] hover:bg-[#7A1C1C]/5"
-                  >
-                    Delete
-                  </button>
-                </form>
-              </div>
+              </details>
             </div>
           ))
         )}

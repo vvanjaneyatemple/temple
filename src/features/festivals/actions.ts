@@ -70,3 +70,36 @@ export async function setFestivalStatus(formData: FormData) {
   revalidatePath("/te/festivals");
   revalidatePath("/en/festivals");
 }
+
+export async function updateFestival(formData: FormData) {
+  const ctx = await requireSuperAdmin();
+  const supabase = await createSupabaseServerClient();
+
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+
+  const name_te = String(formData.get("name_te") ?? "").trim() || null;
+  const name_en = String(formData.get("name_en") ?? "").trim() || null;
+  if (!name_te && !name_en) throw new Error("Please enter a festival name.");
+
+  const { error } = await supabase
+    .from("festivals")
+    .update({
+      name_te,
+      name_en,
+      description_te: String(formData.get("description_te") ?? "").trim() || null,
+      description_en: String(formData.get("description_en") ?? "").trim() || null,
+      status: formData.get("status") === "published" ? "published" : "draft",
+      updated_by: ctx.profile.id,
+    })
+    .eq("id", id);
+
+  if (error) throw new Error(error.message);
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/festivals");
+  revalidatePath("/te");
+  revalidatePath("/en");
+  revalidatePath("/te/festivals");
+  revalidatePath("/en/festivals");
+}

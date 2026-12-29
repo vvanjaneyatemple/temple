@@ -87,3 +87,39 @@ export async function softDeleteAnnouncement(formData: FormData) {
   revalidatePath("/te/announcements");
   revalidatePath("/en/announcements");
 }
+
+export async function updateAnnouncement(formData: FormData) {
+  const ctx = await requireAdmin();
+  const supabase = await createSupabaseServerClient();
+
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+
+  const title_te = String(formData.get("title_te") ?? "").trim() || null;
+  const title_en = String(formData.get("title_en") ?? "").trim() || null;
+  const content_te = String(formData.get("content_te") ?? "").trim() || null;
+  const content_en = String(formData.get("content_en") ?? "").trim() || null;
+  if (!title_te && !title_en) throw new Error("Please enter a title.");
+
+  const { error } = await supabase
+    .from("announcements")
+    .update({
+      title_te,
+      title_en,
+      content_te,
+      content_en,
+      status: formData.get("status") === "published" ? "published" : "draft",
+      is_important: formData.get("is_important") === "on",
+      updated_by: ctx.profile.id,
+    })
+    .eq("id", id);
+
+  if (error) throw new Error(error.message);
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/announcements");
+  revalidatePath("/te");
+  revalidatePath("/en");
+  revalidatePath("/te/announcements");
+  revalidatePath("/en/announcements");
+}
