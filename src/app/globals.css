@@ -29,21 +29,21 @@
 
 /* Compact homepage layout pass (29 Dec 2026): small cards/rows throughout. */
 
-@keyframes announcement-marquee {
+@keyframes announcement-scroll-up {
   0% {
-    transform: translateX(0);
+    transform: translateY(0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translateY(-50%);
   }
 }
 
-.announcement-track {
+.announcement-vertical-track {
   display: flex;
-  width: max-content;
-  animation: announcement-marquee 28s linear infinite;
+  flex-direction: column;
+  animation: announcement-scroll-up 20s linear infinite;
 }
 
-.announcement-track:hover {
+.announcement-vertical-track:hover {
   animation-play-state: paused;
 }
