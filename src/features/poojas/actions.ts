@@ -95,3 +95,50 @@ export async function deletePooja(formData: FormData) {
   if (error) throw new Error(error.message);
   revalidatePoojas();
 }
+
+export async function savePoojaCosts(formData: FormData) {
+  const ctx = await requireSuperAdmin();
+  const supabase = await createSupabaseServerClient();
+
+  const namesTe = formData.getAll("cost_name_te").map((v) => String(v).trim());
+  const namesEn = formData.getAll("cost_name_en").map((v) => String(v).trim());
+  const amounts = formData.getAll("cost_amount").map((v) => Number(v));
+  const notesEn = formData.getAll("cost_note_en").map((v) => String(v).trim());
+
+  const items = namesEn
+    .map((nameEn, i) => ({
+      nameTe: namesTe[i] || nameEn,
+      nameEn: nameEn || namesTe[i],
+      amount: Number.isFinite(amounts[i]) && amounts[i] >= 0 ? amounts[i] : 0,
+      noteEn: notesEn[i] || undefined,
+      noteTe: notesEn[i] || undefined,
+    }))
+    .filter((item) => item.nameEn || item.nameTe);
+
+  const { data: existing } = await supabase
+    .from("site_settings")
+    .select("id")
+    .eq("setting_key", "pooja_seva_costs")
+    .eq("language", "all")
+    .is("deleted_at", null)
+    .maybeSingle();
+
+  if (existing) {
+    const { error } = await supabase
+      .from("site_settings")
+      .update({ setting_value: { items }, is_public: true, updated_by: ctx.profile.id })
+      .eq("id", existing.id);
+    if (error) throw new Error(error.message);
+  } else {
+    const { error } = await supabase.from("site_settings").insert({
+      setting_key: "pooja_seva_costs",
+      language: "all",
+      is_public: true,
+      setting_value: { items },
+      updated_by: ctx.profile.id,
+    });
+    if (error) throw new Error(error.message);
+  }
+
+  revalidatePoojas();
+}

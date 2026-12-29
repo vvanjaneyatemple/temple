@@ -91,6 +91,23 @@ export const MONTHLY_POOJAS: MonthlyPooja[] = [
   },
 ];
 
+export interface PoojaCostItem {
+  nameTe: string;
+  nameEn: string;
+  amount: number;
+  noteTe?: string;
+  noteEn?: string;
+}
+
+export const DEFAULT_POOJA_COSTS: PoojaCostItem[] = [
+  { nameTe: "అర్చన", nameEn: "Archana", amount: 100 },
+  { nameTe: "అభిషేకం", nameEn: "Abhishekam", amount: 200 },
+  { nameTe: "వాహన పూజ", nameEn: "Vahana Pooja", amount: 200 },
+  { nameTe: "సామూహిక సత్యనారాయణ వ్రతం", nameEn: "Saamoohika Satyanarayana Vratam", amount: 500, noteTe: "ప్రతి నెలా పౌర్ణమి", noteEn: "Every month on Pournami" },
+  { nameTe: "గణపతి హోమం", nameEn: "Ganapathi Homam", amount: 500, noteTe: "సంకష్టహర చతుర్థి", noteEn: "Sankatahara Chathurthi" },
+  { nameTe: "విశేష అభిషేకం", nameEn: "Vishesha Abhishekam", amount: 500, noteTe: "పూర్వాభాద్ర నక్షత్రం", noteEn: "Poorvabhadra Nakshatram" },
+];
+
 export interface Deity {
   slug: string;
   name: LocalizedText;

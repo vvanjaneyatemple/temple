@@ -1,9 +1,11 @@
 import { requireSuperAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { DEFAULT_POOJA_COSTS, type PoojaCostItem } from "@/lib/sample-data";
 import {
   createPooja,
   deletePooja,
   saveOpeningHours,
+  savePoojaCosts,
   setPoojaStatus,
 } from "@/features/poojas/actions";
 
@@ -13,7 +15,7 @@ export default async function AdminPoojasPage() {
   await requireSuperAdmin();
   const supabase = await createSupabaseServerClient();
 
-  const [{ data: hours }, { data: poojas }] = await Promise.all([
+  const [{ data: hours }, { data: poojas }, { data: costRow }] = await Promise.all([
     supabase
       .from("weekly_opening_hours")
       .select("*")
@@ -25,7 +27,17 @@ export default async function AdminPoojasPage() {
       .is("deleted_at", null)
       .order("display_order", { ascending: true })
       .order("created_at", { ascending: false }),
+    supabase
+      .from("site_settings")
+      .select("setting_value")
+      .eq("setting_key", "pooja_seva_costs")
+      .eq("language", "all")
+      .is("deleted_at", null)
+      .maybeSingle(),
   ]);
+
+  const savedCosts = (costRow?.setting_value as { items?: PoojaCostItem[] } | null)?.items;
+  const poojaCosts = savedCosts && savedCosts.length > 0 ? savedCosts : DEFAULT_POOJA_COSTS;
 
   const hoursMap = new Map((hours ?? []).map((h) => [h.weekday, h]));
 
@@ -34,9 +46,57 @@ export default async function AdminPoojasPage() {
       <div>
         <h1 className="text-2xl font-bold text-[#7A1C1C]">Pooja Schedule &amp; Timings</h1>
         <p className="mt-1 text-sm text-[#6B5A4E]">
-          Update daily temple opening hours and manage weekly or special poojas.
+          Update daily temple opening hours, seva costs, and weekly or special poojas.
         </p>
       </div>
+
+      {/* Pooja & Seva Cost Table */}
+      <form action={savePoojaCosts} className="space-y-3 rounded-2xl border border-[#E5D5C0] bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-bold text-[#2D1A12]">Pooja &amp; Seva Costs (₹)</h2>
+          <button
+            type="submit"
+            className="rounded-lg bg-[#D9531E] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#b84315]"
+          >
+            Save Costs
+          </button>
+        </div>
+        <div className="space-y-2">
+          {[...poojaCosts, { nameTe: "", nameEn: "", amount: 0, noteEn: "" }].map((item, idx) => (
+            <div
+              key={idx}
+              className="grid gap-2 rounded-xl border border-[#E5D5C0]/70 bg-[#FAF6F0]/50 p-2.5 sm:grid-cols-4"
+            >
+              <input
+                name="cost_name_te"
+                defaultValue={item.nameTe}
+                placeholder="Telugu name"
+                className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs"
+              />
+              <input
+                name="cost_name_en"
+                defaultValue={item.nameEn}
+                placeholder="English name (blank = skip)"
+                className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs"
+              />
+              <input
+                name="cost_note_en"
+                defaultValue={item.noteEn ?? ""}
+                placeholder="Occasion / note (optional)"
+                className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs"
+              />
+              <input
+                name="cost_amount"
+                type="number"
+                min={0}
+                defaultValue={item.amount || ""}
+                placeholder="₹ Amount"
+                className="rounded-lg border border-[#E5D5C0] bg-white px-2.5 py-1.5 text-xs font-semibold"
+              />
+            </div>
+          ))}
+        </div>
+      </form>
 
       {/* Opening Hours */}
       <section className="space-y-3 rounded-2xl border border-[#E5D5C0] bg-white p-5">

@@ -111,73 +111,73 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Timings */}
+      {/* Timings (left) + Announcements scrolling notice board (right pane, top) */}
       <section id="timings" className="scroll-mt-36 bg-ivory py-8">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading title={t.todaysTimings} href={`/${locale}/poojas`} linkLabel={t.viewAll} />
-          <TimingsSection locale={locale} hideTodayHeading />
+          <div className="grid gap-6 lg:grid-cols-3 lg:items-start">
+            <div className="lg:col-span-2">
+              <SectionHeading title={t.todaysTimings} href={`/${locale}/poojas`} linkLabel={t.viewAll} />
+              <TimingsSection locale={locale} hideTodayHeading />
+            </div>
+
+            {/* Right pane: vertical scrolling Announcements */}
+            <aside className="overflow-hidden rounded-2xl border border-sand bg-white shadow-sm">
+              <div className="flex items-center justify-between bg-maroon px-4 py-3 text-white">
+                <span className="inline-flex items-center gap-2 text-sm font-bold">
+                  <Megaphone className="h-4 w-4 text-gold-soft" />
+                  {t.announcements}
+                </span>
+                <Link
+                  href={`/${locale}/announcements`}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-gold-soft hover:text-white"
+                >
+                  {t.viewAll} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className="h-72 overflow-hidden px-4 py-3">
+                <div className="announcement-vertical-track gap-3">
+                  {[...announcements, ...announcements].map((announcement, idx) => (
+                    <Link
+                      key={`${announcement.title.en}-${idx}`}
+                      href={`/${locale}/announcements`}
+                      className="block rounded-xl border border-sand/80 bg-ivory p-3 transition hover:border-gold"
+                    >
+                      <p className="text-sm font-bold text-maroon">{announcement.title[locale]}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-stone-700">
+                        {announcement.body[locale]}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </aside>
+          </div>
         </div>
       </section>
 
-      {/* Festivals (left) + Announcements scrolling notice board (right pane) */}
+      {/* Festivals */}
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-3 lg:items-start">
-          <div className="lg:col-span-2">
-            <SectionHeading
-              title={t.upcomingFestivals}
-              href={`/${locale}/festivals`}
-              linkLabel={t.viewAll}
-            />
-            <ul className="grid gap-x-8 sm:grid-cols-2">
-              {festivals.map((festival) => (
-                <li
-                  key={festival.slug}
-                  className="flex items-start gap-3 border-b border-sand py-3"
-                >
-                  <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  <span className="min-w-0">
-                    <span className="block text-sm font-bold text-stone-900">
-                      {festival.name[locale]}
-                    </span>
-                    <span className="block text-sm text-stone-600">{festival.occasion[locale]}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Right pane: vertical scrolling Announcements */}
-          <aside className="overflow-hidden rounded-2xl border border-sand bg-white shadow-sm">
-            <div className="flex items-center justify-between bg-maroon px-4 py-3 text-white">
-              <span className="inline-flex items-center gap-2 text-sm font-bold">
-                <Megaphone className="h-4 w-4 text-gold-soft" />
-                {t.announcements}
+        <SectionHeading
+          title={t.upcomingFestivals}
+          href={`/${locale}/festivals`}
+          linkLabel={t.viewAll}
+        />
+        <ul className="grid gap-x-10 sm:grid-cols-2">
+          {festivals.map((festival) => (
+            <li
+              key={festival.slug}
+              className="flex items-start gap-3 border-b border-sand py-3"
+            >
+              <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <span className="min-w-0">
+                <span className="block text-sm font-bold text-stone-900">
+                  {festival.name[locale]}
+                </span>
+                <span className="block text-sm text-stone-600">{festival.occasion[locale]}</span>
               </span>
-              <Link
-                href={`/${locale}/announcements`}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-gold-soft hover:text-white"
-              >
-                {t.viewAll} <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-            <div className="h-72 overflow-hidden px-4 py-3">
-              <div className="announcement-vertical-track gap-3">
-                {[...announcements, ...announcements].map((announcement, idx) => (
-                  <Link
-                    key={`${announcement.title.en}-${idx}`}
-                    href={`/${locale}/announcements`}
-                    className="block rounded-xl border border-sand/80 bg-ivory p-3 transition hover:border-gold"
-                  >
-                    <p className="text-sm font-bold text-maroon">{announcement.title[locale]}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-stone-700">
-                      {announcement.body[locale]}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </aside>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Gallery preview — small thumbnails */}
