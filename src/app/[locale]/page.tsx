@@ -69,21 +69,25 @@ export default async function HomePage({
     <>
       {/* Hero — clean split layout with no text over the deity */}
       <section className="bg-maroon-dark text-white">
-        <div className="border-b border-gold/30 bg-black/25">
-          <p className="mx-auto max-w-6xl px-4 py-2.5 text-center font-serif text-[13px] leading-relaxed text-gold-soft sm:px-6 sm:text-sm">
+        <div className="border-b border-gold/50 bg-gradient-to-r from-[#3e0b0b] via-[#6b1818] to-[#3e0b0b] shadow-inner">
+          <p className="mx-auto max-w-6xl px-4 py-3 text-center font-serif text-base font-semibold leading-relaxed tracking-wide text-[#FDE68A] drop-shadow-sm sm:px-6 sm:text-lg">
             {locale === "te" ? (
               <>
+                <span className="mr-2 text-gold-soft">✦</span>
                 మనోజవం మారుతతుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్ ।
                 <br className="sm:hidden" />{" "}
                 <span className="sm:ml-1">వాతాత్మజం వానరయూథముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే ॥</span>
+                <span className="ml-2 text-gold-soft">✦</span>
               </>
             ) : (
               <>
                 <span className="block">
+                  <span className="mr-2 text-gold-soft">✦</span>
                   मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम् ।
                   वातात्मजं वानरयूथमुख्यं श्रीरामदूतं शरणं प्रपद्ये ॥
+                  <span className="ml-2 text-gold-soft">✦</span>
                 </span>
-                <span className="mt-0.5 block text-xs font-normal italic text-white/75 sm:text-[13px]">
+                <span className="mt-1 block text-xs font-normal italic text-amber-100/90 sm:text-sm">
                   Manojavam Marutatulyavegam Jitendriyam Buddhimatam Varishtham |
                   Vatatmajam Vanarayuthamukhyam Sriramadutam Sharanam Prapadye ||
                 </span>
@@ -93,10 +97,7 @@ export default async function HomePage({
         </div>
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:py-12">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
-              {t.heroSubtitle}
-            </p>
-            <h1 className="mt-2 font-serif text-3xl font-bold leading-tight sm:text-4xl">
+            <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">
               {TEMPLE.name[locale]}
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
