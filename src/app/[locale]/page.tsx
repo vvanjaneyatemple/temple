@@ -15,8 +15,14 @@ import {
 import { notFound } from "next/navigation";
 import { isLocale, ui, type Locale } from "@/lib/i18n";
 import { DEITIES, TEMPLE } from "@/lib/sample-data";
-import { getPublicAnnouncements, getPublicFestivals } from "@/lib/queries/public";
+import {
+  getPublicAnnouncements,
+  getPublicFestivals,
+  getPublicLiveStatus,
+  getPublicVideos,
+} from "@/lib/queries/public";
 import { DonationSection } from "@/components/donation-section";
+import { YoutubeEmbed } from "@/components/youtube-embed";
 import { TimingsSection } from "@/components/timings-section";
 
 function SectionHeading({
@@ -55,10 +61,13 @@ export default async function HomePage({
   if (!isLocale(rawLocale)) notFound();
   const locale: Locale = rawLocale;
   const t = ui[locale];
-  const [announcements, festivals] = await Promise.all([
+  const [announcements, festivals, videos, live] = await Promise.all([
     getPublicAnnouncements(),
     getPublicFestivals(),
+    getPublicVideos(),
+    getPublicLiveStatus(),
   ]);
+  const featuredVideo = videos.find((video) => video.isFeatured) ?? videos[0];
 
   return (
     <>
@@ -234,26 +243,68 @@ export default async function HomePage({
       {/* Videos + live */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <SectionHeading title={t.videosTitle} href={`/${locale}/videos`} linkLabel={t.viewAll} />
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2">
           <article className="rounded-2xl border border-sand bg-white p-6 shadow-sm">
-            <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-maroon">
+            <h3 className="flex flex-wrap items-center gap-2 font-serif text-xl font-bold text-maroon">
               <Radio className="h-5 w-5 text-red-600" /> {t.liveDarshan}
+              {live.effectivelyLive ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-0.5 text-[11px] font-bold uppercase text-white">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+                  Live
+                </span>
+              ) : null}
             </h3>
-            <p className="mt-3 leading-relaxed text-stone-600">{t.noLive}</p>
+            {live.effectivelyLive && live.videoId ? (
+              <div className="mt-4">
+                <YoutubeEmbed
+                  videoId={live.videoId}
+                  type="video"
+                  thumbnailUrl={`https://i.ytimg.com/vi/${live.videoId}/hqdefault.jpg`}
+                  title={t.liveDarshan}
+                />
+              </div>
+            ) : (
+              <>
+                <p className="mt-3 leading-relaxed text-stone-600">{t.noLive}</p>
+                <a
+                  href={TEMPLE.youtubeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-maroon px-5 py-2.5 font-semibold text-white transition hover:bg-maroon-dark"
+                >
+                  <PlayCircle className="h-4 w-4" /> {t.watchChannel}
+                </a>
+              </>
+            )}
           </article>
+
           <article className="rounded-2xl border border-sand bg-white p-6 shadow-sm">
             <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-maroon">
               <PlayCircle className="h-5 w-5 text-gold" /> {t.videosTitle}
             </h3>
-            <p className="mt-3 leading-relaxed text-stone-600">{t.noVideos}</p>
-            <a
-              href={TEMPLE.youtubeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-maroon px-5 py-2.5 font-semibold text-white transition hover:bg-maroon-dark"
-            >
-              <PlayCircle className="h-4 w-4" /> {t.watchChannel}
-            </a>
+            {featuredVideo ? (
+              <div className="mt-4">
+                <YoutubeEmbed
+                  videoId={featuredVideo.videoId}
+                  type={featuredVideo.type}
+                  thumbnailUrl={featuredVideo.thumbnailUrl}
+                  title={featuredVideo.title[locale]}
+                />
+                <p className="mt-2 font-semibold text-stone-900">{featuredVideo.title[locale]}</p>
+              </div>
+            ) : (
+              <>
+                <p className="mt-3 leading-relaxed text-stone-600">{t.noVideos}</p>
+                <a
+                  href={TEMPLE.youtubeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-maroon px-5 py-2.5 font-semibold text-white transition hover:bg-maroon-dark"
+                >
+                  <PlayCircle className="h-4 w-4" /> {t.watchChannel}
+                </a>
+              </>
+            )}
           </article>
         </div>
       </section>

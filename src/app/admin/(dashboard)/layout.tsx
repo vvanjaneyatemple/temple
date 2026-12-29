@@ -5,6 +5,7 @@ import {
   HeartHandshake,
   LayoutDashboard,
   Megaphone,
+  PlayCircle,
   ScrollText,
 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth/require-admin";
@@ -14,7 +15,6 @@ const UPCOMING_MODULES = [
   "Deities",
   "Pooja Schedule",
   "Photo Gallery",
-  "YouTube Videos",
   "Contact Information",
   "Admin Users",
 ];
@@ -51,6 +51,12 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
               className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
             >
               <Megaphone className="h-4 w-4" /> Announcements
+            </Link>
+            <Link
+              href="/admin/videos"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+            >
+              <PlayCircle className="h-4 w-4" /> Videos & Live
             </Link>
             {isSuper ? (
               <>

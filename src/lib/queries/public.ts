@@ -5,6 +5,7 @@ import {
   FESTIVALS,
   type Announcement,
   type Festival,
+  type LocalizedText,
 } from "@/lib/sample-data";
 
 export async function getPublicAnnouncements(): Promise<Announcement[]> {
@@ -89,5 +90,85 @@ export async function getPublicDonation() {
     };
   } catch {
     return DONATION;
+  }
+}
+
+export interface PublicVideo {
+  id: string;
+  title: LocalizedText;
+  videoId: string;
+  type: "video" | "playlist";
+  thumbnailUrl: string | null;
+  isFeatured: boolean;
+}
+
+export interface PublicLiveStatus {
+  isLive: boolean;
+  videoId: string | null;
+  overrideMode: "auto" | "on" | "off";
+  effectivelyLive: boolean;
+}
+
+export async function getPublicVideos(): Promise<PublicVideo[]> {
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("youtube_videos")
+      .select("id, youtube_video_id, title_te, title_en, video_type, thumbnail_url, is_featured")
+      .eq("status", "published")
+      .is("deleted_at", null)
+      .order("is_featured", { ascending: false })
+      .order("display_order", { ascending: true })
+      .order("created_at", { ascending: false })
+      .limit(24);
+
+    if (error || !data) return [];
+
+    return data.map((row) => ({
+      id: row.id,
+      title: {
+        te: row.title_te || row.title_en || "",
+        en: row.title_en || row.title_te || "",
+      },
+      videoId: row.youtube_video_id,
+      type: row.video_type === "playlist" ? "playlist" : "video",
+      thumbnailUrl: row.thumbnail_url,
+      isFeatured: Boolean(row.is_featured),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function getPublicLiveStatus(): Promise<PublicLiveStatus> {
+  const fallback: PublicLiveStatus = {
+    isLive: false,
+    videoId: null,
+    overrideMode: "auto",
+    effectivelyLive: false,
+  };
+
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("live_status")
+      .select("is_live, youtube_video_id, override_mode")
+      .eq("id", 1)
+      .maybeSingle();
+
+    if (error || !data) return fallback;
+
+    const overrideMode = (["auto", "on", "off"] as const).includes(data.override_mode as "auto")
+      ? (data.override_mode as "auto" | "on" | "off")
+      : "auto";
+
+    return {
+      isLive: Boolean(data.is_live),
+      videoId: data.youtube_video_id,
+      overrideMode,
+      effectivelyLive: overrideMode === "on" || (overrideMode === "auto" && Boolean(data.is_live)),
+    };
+  } catch {
+    return fallback;
   }
 }
