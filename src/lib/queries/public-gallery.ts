@@ -1,4 +1,4 @@
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { galleryPublicUrl } from "@/lib/storage";
 import type { LocalizedText } from "@/lib/sample-data";
 
@@ -40,7 +40,7 @@ export interface PublicGalleryAlbumDetail {
 
 export async function getPublicGalleryCategories(): Promise<PublicGalleryCategory[]> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     const { data, error } = await supabase
       .from("gallery_categories")
       .select("id, slug, name_te, name_en")
@@ -62,7 +62,7 @@ export async function getPublicGalleryAlbums(
   categorySlug?: string | null,
 ): Promise<PublicGalleryAlbum[]> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
 
     let categoryId: string | null = null;
     if (categorySlug) {
@@ -146,7 +146,7 @@ export async function getPublicGalleryAlbum(
   search?: string | null,
 ): Promise<PublicGalleryAlbumDetail | null> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     const { data: row, error } = await supabase
       .from("gallery_albums")
       .select(

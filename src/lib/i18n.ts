@@ -27,7 +27,7 @@ const te = {
   heroSubtitle: "వైదేహీనగర్, వనస్థలిపురం, హైదరాబాద్",
   welcomeTitle: "మీకు స్వాగతం",
   welcomeText:
-    "శ్రీ వీరాంజనేయ స్వామి దేవాలయానికి స్వాగతం. దర్శన సమయాలు, పూజలు, పండుగలు మరియు ప్రకటనల వివరాలు ఇక్కడ చూడండి.",
+    "వైదేహీనగర్ శ్రీ వీరాంజనేయ స్వామి దేవాలయానికి స్వాగతం.",
   todaysTimings: "ఈరోజు దర్శన సమయాలు",
   openNow: "ఆలయం తెరిచి ఉంది",
   closedNow: "ఆలయం మూసివేయబడింది",
@@ -104,7 +104,7 @@ const en: typeof te = {
   heroSubtitle: "Vaidehinagar, Vanasthalipuram, Hyderabad",
   welcomeTitle: "Welcome",
   welcomeText:
-    "Welcome to Sri Veeranjaneya Swamy Devalayam. Find darshan timings, poojas, festivals and announcements here.",
+    "Welcome to Vaidehinagar Sri Veeranjaneya Swamy Devalayam.",
   todaysTimings: "Today's Darshan Timings",
   openNow: "Temple is open now",
   closedNow: "Temple is closed now",

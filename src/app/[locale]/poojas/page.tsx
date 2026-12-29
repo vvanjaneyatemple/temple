@@ -1,13 +1,15 @@
 import { notFound } from "next/navigation";
 import { isLocale, ui, type Locale } from "@/lib/i18n";
 import { DEFAULT_POOJA_COSTS, type PoojaCostItem } from "@/lib/sample-data";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { PageContainer, PageHeader } from "@/components/page-shell";
 import { TimingsSection } from "@/components/timings-section";
 
+export const revalidate = 300;
+
 async function getPoojaCosts(): Promise<PoojaCostItem[]> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     const { data } = await supabase
       .from("site_settings")
       .select("setting_value")

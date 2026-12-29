@@ -21,6 +21,8 @@ import { DonationSection } from "@/components/donation-section";
 import { YoutubeEmbed } from "@/components/youtube-embed";
 import { TimingsSection } from "@/components/timings-section";
 
+export const revalidate = 300;
+
 function SectionHeading({
   title,
   href,

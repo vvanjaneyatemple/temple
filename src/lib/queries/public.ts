@@ -1,4 +1,4 @@
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
 import {
   ANNOUNCEMENTS,
   DONATION,
@@ -10,7 +10,7 @@ import {
 
 export async function getPublicAnnouncements(): Promise<Announcement[]> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     const { data, error } = await supabase
       .from("announcements")
       .select("title_te, title_en, content_te, content_en")
@@ -39,7 +39,7 @@ export async function getPublicAnnouncements(): Promise<Announcement[]> {
 
 export async function getPublicFestivals(): Promise<Festival[]> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     const { data, error } = await supabase
       .from("festivals")
       .select("slug, name_te, name_en, description_te, description_en")
@@ -67,7 +67,7 @@ export async function getPublicFestivals(): Promise<Festival[]> {
 
 export async function getPublicDonation() {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     const { data, error } = await supabase
       .from("donation_details")
       .select("upi_id, account_holder, bank_name, branch, account_number, ifsc")
@@ -111,7 +111,7 @@ export interface PublicLiveStatus {
 
 export async function getPublicVideos(): Promise<PublicVideo[]> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     const { data, error } = await supabase
       .from("youtube_videos")
       .select("id, youtube_video_id, title_te, title_en, video_type, thumbnail_url, is_featured")
@@ -149,7 +149,7 @@ export async function getPublicLiveStatus(): Promise<PublicLiveStatus> {
   };
 
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     const { data, error } = await supabase
       .from("live_status")
       .select("is_live, youtube_video_id, override_mode")
