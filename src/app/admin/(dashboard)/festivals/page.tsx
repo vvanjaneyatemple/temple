@@ -1,5 +1,6 @@
 import { requireSuperAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { TranslateBar } from "@/components/admin/translate-bar";
 import { createFestival, setFestivalStatus } from "@/features/festivals/actions";
 
 export default async function AdminFestivalsPage() {
@@ -27,6 +28,12 @@ export default async function AdminFestivalsPage() {
         className="space-y-4 rounded-2xl border border-sand bg-white p-6 shadow-sm"
       >
         <h2 className="font-serif text-xl font-bold text-maroon">Add Festival</h2>
+        <TranslateBar
+          pairs={[
+            { enName: "name_en", teName: "name_te" },
+            { enName: "description_en", teName: "description_te" },
+          ]}
+        />
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <label className="block text-sm font-medium text-stone-700">Name (Telugu)</label>

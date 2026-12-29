@@ -1,5 +1,6 @@
 import { requireSuperAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { TranslateBar } from "@/components/admin/translate-bar";
 import { createDeity, deleteDeity, setDeityStatus } from "@/features/deities/actions";
 
 export default async function AdminDeitiesPage() {
@@ -25,6 +26,12 @@ export default async function AdminDeitiesPage() {
 
       <form action={createDeity} className="space-y-4 rounded-2xl border border-[#E5D5C0] bg-white p-5">
         <h2 className="text-base font-bold text-[#2D1A12]">Add Deity</h2>
+        <TranslateBar
+          pairs={[
+            { enName: "name_en", teName: "name_te" },
+            { enName: "description_en", teName: "description_te" },
+          ]}
+        />
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wide text-[#6B5A4E]">

@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { TranslateBar } from "@/components/admin/translate-bar";
 import {
   createAnnouncement,
   setAnnouncementStatus,
@@ -33,6 +34,12 @@ export default async function AdminAnnouncementsPage() {
         className="space-y-4 rounded-2xl border border-sand bg-white p-6 shadow-sm"
       >
         <h2 className="font-serif text-xl font-bold text-maroon">Add Announcement</h2>
+        <TranslateBar
+          pairs={[
+            { enName: "title_en", teName: "title_te" },
+            { enName: "content_en", teName: "content_te" },
+          ]}
+        />
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <label className="block text-sm font-medium text-stone-700">Title (Telugu)</label>

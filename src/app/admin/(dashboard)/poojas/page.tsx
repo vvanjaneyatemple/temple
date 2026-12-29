@@ -1,5 +1,6 @@
 import { requireSuperAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { TranslateBar } from "@/components/admin/translate-bar";
 import { DEFAULT_POOJA_COSTS, type PoojaCostItem } from "@/lib/sample-data";
 import {
   createPooja,
@@ -152,6 +153,7 @@ export default async function AdminPoojasPage() {
       {/* Add Pooja */}
       <form action={createPooja} className="space-y-4 rounded-2xl border border-[#E5D5C0] bg-white p-5">
         <h2 className="text-base font-bold text-[#2D1A12]">Add Pooja</h2>
+        <TranslateBar pairs={[{ enName: "pooja_name_en", teName: "pooja_name_te" }]} />
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wide text-[#6B5A4E]">
