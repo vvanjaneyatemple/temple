@@ -53,6 +53,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li><Link className="hover:text-white" href={`/${locale}/festivals`}>{t.navFestivals}</Link></li>
             <li><Link className="hover:text-white" href={`/${locale}/gallery`}>{t.navGallery}</Link></li>
             <li><Link className="hover:text-white" href={`/${locale}/donations`}>{t.navDonations}</Link></li>
+            <li>
+              <Link className="text-gold-soft hover:text-white" href={`/${locale}/hanuman-chalisa`}>
+                {locale === "te" ? "హనుమాన్ చాలీసా" : "Hanuman Chalisa"}
+              </Link>
+            </li>
           </ul>
           <p className="mt-4">
             <a

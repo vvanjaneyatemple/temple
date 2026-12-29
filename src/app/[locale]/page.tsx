@@ -69,6 +69,28 @@ export default async function HomePage({
     <>
       {/* Hero — clean split layout with no text over the deity */}
       <section className="bg-maroon-dark text-white">
+        <div className="border-b border-gold/30 bg-black/25">
+          <p className="mx-auto max-w-6xl px-4 py-2.5 text-center font-serif text-[13px] leading-relaxed text-gold-soft sm:px-6 sm:text-sm">
+            {locale === "te" ? (
+              <>
+                మనోజవం మారుతతుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్ ।
+                <br className="sm:hidden" />{" "}
+                <span className="sm:ml-1">వాతాత్మజం వానరయూథముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే ॥</span>
+              </>
+            ) : (
+              <>
+                <span className="block">
+                  मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम् ।
+                  वातात्मजं वानरयूथमुख्यं श्रीरामदूतं शरणं प्रपद्ये ॥
+                </span>
+                <span className="mt-0.5 block text-xs font-normal italic text-white/75 sm:text-[13px]">
+                  Manojavam Marutatulyavegam Jitendriyam Buddhimatam Varishtham |
+                  Vatatmajam Vanarayuthamukhyam Sriramadutam Sharanam Prapadye ||
+                </span>
+              </>
+            )}
+          </p>
+        </div>
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:py-12">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
@@ -92,6 +114,12 @@ export default async function HomePage({
                 className="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold ring-1 ring-white/50 transition hover:bg-white/20"
               >
                 {t.navGallery}
+              </Link>
+              <Link
+                href={`/${locale}/hanuman-chalisa`}
+                className="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-gold-soft ring-1 ring-gold/60 transition hover:bg-white/20"
+              >
+                {locale === "te" ? "హనుమాన్ చాలీసా" : "Hanuman Chalisa"}
               </Link>
             </div>
           </div>

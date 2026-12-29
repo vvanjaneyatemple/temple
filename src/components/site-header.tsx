@@ -36,7 +36,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-gold/40 bg-ivory/95 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6">
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
@@ -47,13 +47,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
 
-        <nav className="hidden lg:block" aria-label="Main">
-          <ul className="flex flex-wrap items-center gap-x-0.5">
+        <nav className="hidden min-w-0 lg:block" aria-label="Main">
+          <ul className="flex flex-nowrap items-center gap-0.5">
             {NAV_KEYS.map(([key, slug]) => (
-              <li key={key}>
+              <li key={key} className="shrink-0">
                 <Link
                   href={slug ? `/${locale}/${slug}` : `/${locale}`}
-                  className="block rounded-lg px-2.5 py-1.5 text-sm font-medium text-stone-800 transition hover:bg-sand/70 hover:text-maroon"
+                  className="block whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium text-stone-800 transition hover:bg-sand/70 hover:text-maroon"
                 >
                   {t[key]}
                 </Link>
