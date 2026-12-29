@@ -14,12 +14,8 @@ import {
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { isLocale, ui, type Locale } from "@/lib/i18n";
-import {
-  ANNOUNCEMENTS,
-  DEITIES,
-  FESTIVALS,
-  TEMPLE,
-} from "@/lib/sample-data";
+import { DEITIES, TEMPLE } from "@/lib/sample-data";
+import { getPublicAnnouncements, getPublicFestivals } from "@/lib/queries/public";
 import { DonationSection } from "@/components/donation-section";
 import { TimingsSection } from "@/components/timings-section";
 
@@ -59,6 +55,10 @@ export default async function HomePage({
   if (!isLocale(rawLocale)) notFound();
   const locale: Locale = rawLocale;
   const t = ui[locale];
+  const [announcements, festivals] = await Promise.all([
+    getPublicAnnouncements(),
+    getPublicFestivals(),
+  ]);
 
   return (
     <>
@@ -120,7 +120,7 @@ export default async function HomePage({
           linkLabel={t.viewAll}
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FESTIVALS.map((festival) => (
+          {festivals.map((festival) => (
             <article
               key={festival.slug}
               className="rounded-2xl border border-sand bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow"
@@ -146,7 +146,7 @@ export default async function HomePage({
             linkLabel={t.viewAll}
           />
           <div className="grid gap-4 md:grid-cols-2">
-            {ANNOUNCEMENTS.map((announcement) => (
+            {announcements.map((announcement) => (
               <article
                 key={announcement.title.en}
                 className="rounded-2xl border border-sand bg-white p-6 shadow-sm"

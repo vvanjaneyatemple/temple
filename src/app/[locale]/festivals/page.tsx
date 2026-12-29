@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { CalendarDays, Camera, PlayCircle } from "lucide-react";
 import { isLocale, ui, type Locale } from "@/lib/i18n";
-import { FESTIVALS } from "@/lib/sample-data";
+import { getPublicFestivals } from "@/lib/queries/public";
 import { PageContainer, PageHeader } from "@/components/page-shell";
 
 export default async function FestivalsPage({
@@ -13,13 +13,14 @@ export default async function FestivalsPage({
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
   const t = ui[locale];
+  const festivals = await getPublicFestivals();
 
   return (
     <>
       <PageHeader title={t.navFestivals} subtitle={t.adminDatesNote} />
       <PageContainer>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FESTIVALS.map((festival) => (
+          {festivals.map((festival) => (
             <article
               key={festival.slug}
               className="rounded-2xl border border-sand bg-white p-5 shadow-sm"

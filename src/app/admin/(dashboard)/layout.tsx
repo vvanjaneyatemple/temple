@@ -1,24 +1,27 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { LayoutDashboard } from "lucide-react";
+import {
+  CalendarDays,
+  HeartHandshake,
+  LayoutDashboard,
+  Megaphone,
+  ScrollText,
+} from "lucide-react";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { SignOutButton } from "@/components/admin/sign-out-button";
 
-const MODULES = [
-  "Announcements",
-  "Festivals & Events",
+const UPCOMING_MODULES = [
   "Deities",
   "Pooja Schedule",
   "Photo Gallery",
   "YouTube Videos",
-  "Donation Details",
   "Contact Information",
   "Admin Users",
-  "Audit Logs",
 ];
 
 export default async function AdminDashboardLayout({ children }: { children: ReactNode }) {
   const ctx = await requireAdmin();
+  const isSuper = ctx.profile.role === "super_admin";
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
@@ -29,34 +32,63 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
           <p className="mt-2">
             <span
               className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
-                ctx.profile.role === "super_admin"
-                  ? "bg-maroon text-white"
-                  : "bg-sand text-maroon"
+                isSuper ? "bg-maroon text-white" : "bg-sand text-maroon"
               }`}
             >
-              {ctx.profile.role === "super_admin" ? "Super Admin" : "Content Admin"}
+              {isSuper ? "Super Admin" : "Content Admin"}
             </span>
           </p>
 
           <nav aria-label="Admin" className="mt-5 space-y-1">
             <Link
               href="/admin"
-              className="flex items-center gap-2 rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-maroon"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
             >
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </Link>
-            {MODULES.map((moduleName) => (
-              <span
-                key={moduleName}
-                className="flex cursor-not-allowed items-center justify-between rounded-lg px-3 py-2 text-sm text-stone-400"
-                aria-disabled="true"
-              >
-                {moduleName}
-                <span className="rounded-full bg-cream px-2 py-0.5 text-[10px] font-semibold text-stone-400 ring-1 ring-sand">
-                  Soon
+            <Link
+              href="/admin/announcements"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+            >
+              <Megaphone className="h-4 w-4" /> Announcements
+            </Link>
+            {isSuper ? (
+              <>
+                <Link
+                  href="/admin/festivals"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+                >
+                  <CalendarDays className="h-4 w-4" /> Festivals
+                </Link>
+                <Link
+                  href="/admin/donations"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+                >
+                  <HeartHandshake className="h-4 w-4" /> Donation Details
+                </Link>
+                <Link
+                  href="/admin/audit-logs"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+                >
+                  <ScrollText className="h-4 w-4" /> Audit Logs
+                </Link>
+              </>
+            ) : null}
+
+            <div className="pt-2">
+              {UPCOMING_MODULES.map((moduleName) => (
+                <span
+                  key={moduleName}
+                  className="flex cursor-not-allowed items-center justify-between rounded-lg px-3 py-2 text-sm text-stone-400"
+                  aria-disabled="true"
+                >
+                  {moduleName}
+                  <span className="rounded-full bg-cream px-2 py-0.5 text-[10px] font-semibold text-stone-400 ring-1 ring-sand">
+                    Soon
+                  </span>
                 </span>
-              </span>
-            ))}
+              ))}
+            </div>
           </nav>
 
           <div className="mt-5 border-t border-sand pt-4">

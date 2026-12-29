@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Megaphone } from "lucide-react";
 import { isLocale, ui, type Locale } from "@/lib/i18n";
-import { ANNOUNCEMENTS } from "@/lib/sample-data";
+import { getPublicAnnouncements } from "@/lib/queries/public";
 import { PageContainer, PageHeader } from "@/components/page-shell";
 
 export default async function AnnouncementsPage({
@@ -13,13 +13,14 @@ export default async function AnnouncementsPage({
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
   const t = ui[locale];
+  const announcements = await getPublicAnnouncements();
 
   return (
     <>
       <PageHeader title={t.navAnnouncements} />
       <PageContainer>
         <div className="grid max-w-4xl gap-4">
-          {ANNOUNCEMENTS.map((announcement) => (
+          {announcements.map((announcement) => (
             <article
               key={announcement.title.en}
               className="rounded-2xl border border-sand bg-white p-6 shadow-sm"

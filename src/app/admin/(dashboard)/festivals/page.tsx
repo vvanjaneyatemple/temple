@@ -1,0 +1,117 @@
+import { requireSuperAdmin } from "@/lib/auth/require-admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createFestival, setFestivalStatus } from "@/features/festivals/actions";
+
+export default async function AdminFestivalsPage() {
+  await requireSuperAdmin();
+  const supabase = await createSupabaseServerClient();
+
+  const { data: rows } = await supabase
+    .from("festivals")
+    .select("id, slug, name_te, name_en, description_te, description_en, status")
+    .is("deleted_at", null)
+    .order("created_at", { ascending: true });
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="font-serif text-3xl font-bold text-maroon">Festivals</h1>
+        <p className="mt-1 text-sm text-stone-600">
+          Add or publish yearly festivals. Until you add rows here, the website shows your
+          8 committee-supplied festivals by default.
+        </p>
+      </div>
+
+      <form
+        action={createFestival}
+        className="space-y-4 rounded-2xl border border-sand bg-white p-6 shadow-sm"
+      >
+        <h2 className="font-serif text-xl font-bold text-maroon">Add Festival</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <label className="block text-sm font-medium text-stone-700">Name (Telugu)</label>
+            <input
+              name="name_te"
+              className="mt-1 w-full rounded-xl border border-sand bg-cream px-3.5 py-2 text-sm text-stone-900"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-stone-700">Name (English)</label>
+            <input
+              name="name_en"
+              className="mt-1 w-full rounded-xl border border-sand bg-cream px-3.5 py-2 text-sm text-stone-900"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-stone-700">Occasion / Description (Telugu)</label>
+            <textarea
+              name="description_te"
+              rows={2}
+              className="mt-1 w-full rounded-xl border border-sand bg-cream px-3.5 py-2 text-sm text-stone-900"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-stone-700">Occasion / Description (English)</label>
+            <textarea
+              name="description_en"
+              rows={2}
+              className="mt-1 w-full rounded-xl border border-sand bg-cream px-3.5 py-2 text-sm text-stone-900"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <select
+            name="status"
+            defaultValue="published"
+            className="rounded-xl border border-sand bg-cream px-3.5 py-2 text-sm text-stone-900"
+          >
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+          <button
+            type="submit"
+            className="rounded-full bg-maroon px-6 py-2 text-sm font-semibold text-white transition hover:bg-maroon-dark"
+          >
+            Save Festival
+          </button>
+        </div>
+      </form>
+
+      <section className="rounded-2xl border border-sand bg-white p-6 shadow-sm">
+        <h2 className="font-serif text-xl font-bold text-maroon">Saved Festivals</h2>
+        {!rows || rows.length === 0 ? (
+          <p className="mt-3 text-sm text-stone-500">No festivals saved in the database yet.</p>
+        ) : (
+          <ul className="mt-4 divide-y divide-sand">
+            {rows.map((row) => (
+              <li key={row.id} className="flex flex-wrap items-center justify-between gap-4 py-3.5">
+                <div>
+                  <p className="font-semibold text-stone-900">
+                    {row.name_te || row.name_en}
+                    {row.name_te && row.name_en ? ` — ${row.name_en}` : ""}
+                  </p>
+                  <p className="text-sm text-stone-600">{row.description_te || row.description_en}</p>
+                </div>
+                <form action={setFestivalStatus}>
+                  <input type="hidden" name="id" value={row.id} />
+                  <input
+                    type="hidden"
+                    name="status"
+                    value={row.status === "published" ? "draft" : "published"}
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-full border border-maroon/30 px-3 py-1 text-xs font-semibold text-maroon hover:bg-sand"
+                  >
+                    {row.status === "published" ? "Unpublish" : "Publish"}
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}
