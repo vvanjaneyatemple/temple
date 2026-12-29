@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { KeyRound } from "lucide-react";
@@ -15,20 +16,63 @@ export default function ResetPasswordPage() {
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
+    let cancelled = false;
 
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) setReady(true);
-    });
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const tokenHash = params.get("token_hash");
+      const type = params.get("type");
+
+      if (code) {
+        const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+        if (cancelled) return;
+        if (exchangeError) {
+          setError(
+            "This reset link has expired or was already used. Please request a fresh link from Forgot Password.",
+          );
+          return;
+        }
+        setReady(true);
+        return;
+      }
+
+      if (tokenHash && type === "recovery") {
+        const { error: verifyError } = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: "recovery",
+        });
+        if (cancelled) return;
+        if (verifyError) {
+          setError(
+            "This reset link has expired or was already used. Please request a fresh link from Forgot Password.",
+          );
+          return;
+        }
+        setReady(true);
+        return;
+      }
+
+      const { data } = await supabase.auth.getSession();
+      if (!cancelled && data.session) {
+        setReady(true);
+      }
+    }
+
+    void init();
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" || session) {
+      if (!cancelled && (event === "PASSWORD_RECOVERY" || session)) {
         setReady(true);
       }
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      cancelled = true;
+      subscription.unsubscribe();
+    };
   }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -70,10 +114,23 @@ export default function ResetPasswordPage() {
         </h1>
 
         {!ready ? (
-          <p role="status" className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
-            Waiting for your reset link… Please open the link sent to your email on this
-            device. If the link expired, request a new one from the login page.
-          </p>
+          <div className="mt-6 space-y-4">
+            {error ? (
+              <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 ring-1 ring-red-200">
+                {error}
+              </p>
+            ) : (
+              <p role="status" className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+                Verifying your reset link… If this does not open within a few seconds, please
+                request a new link from Forgot Password.
+              </p>
+            )}
+            <p className="text-center text-sm">
+              <Link href="/admin/forgot-password" className="font-medium text-maroon hover:underline">
+                Request a new reset link →
+              </Link>
+            </p>
+          </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
