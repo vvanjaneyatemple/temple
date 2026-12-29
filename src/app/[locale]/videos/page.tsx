@@ -18,7 +18,6 @@ export default async function VideosPage({
   const t = ui[locale];
 
   const [videos, live] = await Promise.all([getPublicVideos(), getPublicLiveStatus()]);
-  const featured = videos.find((video) => video.isFeatured) ?? videos[0];
 
   return (
     <>
@@ -60,45 +59,38 @@ export default async function VideosPage({
             )}
           </section>
 
-          {featured ? (
+          {videos.length > 0 ? (
             <section>
-              <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-maroon">
-                <PlayCircle className="h-6 w-6 text-gold" /> {featured.title[locale]}
-              </h2>
-              <div className="mt-4 max-w-4xl">
-                <YoutubeEmbed
-                  videoId={featured.videoId}
-                  type={featured.type}
-                  thumbnailUrl={featured.thumbnailUrl}
-                  title={featured.title[locale]}
-                />
-              </div>
-              <p className="mt-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-4">
+                <h2 className="font-serif text-2xl font-bold text-maroon">{t.videosTitle}</h2>
                 <a
-                  href={youtubeWatchUrl(featured.videoId, featured.type)}
+                  href={TEMPLE.youtubeUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="text-sm font-semibold text-maroon hover:underline"
                 >
                   {t.watchChannel} →
                 </a>
-              </p>
-            </section>
-          ) : null}
-
-          {videos.length > 0 ? (
-            <section>
-              <h2 className="font-serif text-2xl font-bold text-maroon">{t.videosTitle}</h2>
+              </div>
               <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {videos.map((video) => (
-                  <article key={video.id}>
+                  <article key={video.id} className="w-full" style={{ maxWidth: "360px" }}>
                     <YoutubeEmbed
                       videoId={video.videoId}
                       type={video.type}
                       thumbnailUrl={video.thumbnailUrl}
                       title={video.title[locale]}
                     />
-                    <h3 className="mt-2 font-semibold text-stone-900">{video.title[locale]}</h3>
+                    <h3 className="mt-2 font-semibold text-stone-900">
+                      <a
+                        href={youtubeWatchUrl(video.videoId, video.type)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hover:text-maroon hover:underline"
+                      >
+                        {video.title[locale]}
+                      </a>
+                    </h3>
                   </article>
                 ))}
               </div>

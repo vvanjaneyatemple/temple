@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   CalendarDays,
   HeartHandshake,
+  Images,
   LayoutDashboard,
   Megaphone,
   PlayCircle,
@@ -14,7 +15,6 @@ import { SignOutButton } from "@/components/admin/sign-out-button";
 const UPCOMING_MODULES = [
   "Deities",
   "Pooja Schedule",
-  "Photo Gallery",
   "Contact Information",
   "Admin Users",
 ];
@@ -57,6 +57,12 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
               className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
             >
               <PlayCircle className="h-4 w-4" /> Videos & Live
+            </Link>
+            <Link
+              href="/admin/gallery"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+            >
+              <Images className="h-4 w-4" /> Photo Gallery
             </Link>
             {isSuper ? (
               <>

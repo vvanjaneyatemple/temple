@@ -1,4 +1,4 @@
-import { CalendarClock, Clock, Info, Moon, Sparkles, Sun } from "lucide-react";
+import { CalendarClock, Clock, Sparkles, Sun, Moon } from "lucide-react";
 import { ui, type Locale } from "@/lib/i18n";
 import {
   MONTHLY_POOJAS,
@@ -24,7 +24,13 @@ export function istNow(): Date {
   return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
 }
 
-export function TimingsSection({ locale }: { locale: Locale }) {
+export function TimingsSection({
+  locale,
+  hideTodayHeading = false,
+}: {
+  locale: Locale;
+  hideTodayHeading?: boolean;
+}) {
   const t = ui[locale];
   const now = istNow();
   const weekday = now.getDay();
@@ -46,47 +52,52 @@ export function TimingsSection({ locale }: { locale: Locale }) {
 
   const todayPooja = WEEKLY_POOJAS.find((pooja) => pooja.weekday === weekday);
 
+  const headingClass = "flex items-center gap-1.5 text-base font-bold text-maroon";
+
   return (
-    <div className="space-y-8">
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-gold/50 bg-white p-6 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-maroon">
-              <Clock className="h-5 w-5 text-gold" />
-              {t.todaysTimings}
-            </h3>
+    <div className="overflow-hidden rounded-2xl border border-sand bg-white shadow-sm">
+      {/* Today + weekly hours */}
+      <div className="grid lg:grid-cols-2">
+        <section className="p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {hideTodayHeading ? (
+              <p className="text-sm font-medium text-stone-600">{dateLabel}</p>
+            ) : (
+              <h3 className={headingClass}>
+                <Clock className="h-4 w-4 text-gold" />
+                {t.todaysTimings}
+              </h3>
+            )}
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                 isOpen ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
               }`}
             >
-              <span className={`h-2 w-2 rounded-full ${isOpen ? "bg-green-600" : "bg-red-600"}`} />
+              <span className={`h-1.5 w-1.5 rounded-full ${isOpen ? "bg-green-600" : "bg-red-600"}`} />
               {isOpen ? t.openNow : t.closedNow}
             </span>
           </div>
-          <p className="mt-1 text-sm text-stone-500">{dateLabel}</p>
+          {hideTodayHeading ? null : (
+            <p className="mt-0.5 text-xs text-stone-500">{dateLabel}</p>
+          )}
 
-          <dl className="mt-5 space-y-3">
-            <div className="flex items-center justify-between rounded-xl bg-cream px-4 py-3">
-              <dt className="flex items-center gap-2 font-medium text-stone-700">
+          <dl className="mt-3 divide-y divide-sand text-sm">
+            <div className="flex items-center justify-between py-2">
+              <dt className="flex items-center gap-2 text-stone-700">
                 <Sun className="h-4 w-4 text-gold" /> {t.morning}
               </dt>
-              <dd className="font-semibold text-stone-900">
-                {formatRange(todayHours.morning, locale)}
-              </dd>
+              <dd className="font-semibold text-stone-900">{formatRange(todayHours.morning, locale)}</dd>
             </div>
-            <div className="flex items-center justify-between rounded-xl bg-cream px-4 py-3">
-              <dt className="flex items-center gap-2 font-medium text-stone-700">
+            <div className="flex items-center justify-between py-2">
+              <dt className="flex items-center gap-2 text-stone-700">
                 <Moon className="h-4 w-4 text-maroon" /> {t.evening}
               </dt>
-              <dd className="font-semibold text-stone-900">
-                {formatRange(todayHours.evening, locale)}
-              </dd>
+              <dd className="font-semibold text-stone-900">{formatRange(todayHours.evening, locale)}</dd>
             </div>
           </dl>
 
           {todayPooja ? (
-            <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+            <p className="mt-3 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
               <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 <strong>{t.todayAbhishekam}:</strong> {todayPooja.name[locale]} —{" "}
@@ -96,76 +107,75 @@ export function TimingsSection({ locale }: { locale: Locale }) {
           ) : null}
         </section>
 
-        <section className="rounded-2xl border border-sand bg-white p-6 shadow-sm">
-          <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-maroon">
-            <CalendarClock className="h-5 w-5 text-gold" />
+        <section className="border-t border-sand p-5 lg:border-l lg:border-t-0">
+          <h3 className={headingClass}>
+            <CalendarClock className="h-4 w-4 text-gold" />
             {t.weeklyHours}
           </h3>
-          <div className="mt-5 space-y-3">
-            {WEEKLY_HOURS.map((entry) => (
-              <div
-                key={entry.days.join("-")}
-                className={`rounded-xl px-4 py-3 ${
-                  entry.days.includes(weekday) ? "bg-sand/70 ring-1 ring-gold/50" : "bg-cream"
-                }`}
-              >
-                <p className="font-semibold text-stone-900">
-                  {entry.days.map((day) => SHORT_DAYS[locale][day]).join(", ")}
-                </p>
-                <p className="mt-1 text-sm text-stone-600">
-                  {t.morning}: {formatRange(entry.morning, locale)}
-                  <span className="mx-2 text-stone-300">|</span>
-                  {t.evening}: {formatRange(entry.evening, locale)}
-                </p>
-              </div>
-            ))}
+          <div className="mt-3 divide-y divide-sand text-sm">
+            {WEEKLY_HOURS.map((entry) => {
+              const isToday = entry.days.includes(weekday);
+              return (
+                <div key={entry.days.join("-")} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2">
+                  <p className={isToday ? "font-bold text-maroon" : "font-semibold text-stone-900"}>
+                    {entry.days.map((day) => SHORT_DAYS[locale][day]).join(", ")}
+                    {isToday ? (
+                      <span className="ml-2 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-maroon-dark">
+                        {locale === "te" ? "నేడు" : "Today"}
+                      </span>
+                    ) : null}
+                  </p>
+                  <p className="text-stone-600">
+                    {t.morning} {formatRange(entry.morning, locale)}
+                    <span className="mx-1.5 text-stone-300">|</span>
+                    {t.evening} {formatRange(entry.evening, locale)}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-sand bg-white p-6 shadow-sm">
-          <h3 className="font-serif text-xl font-bold text-maroon">{t.weeklyPoojas}</h3>
-          <ul className="mt-4 space-y-3">
+      {/* Weekly + monthly poojas */}
+      <div className="grid border-t border-sand lg:grid-cols-2">
+        <section className="p-5">
+          <h3 className={headingClass}>{t.weeklyPoojas}</h3>
+          <ul className="mt-2 divide-y divide-sand text-sm">
             {WEEKLY_POOJAS.map((pooja) => (
-              <li
-                key={pooja.name.en}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-cream px-4 py-3"
-              >
+              <li key={pooja.name.en} className="flex items-baseline justify-between gap-3 py-2">
                 <span>
-                  <span className="font-semibold text-stone-900">{pooja.name[locale]}</span>
-                  <span className="block text-sm text-stone-500">
+                  <span className="font-medium text-stone-900">{pooja.name[locale]}</span>
+                  <span className="block text-xs text-stone-500">
                     {WEEKDAY_NAMES[locale][pooja.weekday]} — {t.devoteesWelcome}
                   </span>
                 </span>
-                <span className="font-semibold text-maroon">{formatTime(pooja.time, locale)}</span>
+                <span className="whitespace-nowrap font-semibold text-maroon">
+                  {formatTime(pooja.time, locale)}
+                </span>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="rounded-2xl border border-sand bg-white p-6 shadow-sm">
-          <h3 className="font-serif text-xl font-bold text-maroon">{t.monthlyPoojas}</h3>
-          <ul className="mt-4 space-y-3">
+        <section className="border-t border-sand p-5 lg:border-l lg:border-t-0">
+          <h3 className={headingClass}>{t.monthlyPoojas}</h3>
+          <ul className="mt-2 divide-y divide-sand text-sm">
             {MONTHLY_POOJAS.map((pooja) => (
-              <li
-                key={pooja.name.en}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-cream px-4 py-3"
-              >
+              <li key={pooja.name.en} className="flex items-baseline justify-between gap-3 py-2">
                 <span>
-                  <span className="font-semibold text-stone-900">{pooja.name[locale]}</span>
-                  <span className="block text-sm text-stone-500">{pooja.occasion[locale]}</span>
+                  <span className="font-medium text-stone-900">{pooja.name[locale]}</span>
+                  <span className="block text-xs text-stone-500">{pooja.occasion[locale]}</span>
                 </span>
                 {pooja.time ? (
-                  <span className="font-semibold text-maroon">{formatTime(pooja.time, locale)}</span>
+                  <span className="whitespace-nowrap font-semibold text-maroon">
+                    {formatTime(pooja.time, locale)}
+                  </span>
                 ) : null}
               </li>
             ))}
           </ul>
-          <p className="mt-4 flex items-start gap-2 text-sm text-stone-500">
-            <Info className="mt-0.5 h-4 w-4 shrink-0" />
-            {t.adminDatesNote}
-          </p>
+          <p className="mt-2 text-xs text-stone-500">{t.adminDatesNote}</p>
         </section>
       </div>
     </div>
