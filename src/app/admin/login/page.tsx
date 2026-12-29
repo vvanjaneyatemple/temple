@@ -16,6 +16,11 @@ function LoginForm() {
       ? "This account is not an authorized administrator. Please contact the temple Super Admin."
       : null,
   );
+  const [notice] = useState<string | null>(
+    searchParams.get("reset") === "done"
+      ? "Password updated successfully. Please sign in with your new password."
+      : null,
+  );
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -78,6 +83,11 @@ function LoginForm() {
               className="mt-1 w-full rounded-xl border border-sand bg-cream px-4 py-2.5 text-stone-900 outline-none focus:border-gold focus:ring-2 focus:ring-gold/30"
             />
           </div>
+          {notice ? (
+            <p role="status" className="rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800 ring-1 ring-green-200">
+              {notice}
+            </p>
+          ) : null}
           {error ? (
             <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 ring-1 ring-red-200">
               {error}
@@ -92,7 +102,12 @@ function LoginForm() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm">
+        <p className="mt-4 text-center text-sm">
+          <Link href="/admin/forgot-password" className="font-medium text-maroon hover:underline">
+            Forgot password?
+          </Link>
+        </p>
+        <p className="mt-2 text-center text-sm">
           <Link href="/te" className="font-medium text-maroon hover:underline">
             ← Back to website
           </Link>
