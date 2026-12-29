@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { ChangePassword } from "@/components/admin/change-password";
 
 async function countRows(
   supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
@@ -90,6 +91,10 @@ export default async function AdminDashboardPage() {
           )}
         </section>
       ) : null}
+
+      <div className="mt-8">
+        <ChangePassword />
+      </div>
     </div>
   );
 }

@@ -3,6 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { requireSuperAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  DONATION_TRACKED_FIELDS,
+  sendDonationChangeAlert,
+  type DonationSnapshot,
+} from "@/lib/alerts";
 
 export async function saveDonationDetails(formData: FormData) {
   const ctx = await requireSuperAdmin();
@@ -22,6 +27,17 @@ export async function saveDonationDetails(formData: FormData) {
     updated_by: ctx.profile.id,
   };
 
+  // Snapshot current values so we only alert when something really changed.
+  let before: DonationSnapshot = {};
+  if (id) {
+    const { data: current } = await supabase
+      .from("donation_details")
+      .select(DONATION_TRACKED_FIELDS.join(","))
+      .eq("id", id)
+      .maybeSingle();
+    if (current) before = current as DonationSnapshot;
+  }
+
   if (id) {
     const { error } = await supabase.from("donation_details").update(payload).eq("id", id);
     if (error) throw new Error(error.message);
@@ -29,6 +45,13 @@ export async function saveDonationDetails(formData: FormData) {
     const { error } = await supabase.from("donation_details").insert(payload);
     if (error) throw new Error(error.message);
   }
+
+  // Email + WhatsApp alerts to Super Admins (no-ops until env is configured).
+  await sendDonationChangeAlert({
+    changedByEmail: ctx.email ?? ctx.profile.id,
+    before,
+    after: payload as DonationSnapshot,
+  });
 
   revalidatePath("/admin");
   revalidatePath("/admin/donations");

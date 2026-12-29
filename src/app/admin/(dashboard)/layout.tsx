@@ -8,16 +8,12 @@ import {
   Megaphone,
   PlayCircle,
   ScrollText,
+  Users,
 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { SignOutButton } from "@/components/admin/sign-out-button";
 
-const UPCOMING_MODULES = [
-  "Deities",
-  "Pooja Schedule",
-  "Contact Information",
-  "Admin Users",
-];
+const UPCOMING_MODULES = ["Deities", "Pooja Schedule", "Contact Information"];
 
 export default async function AdminDashboardLayout({ children }: { children: ReactNode }) {
   const ctx = await requireAdmin();
@@ -83,6 +79,12 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
                 >
                   <ScrollText className="h-4 w-4" /> Audit Logs
+                </Link>
+                <Link
+                  href="/admin/users"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+                >
+                  <Users className="h-4 w-4" /> Admin Users
                 </Link>
               </>
             ) : null}

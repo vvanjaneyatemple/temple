@@ -20,7 +20,8 @@ export default async function AdminDonationsPage() {
       <div>
         <h1 className="font-serif text-3xl font-bold text-maroon">Donation Details</h1>
         <p className="mt-1 text-sm text-stone-600">
-          Super Admin + MFA only. Every change is recorded in the immutable audit log.
+          Super Admin + MFA only. Every change is recorded in the immutable audit log, and
+          bank/UPI changes trigger an email + WhatsApp alert to all Super Admins.
         </p>
       </div>
 

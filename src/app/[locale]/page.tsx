@@ -71,46 +71,48 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-maroon-dark text-white">
-        <Image
-          src="/images/hanuman.jpg"
-          alt={TEMPLE.name[locale]}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_28%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 via-maroon-dark/25 to-transparent" />
-        <div className="relative mx-auto flex min-h-[340px] max-w-6xl flex-col items-center justify-end px-4 pb-10 pt-20 text-center sm:px-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold-soft">
-            {t.heroSubtitle}
-          </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-3xl font-bold leading-tight drop-shadow sm:text-4xl">
-            {TEMPLE.name[locale]}
-          </h1>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <a
-              href="#timings"
-              className="rounded-full bg-gold px-5 py-2 text-sm font-semibold text-maroon-dark shadow transition hover:bg-gold-soft"
-            >
-              {t.todaysTimings}
-            </a>
-            <Link
-              href={`/${locale}/gallery`}
-              className="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold ring-1 ring-white/60 backdrop-blur transition hover:bg-white/20"
-            >
-              {t.navGallery}
-            </Link>
+      {/* Hero — clean split layout with no text over the deity */}
+      <section className="bg-maroon-dark text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:py-12">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
+              {t.heroSubtitle}
+            </p>
+            <h1 className="mt-2 font-serif text-3xl font-bold leading-tight sm:text-4xl">
+              {TEMPLE.name[locale]}
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
+              {t.welcomeText}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href="#timings"
+                className="rounded-full bg-gold px-5 py-2 text-sm font-semibold text-maroon-dark shadow transition hover:bg-gold-soft"
+              >
+                {t.todaysTimings}
+              </a>
+              <Link
+                href={`/${locale}/gallery`}
+                className="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold ring-1 ring-white/50 transition hover:bg-white/20"
+              >
+                {t.navGallery}
+              </Link>
+            </div>
+          </div>
+
+          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl ring-2 ring-gold/50 shadow-lg">
+            <div className="relative w-full" style={{ aspectRatio: "4 / 3" }}>
+              <Image
+                src="/images/hanuman.jpg"
+                alt={TEMPLE.name[locale]}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 384px"
+                className="object-cover object-[center_20%]"
+              />
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* Welcome */}
-      <section className="mx-auto max-w-3xl px-4 py-8 text-center sm:px-6">
-        <h2 className="font-serif text-2xl font-bold text-maroon">{t.welcomeTitle}</h2>
-        <div className="mx-auto mt-2 h-0.5 w-10 rounded-full bg-gold" />
-        <p className="mt-3 leading-relaxed text-stone-700">{t.welcomeText}</p>
       </section>
 
       {/* Timings */}
