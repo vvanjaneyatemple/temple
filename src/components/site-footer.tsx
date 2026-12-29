@@ -33,6 +33,16 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               {TEMPLE.email}
             </a>
           </p>
+          <p className="pt-1">
+            <a
+              href={TEMPLE.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-gold-soft transition hover:bg-white/20 hover:text-white"
+            >
+              <MapPin className="h-3.5 w-3.5" /> {t.viewMap}
+            </a>
+          </p>
         </div>
 
         <nav aria-label="Footer" className="text-sm">

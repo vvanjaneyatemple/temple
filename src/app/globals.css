@@ -28,3 +28,22 @@
 }
 
 /* Compact homepage layout pass (29 Dec 2026): small cards/rows throughout. */
+
+@keyframes announcement-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  animation: announcement-marquee 28s linear infinite;
+}
+
+.announcement-track:hover {
+  animation-play-state: paused;
+}

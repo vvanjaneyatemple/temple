@@ -85,6 +85,10 @@ export const MONTHLY_POOJAS: MonthlyPooja[] = [
     occasion: { te: "ప్రతి నెలా సంకష్టహర చతుర్థి", en: "Every month on Sankatahara Chathurthi" },
     time: "16:30",
   },
+  {
+    name: { te: "సామూహిక సత్యనారాయణ వ్రతం", en: "Saamoohika Satyanarayana Vratam" },
+    occasion: { te: "ప్రతి నెలా పౌర్ణమి", en: "Every month on Pournami" },
+  },
 ];
 
 export interface Deity {

@@ -4,11 +4,7 @@ import {
   ArrowRight,
   CalendarDays,
   Camera,
-  HeartHandshake,
-  Mail,
-  MapPin,
   Megaphone,
-  Phone,
   PlayCircle,
   Radio,
 } from "lucide-react";
@@ -148,36 +144,35 @@ export default async function HomePage({
         </ul>
       </section>
 
-      {/* Announcements */}
-      <section className="bg-ivory py-8">
+      {/* Announcements — scrolling ticker */}
+      <section className="bg-ivory py-5">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading
-            title={t.announcements}
-            href={`/${locale}/announcements`}
-            linkLabel={t.viewAll}
-          />
-          <div className="grid gap-3 md:grid-cols-2">
-            {announcements.map((announcement) => (
-              <article
-                key={announcement.title.en}
-                className="rounded-2xl border border-sand bg-white p-4 shadow-sm"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <Megaphone className="h-4 w-4 shrink-0 text-gold" />
-                  <h3 className="font-serif text-base font-bold text-stone-900">
-                    {announcement.title[locale]}
-                  </h3>
-                  {announcement.isSample ? (
-                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-                      {t.sample}
-                    </span>
-                  ) : null}
-                </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-stone-700">
-                  {announcement.body[locale]}
-                </p>
-              </article>
-            ))}
+          <div className="flex items-center gap-3 overflow-hidden rounded-2xl border border-sand bg-white px-4 py-3 shadow-sm">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-maroon px-3 py-1 text-xs font-bold text-white">
+              <Megaphone className="h-3.5 w-3.5" />
+              {t.announcements}
+            </span>
+            <div className="min-w-0 flex-1 overflow-hidden">
+              <div className="announcement-track gap-10">
+                {[...announcements, ...announcements].map((announcement, idx) => (
+                  <Link
+                    key={`${announcement.title.en}-${idx}`}
+                    href={`/${locale}/announcements`}
+                    className="inline-flex shrink-0 items-center gap-2 text-sm text-stone-800 hover:text-maroon"
+                  >
+                    <span className="font-bold text-maroon">{announcement.title[locale]}:</span>
+                    <span>{announcement.body[locale]}</span>
+                    <span className="text-gold">•</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <Link
+              href={`/${locale}/announcements`}
+              className="hidden shrink-0 items-center gap-1 text-xs font-semibold text-maroon hover:text-maroon-dark sm:inline-flex"
+            >
+              {t.viewAll} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </section>
@@ -287,65 +282,6 @@ export default async function HomePage({
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading title={t.donationTitle} href={`/${locale}/donations`} linkLabel={t.viewAll} />
           <DonationSection locale={locale} />
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <SectionHeading title={t.contactTitle} />
-        <div className="grid gap-6 rounded-2xl border border-sand bg-white p-5 shadow-sm md:grid-cols-[1.4fr_1fr] md:items-center md:p-6">
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ivory text-maroon">
-              <MapPin className="h-4 w-4" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
-                {locale === "te" ? "చిరునామా" : "Address"}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-stone-800">
-                {TEMPLE.addressLines.join(" ")}
-              </p>
-              <a
-                href={TEMPLE.mapUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-maroon px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-maroon-dark"
-              >
-                <MapPin className="h-3.5 w-3.5" /> {t.viewMap}
-              </a>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3 border-t border-sand pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-            <a
-              href={TEMPLE.phoneHref}
-              className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition hover:bg-ivory"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ivory text-maroon">
-                <Phone className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
-                  {locale === "te" ? "ఫోన్" : "Phone"}
-                </p>
-                <p className="text-sm font-semibold text-stone-900">{TEMPLE.phoneDisplay}</p>
-              </div>
-            </a>
-            <a
-              href={`mailto:${TEMPLE.email}`}
-              className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition hover:bg-ivory"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ivory text-maroon">
-                <Mail className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
-                  {locale === "te" ? "ఇమెయిల్" : "Email"}
-                </p>
-                <p className="break-words text-sm font-semibold text-stone-900">{TEMPLE.email}</p>
-              </div>
-            </a>
-          </div>
         </div>
       </section>
     </>
