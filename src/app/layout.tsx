@@ -18,7 +18,7 @@ const serifTelugu = Noto_Serif_Telugu({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://sriveeranjaneya.org.in",
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://sriveeranjaneya.org.in",
   ),
   title: {
     default: "శ్రీ వీరాంజనేయ స్వామి దేవాలయం | Sri Veeranjaneya Swamy Devalayam",

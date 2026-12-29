@@ -14,6 +14,58 @@ create trigger trg_admin_profiles_updated_at
   before update on public.admin_profiles
   for each row execute function public.set_updated_at();
 
+-- Role helpers used by RLS policies. The auth claims come from the
+-- caller's session token; these functions cannot be spoofed by a client.
+create or replace function private.current_admin_id()
+returns uuid
+language sql
+stable
+as $$
+  select id from public.admin_profiles
+  where auth_user_id = auth.uid() and status = 'active'
+$$;
+
+create or replace function private.is_admin()
+returns boolean
+language sql
+stable
+as $$
+  select exists (
+    select 1 from public.admin_profiles
+    where auth_user_id = auth.uid() and status = 'active'
+  )
+$$;
+
+create or replace function private.is_super_admin()
+returns boolean
+language sql
+stable
+as $$
+  select exists (
+    select 1 from public.admin_profiles
+    where auth_user_id = auth.uid()
+      and status = 'active'
+      and role = 'super_admin'
+  )
+$$;
+
+-- Supabase marks MFA-verified sessions with aal = 'aal2' in the JWT.
+create or replace function private.has_mfa()
+returns boolean
+language sql
+stable
+as $$
+  select coalesce(auth.jwt() ->> 'aal', 'aal1') = 'aal2'
+$$;
+
+create or replace function private.is_super_admin_with_mfa()
+returns boolean
+language sql
+stable
+as $$
+  select private.is_super_admin() and private.has_mfa()
+$$;
+
 -- There must always be at least one active Super Admin.
 create or replace function public.guard_last_super_admin()
 returns trigger

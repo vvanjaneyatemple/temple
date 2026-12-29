@@ -36,8 +36,8 @@ export interface DayHours {
 }
 
 export const WEEKLY_HOURS: DayHours[] = [
-  { days: [0, 1, 3, 4, 6], morning: ["06:00", "11:00"], evening: ["18:00", "20:00"] },
-  { days: [2, 5], morning: ["06:00", "12:30"], evening: ["18:00", "20:30"] },
+  { days: [0, 1, 3, 4, 5], morning: ["06:00", "11:00"], evening: ["18:00", "20:00"] },
+  { days: [2, 6], morning: ["06:00", "12:30"], evening: ["18:00", "20:30"] },
 ];
 
 export function hoursForWeekday(weekday: number): DayHours {

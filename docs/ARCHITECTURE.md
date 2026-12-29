@@ -21,6 +21,7 @@ Related: [DATABASE.md](DATABASE.md) (ER diagram, migrations, RLS), [CHECKLIST.md
 | Payments | Display only: no gateway, no payment processing |
 | Original photo storage | Google Drive, starting on the free 15 GB quota of the temple Google account; upgrade the same account later if needed (no code change) |
 | Event media | Each festival occurrence and event can have its own linked photo albums and linked YouTube videos, added later from the dashboard |
+| Hosting | Vercel (free, no card) instead of Cloudflare Workers — committee decision 29 Dec 2026 to skip Cloudflare billing. Image derivatives start in Supabase Storage; R2 remains an option later via the storage abstraction. Originals stay in Google Drive. |
 
 ### Problems in the original blueprint, and the resolution
 

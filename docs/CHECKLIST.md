@@ -37,7 +37,7 @@
 - [x] Public layouts and admin shell (`/admin` preview; login in Phase 3)
 - [x] Environment variable template (`.env.example`)
 - [x] Initial migrations written (`supabase/migrations/0001-0006` + `seed.sql`); apply once the Supabase project exists
-- [ ] Supabase projects created and migrations applied
+- [x] Supabase dev project created and migrations 0001-0006 applied (verified 29 Dec 2026)
 - [ ] CI: lint, type check, tests, build (run locally for Phase 1 preview)
 - [ ] Trial Workers deployment with CPU measured
 - [ ] One photo through Drive and R2

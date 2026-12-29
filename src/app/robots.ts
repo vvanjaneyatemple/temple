@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sriveeranjaneya.org.in";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://sriveeranjaneya.org.in";
 
 export default function robots(): MetadataRoute.Robots {
   return {
