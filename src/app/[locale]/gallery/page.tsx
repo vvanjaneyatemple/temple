@@ -32,37 +32,36 @@ export default async function GalleryPage({
     <>
       <PageHeader title={t.navGallery} subtitle={t.galleryNote} />
       <PageContainer>
-        {albums.length > 0 ? (
-          <>
-            {categories.length > 1 ? (
-              <div className="mb-5 flex flex-wrap gap-2">
-                <Link
-                  href={`/${locale}/gallery`}
-                  className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
-                    !category
-                      ? "bg-maroon text-white"
-                      : "border border-sand bg-white text-stone-700 hover:border-maroon/40"
-                  }`}
-                >
-                  {t.allCategories}
-                </Link>
-                {categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    href={`/${locale}/gallery?category=${encodeURIComponent(cat.slug)}`}
-                    className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
-                      category === cat.slug
-                        ? "bg-maroon text-white"
-                        : "border border-sand bg-white text-stone-700 hover:border-maroon/40"
-                    }`}
-                  >
-                    {cat.name[locale]}
-                  </Link>
-                ))}
-              </div>
-            ) : null}
+        {categories.length > 0 ? (
+          <div className="mb-5 flex flex-wrap gap-2">
+            <Link
+              href={`/${locale}/gallery`}
+              className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
+                !category
+                  ? "bg-maroon text-white"
+                  : "border border-sand bg-white text-stone-700 hover:border-maroon/40"
+              }`}
+            >
+              {t.allCategories}
+            </Link>
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/${locale}/gallery?category=${encodeURIComponent(cat.slug)}`}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
+                  category === cat.slug
+                    ? "bg-maroon text-white"
+                    : "border border-sand bg-white text-stone-700 hover:border-maroon/40"
+                }`}
+              >
+                {cat.name[locale]}
+              </Link>
+            ))}
+          </div>
+        ) : null}
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {albums.length > 0 ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {albums.map((album) => (
                 <article key={album.id} className="w-full" style={{ maxWidth: "360px" }}>
                   <Link
@@ -117,7 +116,6 @@ export default async function GalleryPage({
                 </article>
               ))}
             </div>
-          </>
         ) : (
           <>
             <h2 className="font-serif text-xl font-bold text-maroon">{t.templePhotos}</h2>

@@ -182,38 +182,6 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Deities — small horizontal cards */}
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <SectionHeading title={t.deitiesTitle} href={`/${locale}/deities`} linkLabel={t.viewAll} />
-        <div className="grid gap-4 sm:grid-cols-2">
-          {DEITIES.map((deity) => (
-            <article
-              key={deity.slug}
-              className="group flex overflow-hidden rounded-2xl border border-sand bg-white shadow-sm"
-            >
-              <div className="relative w-36 shrink-0 overflow-hidden sm:w-44">
-                <Image
-                  src={deity.image}
-                  alt={deity.name[locale]}
-                  fill
-                  sizes="200px"
-                  className="object-cover object-[center_25%] transition duration-500 group-hover:scale-105"
-                />
-                {deity.isMain ? (
-                  <span className="absolute left-2 top-2 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-maroon-dark shadow">
-                    {locale === "te" ? "ప్రధాన దేవత" : "Main Deity"}
-                  </span>
-                ) : null}
-              </div>
-              <div className="min-w-0 p-4">
-                <h3 className="font-serif text-base font-bold text-maroon">{deity.name[locale]}</h3>
-                <p className="mt-1 text-sm text-stone-600">{deity.description[locale]}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
       {/* Gallery preview — small thumbnails */}
       <section className="bg-ivory py-8">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -324,61 +292,60 @@ export default async function HomePage({
 
       {/* Contact */}
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <SectionHeading title={t.contactTitle} href={`/${locale}/contact`} linkLabel={t.viewAll} />
-        <div className="grid gap-3 md:grid-cols-3">
-          <div className="flex items-start gap-3 rounded-2xl border border-sand bg-white p-4 shadow-sm">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+        <SectionHeading title={t.contactTitle} />
+        <div className="grid gap-6 rounded-2xl border border-sand bg-white p-5 shadow-sm md:grid-cols-[1.4fr_1fr] md:items-center md:p-6">
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ivory text-maroon">
+              <MapPin className="h-4 w-4" />
+            </span>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
                 {locale === "te" ? "చిరునామా" : "Address"}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-stone-700">
+              <p className="mt-1 text-sm leading-relaxed text-stone-800">
                 {TEMPLE.addressLines.join(" ")}
               </p>
+              <a
+                href={TEMPLE.mapUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-maroon px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-maroon-dark"
+              >
+                <MapPin className="h-3.5 w-3.5" /> {t.viewMap}
+              </a>
             </div>
           </div>
-          <a
-            href={TEMPLE.phoneHref}
-            className="flex items-start gap-3 rounded-2xl border border-sand bg-white p-4 shadow-sm transition hover:border-gold"
-          >
-            <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
-                {locale === "te" ? "ఫోన్" : "Phone"}
-              </p>
-              <p className="mt-1 text-sm font-semibold text-stone-900">{TEMPLE.phoneDisplay}</p>
-            </div>
-          </a>
-          <a
-            href={`mailto:${TEMPLE.email}`}
-            className="flex items-start gap-3 rounded-2xl border border-sand bg-white p-4 shadow-sm transition hover:border-gold"
-          >
-            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
-                {locale === "te" ? "ఇమెయిల్" : "Email"}
-              </p>
-              <p className="mt-1 break-words text-sm font-semibold text-stone-900">
-                {TEMPLE.email}
-              </p>
-            </div>
-          </a>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <a
-            href={TEMPLE.mapUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-maroon px-4 py-2 text-sm font-semibold text-white transition hover:bg-maroon-dark"
-          >
-            <MapPin className="h-4 w-4" /> {t.viewMap}
-          </a>
-          <Link
-            href={`/${locale}/donations`}
-            className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-maroon-dark transition hover:bg-gold-soft"
-          >
-            <HeartHandshake className="h-4 w-4" /> {t.donate}
-          </Link>
+
+          <div className="flex flex-col gap-3 border-t border-sand pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+            <a
+              href={TEMPLE.phoneHref}
+              className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition hover:bg-ivory"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ivory text-maroon">
+                <Phone className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+                  {locale === "te" ? "ఫోన్" : "Phone"}
+                </p>
+                <p className="text-sm font-semibold text-stone-900">{TEMPLE.phoneDisplay}</p>
+              </div>
+            </a>
+            <a
+              href={`mailto:${TEMPLE.email}`}
+              className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition hover:bg-ivory"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ivory text-maroon">
+                <Mail className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+                  {locale === "te" ? "ఇమెయిల్" : "Email"}
+                </p>
+                <p className="break-words text-sm font-semibold text-stone-900">{TEMPLE.email}</p>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
     </>

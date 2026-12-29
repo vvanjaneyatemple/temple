@@ -85,16 +85,6 @@ export const MONTHLY_POOJAS: MonthlyPooja[] = [
     occasion: { te: "ప్రతి నెలా సంకష్టహర చతుర్థి", en: "Every month on Sankatahara Chathurthi" },
     time: "16:30",
   },
-  {
-    name: {
-      te: "లఘున్యాస పూర్వక ఏకవార రుద్రాభిషేకం",
-      en: "Laghunyaasa Poorvaka Eka Vaara Rudrabhishekam",
-    },
-    occasion: {
-      te: "ప్రతి నెలా మాస శివరాత్రి — కార్తీక సమారాధన",
-      en: "Every month on Maasa Siva Raatri — Kaartika Samaaraadhana",
-    },
-  },
 ];
 
 export interface Deity {
@@ -178,8 +168,8 @@ export const FESTIVALS: Festival[] = [
     slug: "kaartika-maasam",
     name: { te: "కార్తీక మాసం", en: "Kaartika Maasam" },
     occasion: {
-      te: "అఖండ దీపారాధన — అఖండ దీపానికి నిత్య పూజ, అనంతరం ఆకాశ దీపం",
-      en: "Akhanda Deepaaraadhana — daily pooja to the Akhanda Deepam, followed by Aakaasha Deepam",
+      te: "అఖండ దీపారాధన — అఖండ దీపానికి నిత్య పూజ, అనంతరం ఆకాశ దీపం; మాస శివరాత్రి రోజున లఘున్యాస పూర్వక ఏకవార రుద్రాభిషేకం & కార్తీక సమారాధన",
+      en: "Akhanda Deepaaraadhana — daily pooja to the Akhanda Deepam, followed by Aakaasha Deepam; Laghunyaasa Poorvaka Eka Vaara Rudrabhishekam & Kaartika Samaaraadhana on Maasa Siva Raatri",
     },
   },
   {

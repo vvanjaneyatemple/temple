@@ -2,18 +2,19 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import {
   CalendarDays,
+  Clock,
   HeartHandshake,
   Images,
   LayoutDashboard,
+  MapPin,
   Megaphone,
   PlayCircle,
   ScrollText,
+  Sparkles,
   Users,
 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { SignOutButton } from "@/components/admin/sign-out-button";
-
-const UPCOMING_MODULES = ["Deities", "Pooja Schedule", "Contact Information"];
 
 export default async function AdminDashboardLayout({ children }: { children: ReactNode }) {
   const ctx = await requireAdmin();
@@ -75,6 +76,24 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
                   <HeartHandshake className="h-4 w-4" /> Donation Details
                 </Link>
                 <Link
+                  href="/admin/deities"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+                >
+                  <Sparkles className="h-4 w-4" /> Deities
+                </Link>
+                <Link
+                  href="/admin/poojas"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+                >
+                  <Clock className="h-4 w-4" /> Pooja Schedule
+                </Link>
+                <Link
+                  href="/admin/contact"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+                >
+                  <MapPin className="h-4 w-4" /> Contact Info
+                </Link>
+                <Link
                   href="/admin/audit-logs"
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
                 >
@@ -88,21 +107,6 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
                 </Link>
               </>
             ) : null}
-
-            <div className="pt-2">
-              {UPCOMING_MODULES.map((moduleName) => (
-                <span
-                  key={moduleName}
-                  className="flex cursor-not-allowed items-center justify-between rounded-lg px-3 py-2 text-sm text-stone-400"
-                  aria-disabled="true"
-                >
-                  {moduleName}
-                  <span className="rounded-full bg-cream px-2 py-0.5 text-[10px] font-semibold text-stone-400 ring-1 ring-sand">
-                    Soon
-                  </span>
-                </span>
-              ))}
-            </div>
           </nav>
 
           <div className="mt-5 border-t border-sand pt-4">

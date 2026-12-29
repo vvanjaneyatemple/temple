@@ -172,11 +172,34 @@ export async function setAlbumStatus(formData: FormData) {
 export async function deleteAlbum(formData: FormData) {
   await requireSuperAdmin();
   const supabase = await createSupabaseServerClient();
+  const storage = createSupabaseAdminClient();
   const id = String(formData.get("id") ?? "");
   if (!id) return;
+
+  const now = new Date().toISOString();
+
+  // Remove WebP files from Supabase Storage to free space.
+  const { data: imgs } = await supabase
+    .from("gallery_images")
+    .select("thumbnail_r2_key, display_r2_key")
+    .eq("album_id", id);
+  const keys = (imgs ?? [])
+    .flatMap((img) => [img.thumbnail_r2_key, img.display_r2_key])
+    .filter((k): k is string => Boolean(k));
+  if (keys.length > 0) {
+    await storage.storage.from(GALLERY_BUCKET).remove(keys);
+  }
+
+  // Soft-delete the album's photos so they don't linger in Admin "All Photos".
+  await supabase
+    .from("gallery_images")
+    .update({ deleted_at: now, status: "draft" })
+    .eq("album_id", id)
+    .is("deleted_at", null);
+
   const { error } = await supabase
     .from("gallery_albums")
-    .update({ deleted_at: new Date().toISOString() })
+    .update({ deleted_at: now, status: "draft" })
     .eq("id", id);
   if (error) throw new Error(error.message);
   revalidateGallery();
@@ -423,12 +446,76 @@ export async function updateCaption(formData: FormData) {
 export async function deleteImage(formData: FormData) {
   await requireSuperAdmin();
   const supabase = await createSupabaseServerClient();
+  const storage = createSupabaseAdminClient();
   const id = String(formData.get("id") ?? "");
   if (!id) return;
+
+  const { data: img } = await supabase
+    .from("gallery_images")
+    .select("thumbnail_r2_key, display_r2_key")
+    .eq("id", id)
+    .maybeSingle();
+  const keys = [img?.thumbnail_r2_key, img?.display_r2_key].filter((k): k is string => Boolean(k));
+  if (keys.length > 0) {
+    await storage.storage.from(GALLERY_BUCKET).remove(keys);
+  }
+
   const { error } = await supabase
     .from("gallery_images")
     .update({ deleted_at: new Date().toISOString(), status: "draft" })
     .eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidateGallery();
+}
+
+export async function bulkSubmitDrafts() {
+  await requireAdmin();
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase
+    .from("gallery_images")
+    .update({ status: "pending_review" })
+    .eq("status", "draft")
+    .is("deleted_at", null);
+  if (error) throw new Error(error.message);
+  revalidateGallery();
+}
+
+export async function bulkApprovePending() {
+  await requireSuperAdmin();
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase
+    .from("gallery_images")
+    .update({ status: "published" })
+    .eq("status", "pending_review")
+    .is("deleted_at", null);
+  if (error) throw new Error(error.message);
+  revalidateGallery();
+}
+
+export async function bulkDeleteAlbumImages(formData: FormData) {
+  await requireSuperAdmin();
+  const supabase = await createSupabaseServerClient();
+  const storage = createSupabaseAdminClient();
+  const album_id = String(formData.get("album_id") ?? "");
+  if (!album_id) return;
+
+  const { data: imgs } = await supabase
+    .from("gallery_images")
+    .select("thumbnail_r2_key, display_r2_key")
+    .eq("album_id", album_id)
+    .is("deleted_at", null);
+  const keys = (imgs ?? [])
+    .flatMap((img) => [img.thumbnail_r2_key, img.display_r2_key])
+    .filter((k): k is string => Boolean(k));
+  if (keys.length > 0) {
+    await storage.storage.from(GALLERY_BUCKET).remove(keys);
+  }
+
+  const { error } = await supabase
+    .from("gallery_images")
+    .update({ deleted_at: new Date().toISOString(), status: "draft" })
+    .eq("album_id", album_id)
+    .is("deleted_at", null);
   if (error) throw new Error(error.message);
   revalidateGallery();
 }

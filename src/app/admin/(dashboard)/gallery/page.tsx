@@ -3,6 +3,9 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { galleryPublicUrl } from "@/lib/storage";
 import { GalleryUpload } from "@/components/admin/gallery-upload";
 import {
+  bulkApprovePending,
+  bulkDeleteAlbumImages,
+  bulkSubmitDrafts,
   createAlbum,
   createCategory,
   deleteAlbum,
@@ -120,6 +123,7 @@ export default async function AdminGalleryPage() {
   }
 
   const pending = images.filter((img) => img.status === "pending_review");
+  const draftCount = images.filter((img) => img.status === "draft").length;
   const rest = images.filter((img) => img.status !== "pending_review");
 
   function photoCard(image: ImageRow) {
@@ -273,14 +277,26 @@ export default async function AdminGalleryPage() {
 
       {/* Approval queue */}
       <section className="rounded-2xl border border-sand bg-white p-6 shadow-sm">
-        <h2 className="font-serif text-xl font-bold text-maroon">
-          Approval Queue
-          {pending.length > 0 ? (
-            <span className="ml-2 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
-              {pending.length} waiting
-            </span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-serif text-xl font-bold text-maroon">
+            Approval Queue
+            {pending.length > 0 ? (
+              <span className="ml-2 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
+                {pending.length} waiting
+              </span>
+            ) : null}
+          </h2>
+          {isSuper && pending.length > 0 ? (
+            <form action={bulkApprovePending}>
+              <button
+                type="submit"
+                className="rounded-full bg-maroon px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-maroon-dark"
+              >
+                Approve &amp; publish all ({pending.length})
+              </button>
+            </form>
           ) : null}
-        </h2>
+        </div>
         {!isSuper ? (
           <p className="mt-2 text-sm text-stone-500">
             Submitted photos wait here for a Super Admin to approve. Submitted photos need a
@@ -296,7 +312,19 @@ export default async function AdminGalleryPage() {
 
       {/* All other photos */}
       <section className="rounded-2xl border border-sand bg-white p-6 shadow-sm">
-        <h2 className="font-serif text-xl font-bold text-maroon">All Photos</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-serif text-xl font-bold text-maroon">All Photos</h2>
+          {draftCount > 0 ? (
+            <form action={bulkSubmitDrafts}>
+              <button
+                type="submit"
+                className="rounded-full bg-maroon px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-maroon-dark"
+              >
+                Submit all drafts for review ({draftCount})
+              </button>
+            </form>
+          ) : null}
+        </div>
         {rest.length === 0 ? (
           <p className="mt-3 text-sm text-stone-500">No other photos yet — upload some above.</p>
         ) : (
@@ -429,6 +457,14 @@ export default async function AdminGalleryPage() {
                             Delete album
                           </button>
                         </form>
+                        {(photoCountByAlbum.get(album.id) ?? 0) > 0 ? (
+                          <form action={bulkDeleteAlbumImages}>
+                            <input type="hidden" name="album_id" value={album.id} />
+                            <button type="submit" className={dangerBtn}>
+                              Delete all photos ({photoCountByAlbum.get(album.id)})
+                            </button>
+                          </form>
+                        ) : null}
                       </>
                     ) : null}
                   </div>
