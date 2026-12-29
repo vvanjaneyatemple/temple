@@ -23,7 +23,11 @@ export default function ForgotPasswordPage() {
 
     setLoading(false);
     if (resetError) {
-      setError(resetError.message);
+      setError(
+        resetError.message.toLowerCase().includes("rate limit")
+          ? "Too many reset emails were requested recently. Please check your inbox/spam for the earlier link (valid about 1 hour), or wait about an hour and try once."
+          : resetError.message,
+      );
       return;
     }
     setSent(true);
