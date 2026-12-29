@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff9ec;
+  --color-ivory: #fffdf8;
+  --color-sand: #f3e8cf;
+  --color-maroon: #7f1d1d;
+  --color-maroon-dark: #571212;
+  --color-gold: #b8860b;
+  --color-gold-soft: #e7c65a;
+
+  --font-sans: var(--font-sans-telugu), "Nirmala UI", system-ui, sans-serif;
+  --font-serif: var(--font-serif-telugu), "Nirmala UI", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-stone-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold-soft text-maroon-dark;
+  }
+}

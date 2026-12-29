@@ -1,0 +1,141 @@
+export const locales = ["te", "en"] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "te";
+
+export function isLocale(value: string): value is Locale {
+  return (locales as readonly string[]).includes(value);
+}
+
+export function otherLocale(locale: Locale): Locale {
+  return locale === "te" ? "en" : "te";
+}
+
+const te = {
+  templeShort: "శ్రీ వీరాంజనేయ స్వామి దేవాలయం",
+  navHome: "హోమ్",
+  navAbout: "దేవాలయం గురించి",
+  navDeities: "దేవతలు",
+  navPoojas: "పూజలు & దర్శనం",
+  navFestivals: "పండుగలు",
+  navGallery: "ఫోటో గ్యాలరీ",
+  navVideos: "వీడియోలు",
+  navDonations: "విరాళాలు",
+  navAnnouncements: "ప్రకటనలు",
+  navContact: "సంప్రదించండి",
+  donate: "విరాళం ఇవ్వండి",
+  languageName: "English",
+  heroSubtitle: "వైదేహీనగర్, వనస్థలిపురం, హైదరాబాద్",
+  welcomeTitle: "మీకు స్వాగతం",
+  welcomeText:
+    "శ్రీ వీరాంజనేయ స్వామి దేవాలయానికి స్వాగతం. దర్శన సమయాలు, పూజలు, పండుగలు మరియు ప్రకటనల వివరాలు ఇక్కడ చూడండి.",
+  todaysTimings: "ఈరోజు దర్శన సమయాలు",
+  openNow: "ఆలయం తెరిచి ఉంది",
+  closedNow: "ఆలయం మూసివేయబడింది",
+  weeklyHours: "వారపు దర్శన సమయాలు",
+  morning: "ఉదయం",
+  evening: "సాయంత్రం",
+  upcomingFestivals: "పండుగలు",
+  announcements: "ప్రకటనలు",
+  deitiesTitle: "దేవతలు",
+  featuredPhotos: "ఫోటోలు",
+  videosTitle: "వీడియోలు",
+  liveDarshan: "లైవ్ దర్శనం",
+  noLive: "ప్రస్తుతం లైవ్ లేదు. లైవ్ దర్శనం ఉన్నప్పుడు ఇక్కడ కనిపిస్తుంది.",
+  noVideos: "వీడియోలు త్వరలో జోడించబడతాయి. మా యూట్యూబ్ ఛానెల్ చూడండి.",
+  watchChannel: "యూట్యూబ్ ఛానెల్ చూడండి",
+  donationTitle: "విరాళాలు",
+  donationNote:
+    "మీ విరాళం దేవాలయ సేవలకు ఉపయోగపడుతుంది. చెల్లింపు ముందు వివరాలను సరిచూసుకోండి.",
+  verifyNote: "గమనిక: డబ్బు పంపే ముందు ఖాతా వివరాలను జాగ్రత్తగా సరిచూసుకోండి.",
+  contactTitle: "సంప్రదించండి",
+  viewMap: "మ్యాప్‌లో చూడండి",
+  viewAll: "అన్నీ చూడండి",
+  sample: "నమూనా కంటెంట్",
+  photosSoon: "ఫోటోలు త్వరలో జోడించబడతాయి.",
+  bankDetails: "బ్యాంక్ వివరాలు",
+  accountHolder: "ఖాతా పేరు",
+  bank: "బ్యాంక్",
+  branch: "శాఖ",
+  accountNumber: "ఖాతా సంఖ్య",
+  ifsc: "IFSC",
+  upiScan: "UPI తో చెల్లించడానికి QR కోడ్ స్కాన్ చేయండి",
+  footerText: "వైదేహీనగర్ శ్రీ వీరాంజనేయ స్వామి దేవాలయ కమిటీ",
+  todayAbhishekam: "ఈరోజు అభిషేకం",
+  devoteesWelcome: "భక్తులు హాజరు కావచ్చు",
+  monthlyPoojas: "నెలవారీ ప్రత్యేక పూజలు",
+  weeklyPoojas: "వారపు ప్రత్యేక పూజలు",
+  adminDatesNote: "తేదీలు పంచాంగం ప్రకారం ప్రతి సంవత్సరం నవీకరించబడతాయి.",
+  aboutTitle: "దేవాలయం గురించి",
+  historySoon: "దేవాలయ చరిత్ర త్వరలో జోడించబడుతుంది.",
+  galleryNote:
+    "పండుగలు మరియు కార్యక్రమాల ఫోటోలు వాటి ఆల్బమ్‌లలో ఇక్కడ కనిపిస్తాయి.",
+  privacyTitle: "గోప్యత",
+  privacyText:
+    "ఈ వెబ్‌సైట్ సందర్శకుల సమాచారాన్ని సేకరించదు. విరాళాల వివరాల కోసం దేవాలయాన్ని నేరుగా సంప్రదించండి.",
+};
+
+const en: typeof te = {
+  templeShort: "Sri Veeranjaneya Swamy Devalayam",
+  navHome: "Home",
+  navAbout: "About",
+  navDeities: "Deities",
+  navPoojas: "Poojas & Darshan",
+  navFestivals: "Festivals",
+  navGallery: "Gallery",
+  navVideos: "Videos",
+  navDonations: "Donations",
+  navAnnouncements: "Announcements",
+  navContact: "Contact",
+  donate: "Donate",
+  languageName: "తెలుగు",
+  heroSubtitle: "Vaidehinagar, Vanasthalipuram, Hyderabad",
+  welcomeTitle: "Welcome",
+  welcomeText:
+    "Welcome to Sri Veeranjaneya Swamy Devalayam. Find darshan timings, poojas, festivals and announcements here.",
+  todaysTimings: "Today's Darshan Timings",
+  openNow: "Temple is open now",
+  closedNow: "Temple is closed now",
+  weeklyHours: "Weekly Darshan Timings",
+  morning: "Morning",
+  evening: "Evening",
+  upcomingFestivals: "Festivals",
+  announcements: "Announcements",
+  deitiesTitle: "Deities",
+  featuredPhotos: "Photos",
+  videosTitle: "Videos",
+  liveDarshan: "Live Darshan",
+  noLive: "There is no live stream right now. Live darshan will appear here when available.",
+  noVideos: "Videos will be added soon. Visit our YouTube channel.",
+  watchChannel: "Watch on YouTube",
+  donationTitle: "Donations",
+  donationNote:
+    "Your donation supports temple services. Please verify the details before making any payment.",
+  verifyNote: "Please verify the account details carefully before sending money.",
+  contactTitle: "Contact Us",
+  viewMap: "View on Map",
+  viewAll: "View all",
+  sample: "Sample content",
+  photosSoon: "Photographs will be added soon.",
+  bankDetails: "Bank Details",
+  accountHolder: "Account Name",
+  bank: "Bank",
+  branch: "Branch",
+  accountNumber: "Account Number",
+  ifsc: "IFSC",
+  upiScan: "Scan the QR code to pay via UPI",
+  footerText: "Vaidehinagar Sri Veeranjaneya Swami Devalaya Committee",
+  todayAbhishekam: "Abhishekam today",
+  devoteesWelcome: "Devotees are welcome to attend",
+  monthlyPoojas: "Monthly Special Poojas",
+  weeklyPoojas: "Weekly Special Poojas",
+  adminDatesNote: "Dates are updated every year as per the panchangam.",
+  aboutTitle: "About the Temple",
+  historySoon: "Temple history will be added soon.",
+  galleryNote: "Photos of festivals and events will appear here in their albums.",
+  privacyTitle: "Privacy",
+  privacyText:
+    "This website does not collect visitor information. For donation queries, please contact the temple directly.",
+};
+
+export const ui: Record<Locale, typeof te> = { te, en };
+export type UiText = typeof te;
