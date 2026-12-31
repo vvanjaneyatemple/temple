@@ -16,6 +16,7 @@ export interface PanchangamData {
   date: string; // YYYY-MM-DD in IST
   formattedDate: BilingualLabel;
   vaara: BilingualLabel;
+  ayanam: BilingualLabel;
   masa: BilingualLabel;
   paksha: BilingualLabel;
   tithi: BilingualLabel;
@@ -30,6 +31,7 @@ export interface PanchangamData {
   yamagandam: string;
   gulikaKalam: string;
   abhijitMuhurtham: string;
+  special: BilingualLabel | null;
   festival: BilingualLabel | null;
   notes: BilingualLabel | null;
   hasOverride: boolean;
@@ -49,6 +51,43 @@ const PAKSHA_NAMES: { shukla: BilingualLabel; krishna: BilingualLabel } = {
   shukla: { te: "శుక్ల పక్షం", en: "Shukla Paksha" },
   krishna: { te: "కృష్ణ పక్షం", en: "Krishna Paksha" },
 };
+
+const AYANAM_NAMES: { uttarayanam: BilingualLabel; dakshinayanam: BilingualLabel } = {
+  uttarayanam: { te: "ఉత్తరాయణం", en: "Uttarayanam" },
+  dakshinayanam: { te: "దక్షిణాయణం", en: "Dakshinayanam" },
+};
+
+// Monthly Sanatana Dharma observances by 0-based Tithi index (0..14 Shukla, 15..29 Krishna)
+const SANATANA_SPECIAL_BY_TITHI: Partial<Record<number, BilingualLabel>> = {
+  3: { te: "వినాయక చతుర్థి", en: "Vinayaka Chaturthi" },
+  5: { te: "స్కంద షష్ఠి", en: "Skanda Shashthi" },
+  7: { te: "దుర్గాష్టమి", en: "Durgashtami" },
+  10: { te: "శుక్ల ఏకాదశి", en: "Shukla Ekadashi" },
+  12: { te: "ప్రదోషం", en: "Pradosham" },
+  14: { te: "పౌర్ణమి", en: "Pournami" },
+  18: { te: "సంకష్టహర చతుర్థి", en: "Sankashti Chaturthi" },
+  22: { te: "కాలాష్టమి", en: "Kalashtami" },
+  25: { te: "కృష్ణ ఏకాదశి", en: "Krishna Ekadashi" },
+  27: { te: "ప్రదోషం", en: "Pradosham" },
+  28: { te: "మాస శివరాత్రి", en: "Masa Shivaratri" },
+  29: { te: "అమావాస్య", en: "Amavasya" },
+};
+
+// Solar ingress (Sankramanam) names indexed by entered sidereal Rashi (0=Mesha..11=Meena)
+const SANKRAMANAM_BY_SIGN: BilingualLabel[] = [
+  { te: "మేష సంక్రమణం", en: "Mesha Sankramanam" },
+  { te: "వృషభ సంక్రమణం", en: "Vrishabha Sankramanam" },
+  { te: "మిథున సంక్రమణం", en: "Mithuna Sankramanam" },
+  { te: "కర్కాటక సంక్రమణం", en: "Karkataka Sankramanam" },
+  { te: "సింహ సంక్రమణం", en: "Simha Sankramanam" },
+  { te: "కన్యా సంక్రమణం", en: "Kanya Sankramanam" },
+  { te: "తులా సంక్రమణం", en: "Tula Sankramanam" },
+  { te: "వృశ్చిక సంక్రమణం", en: "Vrishchika Sankramanam" },
+  { te: "ధనుర్ సంక్రమణం", en: "Dhanu Sankramanam" },
+  { te: "మకర సంక్రమణం (సంక్రాంతి)", en: "Makara Sankramanam (Sankranti)" },
+  { te: "కుంభ సంక్రమణం", en: "Kumbha Sankramanam" },
+  { te: "మీన సంక్రమణం", en: "Meena Sankramanam" },
+];
 
 const TITHI_BASE_NAMES: BilingualLabel[] = [
   { te: "పాడ్యమి", en: "Pratipada" },
@@ -331,11 +370,36 @@ export function calculatePanchangam(dateStr?: string): PanchangamData {
   const sunsetDate = sunsetResult?.date ?? new Date(istMidnightUtc.getTime() + 18 * 3600 * 1000);
 
   // Evaluate Panchangam limbs at Sunrise (standard Udaya Tithi convention)
+  const { sun: sunAtSunrise } = getSiderealLongitudes(sunriseDate);
+  const ayanam =
+    sunAtSunrise >= 270 || sunAtSunrise < 90
+      ? AYANAM_NAMES.uttarayanam
+      : AYANAM_NAMES.dakshinayanam;
+
   const tithiIdx = getTithiIndex(sunriseDate);
   const nakshatraIdx = getNakshatraIndex(sunriseDate);
   const yogaIdx = getYogaIndex(sunriseDate);
   const karana = getKaranaLabel(sunriseDate);
   const paksha = tithiIdx < 15 ? PAKSHA_NAMES.shukla : PAKSHA_NAMES.krishna;
+
+  // Detect Sankramanam (solar ingress into a new sidereal Rashi during this IST day)
+  const { sun: sunAtDayStart } = getSiderealLongitudes(istMidnightUtc);
+  const { sun: sunAtDayEnd } = getSiderealLongitudes(
+    new Date(istMidnightUtc.getTime() + 24 * 3600 * 1000),
+  );
+  const startSign = Math.floor(sunAtDayStart / 30) % 12;
+  const endSign = Math.floor(sunAtDayEnd / 30) % 12;
+  const sankramanam = startSign !== endSign ? SANKRAMANAM_BY_SIGN[endSign] : null;
+  const tithiSpecial = SANATANA_SPECIAL_BY_TITHI[tithiIdx] ?? null;
+
+  const specialParts = [sankramanam, tithiSpecial].filter(Boolean) as BilingualLabel[];
+  const special: BilingualLabel | null =
+    specialParts.length > 0
+      ? {
+          te: specialParts.map((p) => p.te).join(" · "),
+          en: specialParts.map((p) => p.en).join(" · "),
+        }
+      : null;
 
   // Approximate Amanta Telugu Masa using Sun's sidereal sign at the most recent New Moon
   const prevNewMoonApprox = new Date(sunriseDate.getTime() - tithiIdx * 0.98435 * 86400000);
@@ -368,6 +432,7 @@ export function calculatePanchangam(dateStr?: string): PanchangamData {
     date: targetDate,
     formattedDate: formatDisplayDate(targetDate),
     vaara: VAARA_NAMES[weekday],
+    ayanam,
     masa,
     paksha,
     tithi: getTithiLabel(tithiIdx),
@@ -382,6 +447,7 @@ export function calculatePanchangam(dateStr?: string): PanchangamData {
     yamagandam: makeSegmentRange(YAMA_SEGMENT[weekday]),
     gulikaKalam: makeSegmentRange(GULIKA_SEGMENT[weekday]),
     abhijitMuhurtham,
+    special,
     festival: null,
     notes: null,
     hasOverride: false,

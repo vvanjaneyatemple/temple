@@ -42,6 +42,7 @@ export default async function PanchangamPage({
   const nextDate = shiftDateString(selectedDate, 1);
 
   const data = await getPanchangamForDate(selectedDate);
+  const todaySpecial = data.festival ?? data.special;
 
   return (
     <>
@@ -107,7 +108,7 @@ export default async function PanchangamPage({
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-soft">
               <CalendarDays className="h-4 w-4" />
-              {data.masa[locale]} · {data.paksha[locale]}
+              {data.ayanam[locale]} · {data.masa[locale]} · {data.paksha[locale]}
             </p>
             <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
               {data.formattedDate[locale]}
@@ -133,10 +134,13 @@ export default async function PanchangamPage({
           </div>
         </div>
 
-        {data.festival ? (
+        {todaySpecial ? (
           <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gold/20 px-4 py-2 text-sm font-semibold text-gold-soft ring-1 ring-gold/40">
             <Sparkles className="h-4 w-4 shrink-0" />
-            <span>{data.festival[locale]}</span>
+            <span>
+              {isTe ? "నేటి విశేషం: " : "Today's Special: "}
+              {todaySpecial[locale]}
+            </span>
           </div>
         ) : null}
       </div>
@@ -158,6 +162,10 @@ export default async function PanchangamPage({
             {isTe ? "పంచాంగ వివరాలు" : "Panchangam Details"}
           </h3>
           <dl className="mt-4 divide-y divide-sand text-sm">
+            <div className="flex justify-between gap-4 py-3">
+              <dt className="font-medium text-stone-600">{isTe ? "ఆయనం" : "Ayanam"}</dt>
+              <dd className="text-right font-semibold text-stone-900">{data.ayanam[locale]}</dd>
+            </div>
             <div className="flex justify-between gap-4 py-3">
               <dt className="font-medium text-stone-600">{isTe ? "మాసం" : "Masa"}</dt>
               <dd className="text-right font-semibold text-stone-900">{data.masa[locale]}</dd>

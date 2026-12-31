@@ -13,6 +13,7 @@ export function PanchangamCard({
   compact?: boolean;
 }) {
   const isTe = locale === "te";
+  const todaySpecial = data.festival ?? data.special;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-sand bg-white shadow-sm">
@@ -28,7 +29,7 @@ export function PanchangamCard({
               {isTe ? "ఈరోజు పంచాంగం" : "Today's Panchangam"}
             </p>
             <p className="truncate text-[11px] text-white/80">
-              {data.masa[locale]} · {data.paksha[locale]}
+              {data.ayanam[locale]} · {data.masa[locale]} · {data.paksha[locale]}
             </p>
           </div>
         </div>
@@ -41,10 +42,13 @@ export function PanchangamCard({
         </Link>
       </div>
 
-      {data.festival ? (
+      {todaySpecial ? (
         <div className="flex items-center gap-1.5 border-b border-gold/30 bg-amber-50/80 px-4 py-2 text-xs font-semibold text-maroon">
           <Sparkles className="h-3.5 w-3.5 shrink-0 text-gold" />
-          <span className="truncate">{data.festival[locale]}</span>
+          <span className="truncate">
+            {isTe ? "నేటి విశేషం: " : "Today's Special: "}
+            {todaySpecial[locale]}
+          </span>
         </div>
       ) : null}
 
