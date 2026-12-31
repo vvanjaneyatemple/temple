@@ -1,8 +1,11 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, Camera, PlayCircle } from "lucide-react";
+import { ArrowRight, CalendarDays, Camera, PlayCircle } from "lucide-react";
 import { isLocale, ui, type Locale } from "@/lib/i18n";
 import { getPublicFestivals } from "@/lib/queries/public";
 import { PageContainer, PageHeader } from "@/components/page-shell";
+
+export const revalidate = 300;
 
 export default async function FestivalsPage({
   params,
@@ -21,26 +24,29 @@ export default async function FestivalsPage({
       <PageContainer>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {festivals.map((festival) => (
-            <article
+            <Link
               key={festival.slug}
-              className="rounded-2xl border border-sand bg-white p-5 shadow-sm"
+              href={`/${locale}/festivals/${festival.slug}`}
+              className="group flex flex-col justify-between rounded-2xl border border-sand bg-white p-5 shadow-sm transition hover:border-gold hover:bg-ivory/40"
             >
-              <span className="inline-flex rounded-full bg-sand p-2.5 text-maroon">
-                <CalendarDays className="h-5 w-5" />
-              </span>
-              <h2 className="mt-3 font-serif text-lg font-bold text-stone-900">
-                {festival.name[locale]}
-              </h2>
-              <p className="mt-1 text-sm text-stone-600">{festival.occasion[locale]}</p>
-              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-stone-500">
-                <span className="inline-flex items-center gap-1">
-                  <Camera className="h-3.5 w-3.5 text-gold" /> {t.photosSoon}
+              <div>
+                <span className="inline-flex rounded-full bg-sand p-2.5 text-maroon">
+                  <CalendarDays className="h-5 w-5" />
                 </span>
-                <span className="inline-flex items-center gap-1">
-                  <PlayCircle className="h-3.5 w-3.5 text-gold" /> {t.noVideos}
+                <h2 className="mt-3 font-serif text-lg font-bold text-stone-900 group-hover:text-maroon">
+                  {festival.name[locale]}
+                </h2>
+                <p className="mt-1 text-sm text-stone-600">{festival.occasion[locale]}</p>
+              </div>
+              <p className="mt-4 flex items-center justify-between text-xs font-semibold text-maroon">
+                <span className="inline-flex items-center gap-2 text-stone-500">
+                  <Camera className="h-3.5 w-3.5 text-gold" />
+                  <PlayCircle className="h-3.5 w-3.5 text-gold" />
+                  {locale === "te" ? "ఫోటోలు & వీడియోలు" : "Photos & Videos"}
                 </span>
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
               </p>
-            </article>
+            </Link>
           ))}
         </div>
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-stone-500">

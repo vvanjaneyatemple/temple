@@ -259,17 +259,20 @@ export default async function HomePage({
         />
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {festivals.map((festival) => (
-            <li
-              key={festival.slug}
-              className="flex items-start gap-2.5 rounded-xl border border-sand bg-white p-3.5 shadow-sm"
-            >
-              <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <span className="min-w-0">
-                <span className="block text-sm font-bold text-stone-900">
-                  {festival.name[locale]}
+            <li key={festival.slug}>
+              <Link
+                href={`/${locale}/festivals/${festival.slug}`}
+                className="group flex h-full items-start gap-2.5 rounded-xl border border-sand bg-white p-3.5 shadow-sm transition hover:border-gold hover:bg-ivory/40"
+              >
+                <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center justify-between gap-2 text-sm font-bold text-stone-900 group-hover:text-maroon">
+                    <span>{festival.name[locale]}</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-maroon/50 transition group-hover:translate-x-0.5 group-hover:text-maroon" />
+                  </span>
+                  <span className="block text-xs text-stone-600">{festival.occasion[locale]}</span>
                 </span>
-                <span className="block text-xs text-stone-600">{festival.occasion[locale]}</span>
-              </span>
+              </Link>
             </li>
           ))}
         </ul>
