@@ -16,7 +16,9 @@ export interface BilingualLabel {
 export interface PanchangamData {
   date: string; // YYYY-MM-DD in IST
   formattedDate: BilingualLabel;
+  samvatsaram: BilingualLabel;
   vaara: BilingualLabel;
+  sanskritVaara: BilingualLabel;
   ayanam: BilingualLabel;
   masa: BilingualLabel;
   paksha: BilingualLabel;
@@ -44,13 +46,87 @@ export interface PanchangamData {
 }
 
 const VAARA_NAMES: BilingualLabel[] = [
-  { te: "ఆదివారం", en: "Sunday (Bhānuvāra)" },
-  { te: "సోమవారం", en: "Monday (Somavāra)" },
-  { te: "మంగళవారం", en: "Tuesday (Maṅgalavāra)" },
-  { te: "బుధవారం", en: "Wednesday (Budhavāra)" },
-  { te: "గురువారం", en: "Thursday (Guruvāra)" },
-  { te: "శుక్రవారం", en: "Friday (Śukravāra)" },
-  { te: "శనివారం", en: "Saturday (Śanivāra)" },
+  { te: "ఆదివారం", en: "Sunday" },
+  { te: "సోమవారం", en: "Monday" },
+  { te: "మంగళవారం", en: "Tuesday" },
+  { te: "బుధవారం", en: "Wednesday" },
+  { te: "గురువారం", en: "Thursday" },
+  { te: "శుక్రవారం", en: "Friday" },
+  { te: "శనివారం", en: "Saturday" },
+];
+
+const SANSKRIT_VAARA_NAMES: BilingualLabel[] = [
+  { te: "భానువాసరం", en: "Bhanuvasara" },
+  { te: "ఇందువాసరం", en: "Induvasara" },
+  { te: "భౌమవాసరం", en: "Bhaumavasara" },
+  { te: "సౌమ్యవాసరం", en: "Saumyavasara" },
+  { te: "గురువాసరం", en: "Guruvasara" },
+  { te: "భృగువాసరం", en: "Bhriguvasara" },
+  { te: "స్థిరవాసరం", en: "Sthiravasara" },
+];
+
+// 60-year Telugu Samvatsaram cycle (0 = Prabhava [1987], ..., 39 = Parabhava [2026], ..., 59 = Akshaya)
+const SAMVATSARAM_NAMES: BilingualLabel[] = [
+  { te: "ప్రభవ", en: "Prabhava" },
+  { te: "విభవ", en: "Vibhava" },
+  { te: "శుక్ల", en: "Shukla" },
+  { te: "ప్రమోదూత", en: "Pramoduta" },
+  { te: "ప్రజోత్పత్తి", en: "Prajotpatti" },
+  { te: "ఆంగీరస", en: "Angirasa" },
+  { te: "శ్రీముఖ", en: "Srimukha" },
+  { te: "భావ", en: "Bhava" },
+  { te: "యువ", en: "Yuva" },
+  { te: "ధాత", en: "Dhata" },
+  { te: "ఈశ్వర", en: "Ishwara" },
+  { te: "బహుధాన్య", en: "Bahudhanya" },
+  { te: "ప్రమాది", en: "Pramadi" },
+  { te: "విక్రమ", en: "Vikrama" },
+  { te: "వృష", en: "Vrisha" },
+  { te: "చిత్రభాను", en: "Chitrabhanu" },
+  { te: "స్వభాను", en: "Swabhanu" },
+  { te: "తారణ", en: "Tarana" },
+  { te: "పార్థివ", en: "Parthiva" },
+  { te: "వ్యయ", en: "Vyaya" },
+  { te: "సర్వజిత్తు", en: "Sarvajit" },
+  { te: "సర్వధారి", en: "Sarvadhari" },
+  { te: "విరోధి", en: "Virodhi" },
+  { te: "వికృతి", en: "Vikriti" },
+  { te: "ఖర", en: "Khara" },
+  { te: "నందన", en: "Nandana" },
+  { te: "విజయ", en: "Vijaya" },
+  { te: "జయ", en: "Jaya" },
+  { te: "మన్మథ", en: "Manmatha" },
+  { te: "దుర్ముఖి", en: "Durmukhi" },
+  { te: "హేవిళంబి", en: "Hevilambi" },
+  { te: "విళంబి", en: "Vilambi" },
+  { te: "వికారి", en: "Vikari" },
+  { te: "శార్వరి", en: "Sharvari" },
+  { te: "ప్లవ", en: "Plava" },
+  { te: "శుభకృతు", en: "Shubhakrit" },
+  { te: "శోభకృతు", en: "Shobhakrit" },
+  { te: "క్రోధి", en: "Krodhi" },
+  { te: "విశ్వావసు", en: "Vishwavasu" },
+  { te: "పరాభవ", en: "Parabhava" },
+  { te: "ప్లవంగ", en: "Plavanga" },
+  { te: "కీలక", en: "Kilaka" },
+  { te: "సౌమ్య", en: "Saumya" },
+  { te: "సాధారణ", en: "Sadharana" },
+  { te: "విరోధికృతు", en: "Virodhikrit" },
+  { te: "పరీధావి", en: "Paridhavi" },
+  { te: "ప్రమాదీచ", en: "Pramadicha" },
+  { te: "ఆనంద", en: "Ananda" },
+  { te: "రాక్షస", en: "Rakshasa" },
+  { te: "నల", en: "Nala" },
+  { te: "పింగళ", en: "Pingala" },
+  { te: "కాళయుక్తి", en: "Kalayukti" },
+  { te: "సిద్ధార్థి", en: "Siddharthi" },
+  { te: "రౌద్రి", en: "Raudri" },
+  { te: "దుర్మతి", en: "Durmati" },
+  { te: "దుందుభి", en: "Dundubhi" },
+  { te: "రుధిరోద్గారి", en: "Rudhirodgari" },
+  { te: "రక్తాక్షి", en: "Raktakshi" },
+  { te: "క్రోధన", en: "Krodhana" },
+  { te: "అక్షయ", en: "Akshaya" },
 ];
 
 const PAKSHA_NAMES: { shukla: BilingualLabel; krishna: BilingualLabel } = {
@@ -457,6 +533,15 @@ export function calculatePanchangam(dateStr?: string): PanchangamData {
   const masaIdx = Math.floor(sunAtNewMoon / 30) % 12;
   const masa = MASA_BY_SUN_SIGN[masaIdx];
 
+  // Telugu Samvatsaram changes on Ugadi (start of Chaitra Masa, masaIdx === 11).
+  // During Jan–Apr while still in Pushya/Magha/Phalguna (masaIdx 8..10), it is the previous Ugadi's year.
+  const ugadiYear = month <= 4 && masaIdx >= 8 && masaIdx <= 10 ? year - 1 : year;
+  const samvatsaramBase = SAMVATSARAM_NAMES[((ugadiYear - 1987) % 60 + 60) % 60];
+  const samvatsaram: BilingualLabel = {
+    te: `శ్రీ ${samvatsaramBase.te} నామ సంవత్సరం`,
+    en: `Sri ${samvatsaramBase.en} Nama Samvatsaram`,
+  };
+
   // Find transition times for Tithi & Nakshatra
   const tithiEnd = findTransitionTime(sunriseDate, getTithiIndex);
   const nakshatraEnd = findTransitionTime(sunriseDate, getNakshatraIndex);
@@ -481,7 +566,9 @@ export function calculatePanchangam(dateStr?: string): PanchangamData {
   return {
     date: targetDate,
     formattedDate: formatDisplayDate(targetDate),
+    samvatsaram,
     vaara: VAARA_NAMES[weekday],
+    sanskritVaara: SANSKRIT_VAARA_NAMES[weekday],
     ayanam,
     masa,
     paksha,

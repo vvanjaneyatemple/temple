@@ -111,12 +111,15 @@ export default async function PanchangamPage({
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-soft">
               <CalendarDays className="h-4 w-4" />
-              {data.ayanam[locale]} · {data.masa[locale]} · {data.paksha[locale]}
+              {data.samvatsaram[locale]} · {data.ayanam[locale]} · {data.masa[locale]} ·{" "}
+              {data.paksha[locale]}
             </p>
             <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
               {data.formattedDate[locale]}
             </h2>
-            <p className="mt-1 text-sm text-white/85">{data.vaara[locale]}</p>
+            <p className="mt-1 text-sm text-white/85">
+              {data.vaara[locale]} ({data.sanskritVaara[locale]})
+            </p>
           </div>
 
           <div className="flex gap-4 rounded-xl bg-white/10 px-4 py-3 text-sm ring-1 ring-white/20">
@@ -177,8 +180,22 @@ export default async function PanchangamPage({
           </h3>
           <dl className="mt-4 divide-y divide-sand text-sm">
             <div className="flex justify-between gap-4 py-3">
+              <dt className="font-medium text-stone-600">
+                {isTe ? "సంవత్సరం" : "Samvatsaram"}
+              </dt>
+              <dd className="text-right font-semibold text-maroon">{data.samvatsaram[locale]}</dd>
+            </div>
+            <div className="flex justify-between gap-4 py-3">
               <dt className="font-medium text-stone-600">{isTe ? "ఆయనం" : "Ayanam"}</dt>
               <dd className="text-right font-semibold text-stone-900">{data.ayanam[locale]}</dd>
+            </div>
+            <div className="flex justify-between gap-4 py-3">
+              <dt className="font-medium text-stone-600">
+                {isTe ? "వారం (వాసరం)" : "Vaara (Sanskrit)"}
+              </dt>
+              <dd className="text-right font-semibold text-stone-900">
+                {data.vaara[locale]} · {data.sanskritVaara[locale]}
+              </dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
               <dt className="font-medium text-stone-600">{isTe ? "మాసం" : "Masa"}</dt>

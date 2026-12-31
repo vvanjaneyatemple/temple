@@ -29,7 +29,10 @@ export function PanchangamCard({
               {isTe ? "ఈరోజు పంచాంగం" : "Today's Panchangam"}
             </p>
             <p className="truncate text-[11px] text-white/80">
-              {data.ayanam[locale]} · {data.masa[locale]} · {data.paksha[locale]}
+              {data.samvatsaram[locale]} · {data.ayanam[locale]}
+            </p>
+            <p className="truncate text-[11px] text-gold-soft/90">
+              {data.masa[locale]} · {data.paksha[locale]} · {data.sanskritVaara[locale]}
             </p>
           </div>
         </div>
