@@ -85,8 +85,8 @@ export default async function HomePage({
               <>
                 <span className="mr-2 text-gold-soft">✦</span>
                 మనోజవం మారుతతుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్ ।
-                <br className="sm:hidden" />{" "}
-                <span className="sm:ml-1">వాతాత్మజం వానరయూథముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే ॥</span>
+                <br />
+                వాతాత్మజం వానరయూథముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే ॥
                 <span className="ml-2 text-gold-soft">✦</span>
               </>
             ) : (
@@ -105,7 +105,7 @@ export default async function HomePage({
             )}
           </p>
         </div>
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:py-12">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-7 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:py-9">
           <div>
             <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">
               {TEMPLE.name[locale]}
@@ -135,7 +135,7 @@ export default async function HomePage({
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl ring-2 ring-gold/50 shadow-lg">
+          <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl ring-2 ring-gold/50 shadow-lg">
             <div className="relative w-full" style={{ aspectRatio: "4 / 3" }}>
               <Image
                 src={heroImage}
@@ -199,52 +199,51 @@ export default async function HomePage({
       </section>
 
       {/* Festivals */}
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <SectionHeading
           title={t.upcomingFestivals}
           href={`/${locale}/festivals`}
           linkLabel={t.viewAll}
         />
-        <ul className="grid gap-x-10 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {festivals.map((festival) => (
             <li
               key={festival.slug}
-              className="flex items-start gap-3 border-b border-sand py-3"
+              className="flex items-start gap-2.5 rounded-xl border border-sand bg-white p-3.5 shadow-sm"
             >
               <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <span className="min-w-0">
                 <span className="block text-sm font-bold text-stone-900">
                   {festival.name[locale]}
                 </span>
-                <span className="block text-sm text-stone-600">{festival.occasion[locale]}</span>
+                <span className="block text-xs text-stone-600">{festival.occasion[locale]}</span>
               </span>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Gallery preview — small thumbnails */}
-      <section className="bg-ivory py-8">
+      {/* Gallery preview */}
+      <section className="bg-ivory py-6">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading title={t.featuredPhotos} href={`/${locale}/gallery`} linkLabel={t.viewAll} />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             {featuredDeities.map((deity) => (
               <Link
                 key={deity.slug}
                 href={`/${locale}/gallery`}
-                style={{ maxWidth: "360px" }}
                 className="group relative block w-full overflow-hidden rounded-2xl shadow-sm"
               >
-                <div className="relative aspect-[16/10]">
+                <div className="relative aspect-[16/9]">
                   <Image
                     src={deity.image!}
                     alt={deity.name[locale]}
                     fill
-                    sizes="360px"
+                    sizes="(max-width: 640px) 100vw, 50vw"
                     className="object-cover object-[center_25%] transition duration-500 group-hover:scale-105"
                   />
                 </div>
-                <span className="absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-maroon-dark/80 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-maroon-dark/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">
                   <Camera className="h-3.5 w-3.5" /> {deity.name[locale]}
                 </span>
               </Link>
@@ -255,10 +254,10 @@ export default async function HomePage({
       </section>
 
       {/* Videos + live */}
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <SectionHeading title={t.videosTitle} href={`/${locale}/videos`} linkLabel={t.viewAll} />
-        <div className="grid gap-4 lg:grid-cols-2">
-          <article className="w-full rounded-2xl border border-sand bg-white p-4 shadow-sm" style={{ maxWidth: "460px" }}>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <article className="w-full rounded-2xl border border-sand bg-white p-5 shadow-sm">
             <h3 className="flex flex-wrap items-center gap-2 font-serif text-base font-bold text-maroon">
               <Radio className="h-4 w-4 text-red-600" /> {t.liveDarshan}
               {live.effectivelyLive ? (
@@ -269,7 +268,7 @@ export default async function HomePage({
               ) : null}
             </h3>
             {live.effectivelyLive && live.videoId ? (
-              <div className="mt-3" style={{ maxWidth: "360px" }}>
+              <div className="mt-3">
                 <YoutubeEmbed
                   videoId={live.videoId}
                   type="video"
@@ -292,12 +291,12 @@ export default async function HomePage({
             )}
           </article>
 
-          <article className="w-full rounded-2xl border border-sand bg-white p-4 shadow-sm" style={{ maxWidth: "460px" }}>
+          <article className="w-full rounded-2xl border border-sand bg-white p-5 shadow-sm">
             <h3 className="flex items-center gap-2 font-serif text-base font-bold text-maroon">
               <PlayCircle className="h-4 w-4 text-gold" /> {t.videosTitle}
             </h3>
             {featuredVideo ? (
-              <div className="mt-3" style={{ maxWidth: "360px" }}>
+              <div className="mt-3">
                 <YoutubeEmbed
                   videoId={featuredVideo.videoId}
                   type={featuredVideo.type}
@@ -324,7 +323,7 @@ export default async function HomePage({
       </section>
 
       {/* Donations */}
-      <section className="bg-ivory py-8">
+      <section className="bg-ivory py-6">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading title={t.donationTitle} href={`/${locale}/donations`} linkLabel={t.viewAll} />
           <DonationSection locale={locale} />
