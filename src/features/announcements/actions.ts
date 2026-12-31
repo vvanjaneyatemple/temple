@@ -99,6 +99,8 @@ export async function updateAnnouncement(formData: FormData) {
   const title_en = String(formData.get("title_en") ?? "").trim() || null;
   const content_te = String(formData.get("content_te") ?? "").trim() || null;
   const content_en = String(formData.get("content_en") ?? "").trim() || null;
+  const start_date = String(formData.get("start_date") ?? "").trim() || null;
+  const end_date = String(formData.get("end_date") ?? "").trim() || null;
   if (!title_te && !title_en) throw new Error("Please enter a title.");
 
   const { error } = await supabase
@@ -108,6 +110,8 @@ export async function updateAnnouncement(formData: FormData) {
       title_en,
       content_te,
       content_en,
+      start_date,
+      end_date,
       status: formData.get("status") === "published" ? "published" : "draft",
       is_important: formData.get("is_important") === "on",
       updated_by: ctx.profile.id,

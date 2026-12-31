@@ -220,6 +220,28 @@ export default async function AdminAnnouncementsPage() {
                         placeholder="Details (English)"
                         className="rounded-lg border border-sand bg-white px-2.5 py-1.5 text-xs"
                       />
+                      <div>
+                        <label className="block text-[11px] font-medium text-stone-600">
+                          Start Date
+                        </label>
+                        <input
+                          type="date"
+                          name="start_date"
+                          defaultValue={row.start_date ?? ""}
+                          className="mt-0.5 w-full rounded-lg border border-sand bg-white px-2.5 py-1.5 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-medium text-stone-600">
+                          End Date (optional)
+                        </label>
+                        <input
+                          type="date"
+                          name="end_date"
+                          defaultValue={row.end_date ?? ""}
+                          className="mt-0.5 w-full rounded-lg border border-sand bg-white px-2.5 py-1.5 text-xs"
+                        />
+                      </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
                       <select
