@@ -39,7 +39,7 @@ export default async function AnnouncementsPage({
             const start = announcement.startDate;
             const end = announcement.endDate;
             const isToday =
-              Boolean(start) && start! <= todayIst && (end || start!) >= todayIst;
+              Boolean(start) && start === todayIst && (!end || end === todayIst);
             const dateLabel = start
               ? end && end !== start
                 ? `${formatEventDate(start, locale)} – ${formatEventDate(end, locale)}`
