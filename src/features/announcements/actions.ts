@@ -99,23 +99,27 @@ export async function updateAnnouncement(formData: FormData) {
   const title_en = String(formData.get("title_en") ?? "").trim() || null;
   const content_te = String(formData.get("content_te") ?? "").trim() || null;
   const content_en = String(formData.get("content_en") ?? "").trim() || null;
-  const start_date = String(formData.get("start_date") ?? "").trim() || null;
-  const end_date = String(formData.get("end_date") ?? "").trim() || null;
+  const rawStartDate = String(formData.get("start_date") ?? "").trim();
+  const rawEndDate = String(formData.get("end_date") ?? "").trim() || null;
   if (!title_te && !title_en) throw new Error("Please enter a title.");
+
+  const updatePayload: Record<string, unknown> = {
+    title_te,
+    title_en,
+    content_te,
+    content_en,
+    end_date: rawStartDate && rawEndDate && rawEndDate < rawStartDate ? rawStartDate : rawEndDate,
+    status: formData.get("status") === "published" ? "published" : "draft",
+    is_important: formData.get("is_important") === "on",
+    updated_by: ctx.profile.id,
+  };
+  if (rawStartDate) {
+    updatePayload.start_date = rawStartDate;
+  }
 
   const { error } = await supabase
     .from("announcements")
-    .update({
-      title_te,
-      title_en,
-      content_te,
-      content_en,
-      start_date,
-      end_date,
-      status: formData.get("status") === "published" ? "published" : "draft",
-      is_important: formData.get("is_important") === "on",
-      updated_by: ctx.profile.id,
-    })
+    .update(updatePayload)
     .eq("id", id);
 
   if (error) throw new Error(error.message);

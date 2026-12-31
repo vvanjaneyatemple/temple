@@ -227,7 +227,8 @@ export default async function AdminAnnouncementsPage() {
                         <input
                           type="date"
                           name="start_date"
-                          defaultValue={row.start_date ?? ""}
+                          required
+                          defaultValue={row.start_date ?? today}
                           className="mt-0.5 w-full rounded-lg border border-sand bg-white px-2.5 py-1.5 text-xs"
                         />
                       </div>
