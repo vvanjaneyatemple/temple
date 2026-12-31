@@ -206,6 +206,9 @@ export const FESTIVALS: Festival[] = [
 export interface Announcement {
   title: LocalizedText;
   body: LocalizedText;
+  startDate?: string | null;
+  endDate?: string | null;
+  isImportant?: boolean;
   isSample?: boolean;
 }
 

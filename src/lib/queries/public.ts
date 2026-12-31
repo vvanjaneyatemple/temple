@@ -1,5 +1,6 @@
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { galleryPublicUrl } from "@/lib/storage";
+import { getTodayIstDateString } from "@/lib/panchangam";
 import {
   ANNOUNCEMENTS,
   DEITIES,
@@ -15,16 +16,36 @@ export async function getPublicAnnouncements(): Promise<Announcement[]> {
     const supabase = createSupabasePublicClient();
     const { data, error } = await supabase
       .from("announcements")
-      .select("title_te, title_en, content_te, content_en")
+      .select("title_te, title_en, content_te, content_en, start_date, end_date, is_important")
       .eq("status", "published")
       .is("deleted_at", null)
+      .order("start_date", { ascending: true, nullsFirst: false })
       .order("is_important", { ascending: false })
       .order("created_at", { ascending: false })
-      .limit(20);
+      .limit(30);
 
     if (error || !data || data.length === 0) return ANNOUNCEMENTS;
 
-    return data.map((row) => ({
+    const todayIst = getTodayIstDateString();
+
+    // Keep active and upcoming announcements (visible through the full event day in IST)
+    const active = data.filter((row) => {
+      const effectiveEnd = row.end_date || row.start_date;
+      if (!effectiveEnd) return true;
+      return effectiveEnd >= todayIst;
+    });
+
+    if (active.length === 0) return ANNOUNCEMENTS;
+
+    // Sort by start_date ascending (soonest first), with important items first on the same date
+    active.sort((a, b) => {
+      const da = a.start_date || "9999-12-31";
+      const db = b.start_date || "9999-12-31";
+      if (da !== db) return da.localeCompare(db);
+      return Number(Boolean(b.is_important)) - Number(Boolean(a.is_important));
+    });
+
+    return active.map((row) => ({
       title: {
         te: row.title_te || row.title_en || "",
         en: row.title_en || row.title_te || "",
@@ -33,6 +54,9 @@ export async function getPublicAnnouncements(): Promise<Announcement[]> {
         te: row.content_te || row.content_en || "",
         en: row.content_en || row.content_te || "",
       },
+      startDate: row.start_date ?? null,
+      endDate: row.end_date ?? null,
+      isImportant: Boolean(row.is_important),
     }));
   } catch {
     return ANNOUNCEMENTS;

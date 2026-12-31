@@ -23,8 +23,20 @@ import { PanchangamCard } from "@/components/panchangam-card";
 import { YoutubeEmbed } from "@/components/youtube-embed";
 import { TimingsSection } from "@/components/timings-section";
 import { getPanchangamForDate } from "@/lib/queries/panchangam";
+import { getTodayIstDateString } from "@/lib/panchangam";
 
 export const revalidate = 300;
+
+function formatEventDate(dateStr: string, locale: Locale): string {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  if (!y || !m || !d) return dateStr;
+  return new Intl.DateTimeFormat(locale === "te" ? "te-IN" : "en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(y, m - 1, d, 12, 0, 0)));
+}
 
 function SectionHeading({
   title,
@@ -109,15 +121,9 @@ export default async function HomePage({
         </div>
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-5 sm:px-6 md:grid-cols-[1fr_auto] md:py-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold-soft">
-              {t.heroSubtitle}
-            </p>
-            <h1 className="mt-1 font-serif text-2xl font-bold leading-tight sm:text-3xl">
+            <h1 className="font-serif text-2xl font-bold leading-tight sm:text-3xl">
               {TEMPLE.name[locale]}
             </h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/85">
-              {t.welcomeText}
-            </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
               <a
                 href="#timings"
@@ -169,8 +175,12 @@ export default async function HomePage({
               <aside className="overflow-hidden rounded-2xl border border-sand bg-white shadow-sm">
                 <div className="flex items-center justify-between bg-maroon px-4 py-3 text-white">
                   <span className="inline-flex items-center gap-2 text-sm font-bold">
-                    <Megaphone className="h-4 w-4 text-gold-soft" />
-                    {t.announcements}
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-soft opacity-75" />
+                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold" />
+                    </span>
+                    <Megaphone className="h-4 w-4 animate-pulse text-gold-soft" />
+                    <span className="animate-pulse">{t.announcements}</span>
                   </span>
                   <Link
                     href={`/${locale}/announcements`}
@@ -190,18 +200,46 @@ export default async function HomePage({
                     {(announcements.length >= 3
                       ? [...announcements, ...announcements]
                       : announcements
-                    ).map((announcement, idx) => (
-                      <Link
-                        key={`${announcement.title.en}-${idx}`}
-                        href={`/${locale}/announcements`}
-                        className="block rounded-xl border border-sand/80 bg-ivory p-3 transition hover:border-gold"
-                      >
-                        <p className="text-sm font-bold text-maroon">{announcement.title[locale]}</p>
-                        <p className="mt-1 text-xs leading-relaxed text-stone-700">
-                          {announcement.body[locale]}
-                        </p>
-                      </Link>
-                    ))}
+                    ).map((announcement, idx) => {
+                      const todayIst = getTodayIstDateString();
+                      const start = announcement.startDate;
+                      const end = announcement.endDate;
+                      const isToday =
+                        Boolean(start) && start! <= todayIst && (end || start!) >= todayIst;
+                      const dateLabel = start
+                        ? end && end !== start
+                          ? `${formatEventDate(start, locale)} – ${formatEventDate(end, locale)}`
+                          : formatEventDate(start, locale)
+                        : null;
+
+                      return (
+                        <Link
+                          key={`${announcement.title.en}-${idx}`}
+                          href={`/${locale}/announcements`}
+                          className="block rounded-xl border border-sand/80 bg-ivory p-3 transition hover:border-gold"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <p className="text-sm font-bold text-maroon">
+                              {announcement.title[locale]}
+                            </p>
+                            {isToday ? (
+                              <span className="rounded-full bg-maroon px-2 py-0.5 text-[10px] font-bold text-gold-soft animate-pulse">
+                                {locale === "te" ? "ఈరోజు" : "Today"}
+                              </span>
+                            ) : null}
+                          </div>
+                          {dateLabel ? (
+                            <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-stone-500">
+                              <CalendarDays className="h-3 w-3 text-gold" />
+                              {dateLabel}
+                            </p>
+                          ) : null}
+                          <p className="mt-1 text-xs leading-relaxed text-stone-700">
+                            {announcement.body[locale]}
+                          </p>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               </aside>
