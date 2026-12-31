@@ -236,19 +236,40 @@ export const DONATION = {
   ifsc: "IDIB000V504",
 };
 
+function tePeriod(hour: number): string {
+  if (hour < 12) return "ఉదయం";
+  if (hour < 16) return "మధ్యాహ్నం";
+  return "సాయంత్రం";
+}
+
 export function formatTime(value: string, locale: Locale): string {
   const [hourRaw, minute = "00"] = value.split(":");
   const hour = Number(hourRaw);
+  const h12 = hour % 12 === 0 ? 12 : hour % 12;
   if (locale === "te") {
-    const prefix = hour < 12 ? "ఉదయం" : "సాయంత్రం";
-    const h12 = hour % 12 === 0 ? 12 : hour % 12;
-    return `${prefix} ${h12}:${minute}`;
+    return `${tePeriod(hour)} ${h12}:${minute}`;
   }
   const suffix = hour < 12 ? "AM" : "PM";
-  const h12 = hour % 12 === 0 ? 12 : hour % 12;
   return `${h12}:${minute} ${suffix}`;
 }
 
-export function formatRange(range: [string, string], locale: Locale): string {
-  return `${formatTime(range[0], locale)} - ${formatTime(range[1], locale)}`;
+export function formatRange(
+  range: [string, string],
+  locale: Locale,
+  options?: { omitLeadingPeriodInTe?: boolean },
+): string {
+  if (locale === "te") {
+    const [h1Raw, m1 = "00"] = range[0].split(":");
+    const [h2Raw, m2 = "00"] = range[1].split(":");
+    const h1 = Number(h1Raw);
+    const h2 = Number(h2Raw);
+    const p1 = tePeriod(h1);
+    const p2 = tePeriod(h2);
+    const t1 = `${h1 % 12 === 0 ? 12 : h1 % 12}:${m1}`;
+    const t2 = `${h2 % 12 === 0 ? 12 : h2 % 12}:${m2}`;
+    const startPart = options?.omitLeadingPeriodInTe ? t1 : `${p1} ${t1}`;
+    const endPart = p1 === p2 ? t2 : `${p2} ${t2}`;
+    return `${startPart} – ${endPart}`;
+  }
+  return `${formatTime(range[0], locale)} – ${formatTime(range[1], locale)}`;
 }

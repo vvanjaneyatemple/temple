@@ -82,17 +82,21 @@ export function TimingsSection({
           )}
 
           <dl className="mt-3 divide-y divide-sand text-sm">
-            <div className="flex items-center justify-between py-2">
+            <div className="flex items-center justify-between gap-3 py-2">
               <dt className="flex items-center gap-2 text-stone-700">
                 <Sun className="h-4 w-4 text-gold" /> {t.morning}
               </dt>
-              <dd className="font-semibold text-stone-900">{formatRange(todayHours.morning, locale)}</dd>
+              <dd className="whitespace-nowrap font-semibold text-stone-900">
+                {formatRange(todayHours.morning, locale, { omitLeadingPeriodInTe: true })}
+              </dd>
             </div>
-            <div className="flex items-center justify-between py-2">
+            <div className="flex items-center justify-between gap-3 py-2">
               <dt className="flex items-center gap-2 text-stone-700">
                 <Moon className="h-4 w-4 text-maroon" /> {t.evening}
               </dt>
-              <dd className="font-semibold text-stone-900">{formatRange(todayHours.evening, locale)}</dd>
+              <dd className="whitespace-nowrap font-semibold text-stone-900">
+                {formatRange(todayHours.evening, locale, { omitLeadingPeriodInTe: true })}
+              </dd>
             </div>
           </dl>
 
@@ -126,9 +130,9 @@ export function TimingsSection({
                     ) : null}
                   </p>
                   <p className="text-stone-600">
-                    {t.morning} {formatRange(entry.morning, locale)}
+                    {t.morning} {formatRange(entry.morning, locale, { omitLeadingPeriodInTe: true })}
                     <span className="mx-1.5 text-stone-300">|</span>
-                    {t.evening} {formatRange(entry.evening, locale)}
+                    {t.evening} {formatRange(entry.evening, locale, { omitLeadingPeriodInTe: true })}
                   </p>
                 </div>
               );
