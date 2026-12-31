@@ -77,28 +77,28 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hero — clean split layout with no text over the deity */}
+      {/* Hero — compact split layout with no text over the deity */}
       <section className="bg-maroon-dark text-white">
-        <div className="border-b border-gold/50 bg-gradient-to-r from-[#3e0b0b] via-[#6b1818] to-[#3e0b0b] shadow-inner">
-          <p className="mx-auto max-w-6xl px-4 py-3 text-center font-serif text-base font-semibold leading-relaxed tracking-wide text-[#FDE68A] drop-shadow-sm sm:px-6 sm:text-lg">
+        <div className="border-b border-gold/40 bg-gradient-to-r from-[#3e0b0b] via-[#6b1818] to-[#3e0b0b] shadow-inner">
+          <p className="mx-auto max-w-6xl px-4 py-2 text-center font-serif text-sm font-semibold leading-snug tracking-wide text-[#FDE68A] drop-shadow-sm sm:px-6 sm:text-base">
             {locale === "te" ? (
               <>
-                <span className="mr-2 text-gold-soft">✦</span>
+                <span className="mr-1.5 text-gold-soft">✦</span>
                 మనోజవం మారుతతుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్ ।
                 <br />
                 వాతాత్మజం వానరయూథముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే ॥
-                <span className="ml-2 text-gold-soft">✦</span>
+                <span className="ml-1.5 text-gold-soft">✦</span>
               </>
             ) : (
               <>
                 <span className="block">
-                  <span className="mr-2 text-gold-soft">✦</span>
+                  <span className="mr-1.5 text-gold-soft">✦</span>
                   मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम् ।
                   <br />
                   वातात्मजं वानरयूथमुख्यं श्रीरामदूतं शरणं प्रपद्ये ॥
-                  <span className="ml-2 text-gold-soft">✦</span>
+                  <span className="ml-1.5 text-gold-soft">✦</span>
                 </span>
-                <span className="mt-1 block text-xs font-normal italic text-amber-100/90 sm:text-sm">
+                <span className="mt-0.5 block text-[11px] font-normal italic text-amber-100/85 sm:text-xs">
                   Manojavam Marutatulyavegam Jitendriyam Buddhimatam Varishtham |
                   <br />
                   Vatatmajam Vanarayuthamukhyam Sriramadutam Sharanam Prapadye ||
@@ -107,44 +107,47 @@ export default async function HomePage({
             )}
           </p>
         </div>
-        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-7 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:py-9">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-5 sm:px-6 md:grid-cols-[1fr_auto] md:py-6">
           <div>
-            <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-soft">
+              {t.heroSubtitle}
+            </p>
+            <h1 className="mt-1 font-serif text-2xl font-bold leading-tight sm:text-3xl">
               {TEMPLE.name[locale]}
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/85">
               {t.welcomeText}
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-2.5">
               <a
                 href="#timings"
-                className="rounded-full bg-gold px-5 py-2 text-sm font-semibold text-maroon-dark shadow transition hover:bg-gold-soft"
+                className="rounded-full bg-gold px-4 py-1.5 text-xs font-semibold text-maroon-dark shadow transition hover:bg-gold-soft sm:text-sm"
               >
                 {t.todaysTimings}
               </a>
               <Link
                 href={`/${locale}/gallery`}
-                className="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold ring-1 ring-white/50 transition hover:bg-white/20"
+                className="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold ring-1 ring-white/50 transition hover:bg-white/20 sm:text-sm"
               >
                 {t.navGallery}
               </Link>
               <Link
                 href={`/${locale}/hanuman-chalisa`}
-                className="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-gold-soft ring-1 ring-gold/60 transition hover:bg-white/20"
+                className="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-gold-soft ring-1 ring-gold/60 transition hover:bg-white/20 sm:text-sm"
               >
                 {locale === "te" ? "హనుమాన్ చాలీసా" : "Hanuman Chalisa"}
               </Link>
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl ring-2 ring-gold/50 shadow-lg">
+          <div className="mx-auto w-full max-w-[280px] overflow-hidden rounded-2xl ring-2 ring-gold/50 shadow-lg md:mx-0 md:w-[280px]">
             <div className="relative w-full" style={{ aspectRatio: "4 / 3" }}>
               <Image
                 src={heroImage}
                 alt={TEMPLE.name[locale]}
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 384px"
+                sizes="(max-width: 768px) 100vw, 280px"
                 className="object-cover object-[center_20%]"
               />
             </div>
