@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone, PlayCircle } from "lucide-react";
 import { ui, type Locale } from "@/lib/i18n";
 import { TEMPLE } from "@/lib/sample-data";
+import { VisitCounter } from "@/components/visit-counter";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = ui[locale];
@@ -73,9 +74,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </nav>
       </div>
       <div className="border-t border-white/15">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-center text-xs text-amber-100/70 sm:px-6">
-          © {year} {TEMPLE.committee}. All rights reserved.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-center text-xs text-amber-100/70 sm:flex-row sm:px-6">
+          <p>© {year} {TEMPLE.committee}. All rights reserved.</p>
+          <VisitCounter locale={locale} />
+        </div>
       </div>
     </footer>
   );
