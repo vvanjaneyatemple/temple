@@ -159,44 +159,43 @@ export default async function HomePage({
               <TimingsSection locale={locale} hideTodayHeading />
             </div>
 
-            {/* Right pane: vertical scrolling Announcements */}
-            <aside className="overflow-hidden rounded-2xl border border-sand bg-white shadow-sm">
-              <div className="flex items-center justify-between bg-maroon px-4 py-3 text-white">
-                <span className="inline-flex items-center gap-2 text-sm font-bold">
-                  <Megaphone className="h-4 w-4 text-gold-soft" />
-                  {t.announcements}
-                </span>
-                <Link
-                  href={`/${locale}/announcements`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-gold-soft hover:text-white"
-                >
-                  {t.viewAll} <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-              <div className="h-72 overflow-hidden px-4 py-3">
-                <div className="announcement-vertical-track gap-3">
-                  {[...announcements, ...announcements].map((announcement, idx) => (
-                    <Link
-                      key={`${announcement.title.en}-${idx}`}
-                      href={`/${locale}/announcements`}
-                      className="block rounded-xl border border-sand/80 bg-ivory p-3 transition hover:border-gold"
-                    >
-                      <p className="text-sm font-bold text-maroon">{announcement.title[locale]}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-stone-700">
-                        {announcement.body[locale]}
-                      </p>
-                    </Link>
-                  ))}
+            {/* Right pane: vertical scrolling Announcements + Today's Panchangam */}
+            <div className="space-y-5">
+              <aside className="overflow-hidden rounded-2xl border border-sand bg-white shadow-sm">
+                <div className="flex items-center justify-between bg-maroon px-4 py-3 text-white">
+                  <span className="inline-flex items-center gap-2 text-sm font-bold">
+                    <Megaphone className="h-4 w-4 text-gold-soft" />
+                    {t.announcements}
+                  </span>
+                  <Link
+                    href={`/${locale}/announcements`}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-gold-soft hover:text-white"
+                  >
+                    {t.viewAll} <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
-              </div>
-            </aside>
+                <div className="h-64 overflow-hidden px-4 py-3">
+                  <div className="announcement-vertical-track gap-3">
+                    {[...announcements, ...announcements].map((announcement, idx) => (
+                      <Link
+                        key={`${announcement.title.en}-${idx}`}
+                        href={`/${locale}/announcements`}
+                        className="block rounded-xl border border-sand/80 bg-ivory p-3 transition hover:border-gold"
+                      >
+                        <p className="text-sm font-bold text-maroon">{announcement.title[locale]}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-stone-700">
+                          {announcement.body[locale]}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </aside>
+
+              <PanchangamCard data={panchangam} locale={locale} compact />
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* Today's Panchangam */}
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <PanchangamCard data={panchangam} locale={locale} />
       </section>
 
       {/* Festivals */}

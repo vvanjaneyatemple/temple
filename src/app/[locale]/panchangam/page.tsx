@@ -230,7 +230,7 @@ export default async function PanchangamPage({
             <Sun className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
             <p>
               {isTe
-                ? "దృక్ సిద్ధాంతం (లాహిరి అయనాంశ) ప్రకారం హైదరాబాద్ సూర్యోదయ సమయానికి గణించబడింది. దేవాలయ ప్రత్యేక పండుగలు మరియు వ్రతాల కోసం పూజారుల సూచనలను పాటించండి."
+                ? "దృక్ సిద్ధాంతం (లాహిరి అయనాంశ) ప్రకారం హైదరాబాద్ సూర్యోదయ సమయానికి గణించబడింది. దేవాలయ ప్రత్యేక పండుగలు మరియు వ్రతాల కోసం అర్చకుల సూచనలను పాటించండి."
                 : "Calculated for Hyderabad sunrise using Drik Siddhanta (Lahiri Ayanamsha). For temple-specific vratams and festival observances, please follow temple announcements."}
             </p>
           </div>
