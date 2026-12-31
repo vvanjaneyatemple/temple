@@ -94,11 +94,13 @@ export default async function HomePage({
                 <span className="block">
                   <span className="mr-2 text-gold-soft">✦</span>
                   मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम् ।
+                  <br />
                   वातात्मजं वानरयूथमुख्यं श्रीरामदूतं शरणं प्रपद्ये ॥
                   <span className="ml-2 text-gold-soft">✦</span>
                 </span>
                 <span className="mt-1 block text-xs font-normal italic text-amber-100/90 sm:text-sm">
                   Manojavam Marutatulyavegam Jitendriyam Buddhimatam Varishtham |
+                  <br />
                   Vatatmajam Vanarayuthamukhyam Sriramadutam Sharanam Prapadye ||
                 </span>
               </>
@@ -174,9 +176,18 @@ export default async function HomePage({
                     {t.viewAll} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
-                <div className="h-64 overflow-hidden px-4 py-3">
-                  <div className="announcement-vertical-track gap-3">
-                    {[...announcements, ...announcements].map((announcement, idx) => (
+                <div className={announcements.length >= 3 ? "h-64 overflow-hidden px-4 py-3" : "px-4 py-3"}>
+                  <div
+                    className={
+                      announcements.length >= 3
+                        ? "announcement-vertical-track gap-3"
+                        : "flex flex-col gap-3"
+                    }
+                  >
+                    {(announcements.length >= 3
+                      ? [...announcements, ...announcements]
+                      : announcements
+                    ).map((announcement, idx) => (
                       <Link
                         key={`${announcement.title.en}-${idx}`}
                         href={`/${locale}/announcements`}
