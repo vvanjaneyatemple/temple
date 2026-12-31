@@ -76,7 +76,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-center text-xs text-amber-100/70 sm:flex-row sm:px-6">
           <p>© {year} {TEMPLE.committee}. All rights reserved.</p>
-          <VisitCounter locale={locale} />
+          <div className="flex items-center gap-3">
+            <Link href={`/${locale}/usage`} className="font-medium text-gold-soft hover:text-white">
+              {locale === "te" ? "వినియోగ వివరాలు" : "Usage"}
+            </Link>
+            <VisitCounter locale={locale} />
+          </div>
         </div>
       </div>
     </footer>

@@ -4,6 +4,7 @@ import {
   BookOpen,
   CalendarDays,
   Clock,
+  Gauge,
   HeartHandshake,
   Images,
   LayoutDashboard,
@@ -76,6 +77,12 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
                 >
                   <BookOpen className="h-4 w-4" /> Temple History
+                </Link>
+                <Link
+                  href="/te/usage"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+                >
+                  <Gauge className="h-4 w-4" /> Usage Dashboard
                 </Link>
                 <Link
                   href="/admin/festivals"
