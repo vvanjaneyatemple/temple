@@ -43,12 +43,21 @@ export function PanchangamCard({
       </div>
 
       {todaySpecial ? (
-        <div className="flex items-center gap-1.5 border-b border-gold/30 bg-amber-50/80 px-4 py-2 text-xs font-semibold text-maroon">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 border-b border-gold/30 bg-amber-50/80 px-4 py-2 text-xs font-semibold text-maroon">
           <Sparkles className="h-3.5 w-3.5 shrink-0 text-gold" />
-          <span className="truncate">
+          <span className="min-w-0">
             {isTe ? "నేటి విశేషం: " : "Today's Special: "}
             {todaySpecial[locale]}
           </span>
+          {data.stotra ? (
+            <Link
+              href={`/${locale}/panchangam#stotra`}
+              className="inline-flex shrink-0 items-center gap-1 underline decoration-gold underline-offset-2 transition hover:text-maroon-dark"
+            >
+              {isTe ? "స్తోత్రం చదవండి" : "Read Stotra"}
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          ) : null}
         </div>
       ) : null}
 

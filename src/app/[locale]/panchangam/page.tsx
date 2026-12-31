@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  BookOpen,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
@@ -19,6 +20,7 @@ import {
   shiftDateString,
 } from "@/lib/panchangam";
 import { getPanchangamForDate } from "@/lib/queries/panchangam";
+import { getStotra } from "@/lib/stotras";
 import { PageContainer, PageHeader } from "@/components/page-shell";
 
 export const revalidate = 300;
@@ -43,6 +45,7 @@ export default async function PanchangamPage({
 
   const data = await getPanchangamForDate(selectedDate);
   const todaySpecial = data.festival ?? data.special;
+  const stotraInfo = data.stotra ? getStotra(data.stotra.id) : null;
 
   return (
     <>
@@ -135,12 +138,23 @@ export default async function PanchangamPage({
         </div>
 
         {todaySpecial ? (
-          <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gold/20 px-4 py-2 text-sm font-semibold text-gold-soft ring-1 ring-gold/40">
-            <Sparkles className="h-4 w-4 shrink-0" />
-            <span>
-              {isTe ? "నేటి విశేషం: " : "Today's Special: "}
-              {todaySpecial[locale]}
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="inline-flex items-center gap-2 rounded-xl bg-gold/20 px-4 py-2 text-sm font-semibold text-gold-soft ring-1 ring-gold/40">
+              <Sparkles className="h-4 w-4 shrink-0" />
+              <span>
+                {isTe ? "నేటి విశేషం: " : "Today's Special: "}
+                {todaySpecial[locale]}
+              </span>
             </span>
+            {data.stotra ? (
+              <a
+                href="#stotra"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gold px-4 py-2 text-sm font-semibold text-maroon-dark transition hover:bg-gold-soft"
+              >
+                <BookOpen className="h-4 w-4" />
+                {isTe ? "స్తోత్రం చదవండి" : "Read the Stotra"}
+              </a>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -244,6 +258,66 @@ export default async function PanchangamPage({
           </div>
         </section>
       </div>
+
+      {/* Today's Stotra Reading for the special observance */}
+      {data.stotra && stotraInfo ? (
+        <section
+          id="stotra"
+          className="mt-6 scroll-mt-36 overflow-hidden rounded-2xl border border-sand bg-white shadow-sm"
+        >
+          <div className="bg-gradient-to-r from-maroon to-maroon-dark px-6 py-4 text-white">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-soft">
+              <BookOpen className="h-4 w-4" />
+              {isTe ? "నేటి విశేషం కొరకు స్తోత్ర పాఠం" : "Stotra for Today's Special"}
+            </p>
+            <h3 className="mt-1 font-serif text-xl font-bold sm:text-2xl">
+              {stotraInfo.title[locale]}
+            </h3>
+            <p className="mt-0.5 text-sm text-white/85">
+              {isTe ? "రచన: " : "Composed by: "}
+              {stotraInfo.author[locale]}
+              {todaySpecial ? (
+                <>
+                  {" · "}
+                  {isTe ? "నేటి విశేషం: " : "Today's Special: "}
+                  {todaySpecial[locale]}
+                </>
+              ) : null}
+            </p>
+          </div>
+
+          <div className="bg-ivory/50 px-5 py-6 sm:px-8">
+            {stotraInfo.text ? (
+              <div className="mx-auto max-w-3xl space-y-5 text-center">
+                {stotraInfo.text
+                  .split(/\n\s*\n/)
+                  .map((verse) => verse.trim())
+                  .filter(Boolean)
+                  .map((verse, idx) => (
+                    <p
+                      key={idx}
+                      className="whitespace-pre-line font-serif text-base leading-loose text-stone-800 sm:text-lg"
+                    >
+                      {verse}
+                    </p>
+                  ))}
+              </div>
+            ) : (
+              <p className="mx-auto max-w-xl text-center text-sm leading-relaxed text-stone-600">
+                {isTe
+                  ? "ఈ స్తోత్రం యొక్క పూర్తి పాఠం త్వరలో జోడించబడుతుంది. దయచేసి దేవాలయ అర్చకులను సంప్రదించండి."
+                  : "The full text of this stotra will be added soon. Please contact the temple archakas."}
+              </p>
+            )}
+
+            <p className="mx-auto mt-6 max-w-xl rounded-xl bg-white px-4 py-2.5 text-center text-xs leading-relaxed text-stone-500 ring-1 ring-sand">
+              {isTe
+                ? "॥ స్తోత్రం IAST లిప్యంతరీకరణలో ఇవ్వబడింది — భక్తితో పఠించండి ॥"
+                : "॥ Stotra shown in IAST transliteration — please recite with devotion ॥"}
+            </p>
+          </div>
+        </section>
+      ) : null}
       </PageContainer>
     </>
   );

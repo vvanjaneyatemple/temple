@@ -1,7 +1,9 @@
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { createVideo, refreshLiveNow, setLiveOverride, setVideoStatus, softDeleteVideo } from "@/features/youtube/actions";
+import { createVideo, refreshLiveNow, setLiveOverride, setVideoStatus, softDeleteVideo, updateVideo } from "@/features/youtube/actions";
 import { TEMPLE } from "@/lib/sample-data";
+import { youtubeWatchUrl } from "@/lib/youtube";
+import { TranslateBar } from "@/components/admin/translate-bar";
 
 export default async function AdminVideosPage() {
   await requireAdmin();
@@ -123,33 +125,105 @@ export default async function AdminVideosPage() {
         ) : (
           <ul className="mt-4 divide-y divide-sand">
             {rows.map((row) => (
-              <li key={row.id} className="flex flex-wrap items-center justify-between gap-4 py-3.5">
-                <div className="min-w-0">
-                  <p className="font-semibold text-stone-900">
-                    {row.title_te || row.title_en || row.youtube_video_id}
-                    {row.is_featured ? (
-                      <span className="ml-2 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-maroon-dark">FEATURED</span>
+              <li key={row.id} className="py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex min-w-0 items-center gap-3">
+                    {row.thumbnail_url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={row.thumbnail_url}
+                        alt=""
+                        className="h-12 w-20 shrink-0 rounded-lg border border-sand object-cover"
+                      />
                     ) : null}
-                  </p>
-                  <p className="mt-0.5 truncate text-xs text-stone-500">
-                    {row.video_type} · {row.youtube_video_id} · {row.status}
-                  </p>
+                    <div className="min-w-0">
+                      <p className="font-semibold text-stone-900">
+                        {row.title_te || row.title_en || row.youtube_video_id}
+                        {row.is_featured ? (
+                          <span className="ml-2 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-maroon-dark">FEATURED</span>
+                        ) : null}
+                      </p>
+                      <p className="mt-0.5 truncate text-xs text-stone-500">
+                        {row.video_type} · {row.youtube_video_id} · {row.status}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <form action={setVideoStatus}>
+                      <input type="hidden" name="id" value={row.id} />
+                      <input type="hidden" name="status" value={row.status === "published" ? "draft" : "published"} />
+                      <button type="submit" className="rounded-full border border-maroon/30 px-3 py-1 text-xs font-semibold text-maroon hover:bg-sand">
+                        {row.status === "published" ? "Unpublish" : "Publish"}
+                      </button>
+                    </form>
+                    <form action={softDeleteVideo}>
+                      <input type="hidden" name="id" value={row.id} />
+                      <button type="submit" className="rounded-full border border-red-200 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50">
+                        Delete
+                      </button>
+                    </form>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <form action={setVideoStatus}>
+
+                <details className="mt-3 rounded-xl border border-sand/80 bg-ivory/60 px-4 py-2.5">
+                  <summary className="cursor-pointer text-xs font-semibold text-maroon">
+                    Edit Video
+                  </summary>
+                  <form action={updateVideo} className="mt-3 space-y-3">
                     <input type="hidden" name="id" value={row.id} />
-                    <input type="hidden" name="status" value={row.status === "published" ? "draft" : "published"} />
-                    <button type="submit" className="rounded-full border border-maroon/30 px-3 py-1 text-xs font-semibold text-maroon hover:bg-sand">
-                      {row.status === "published" ? "Unpublish" : "Publish"}
-                    </button>
+                    <TranslateBar pairs={[{ enName: "title_en", teName: "title_te" }]} />
+                    <div>
+                      <label className="block text-xs font-semibold text-stone-700">YouTube URL *</label>
+                      <input
+                        name="youtube_url"
+                        required
+                        defaultValue={youtubeWatchUrl(
+                          row.youtube_video_id,
+                          row.video_type === "playlist" ? "playlist" : "video",
+                        )}
+                        className="mt-1 w-full rounded-xl border border-sand bg-white px-3 py-1.5 text-sm text-stone-900"
+                      />
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-xs font-semibold text-stone-700">Title (Telugu)</label>
+                        <input
+                          name="title_te"
+                          defaultValue={row.title_te ?? ""}
+                          className="mt-1 w-full rounded-xl border border-sand bg-white px-3 py-1.5 text-sm text-stone-900"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-stone-700">Title (English)</label>
+                        <input
+                          name="title_en"
+                          defaultValue={row.title_en ?? ""}
+                          className="mt-1 w-full rounded-xl border border-sand bg-white px-3 py-1.5 text-sm text-stone-900"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <label className="inline-flex items-center gap-2 text-sm font-medium text-stone-700">
+                        <input type="checkbox" name="is_featured" defaultChecked={Boolean(row.is_featured)} className="h-4 w-4 accent-maroon" />
+                        Featured video
+                      </label>
+                      <div className="flex items-center gap-2">
+                        <select
+                          name="status"
+                          defaultValue={row.status}
+                          className="rounded-xl border border-sand bg-white px-3 py-1.5 text-sm text-stone-900"
+                        >
+                          <option value="published">Published</option>
+                          <option value="draft">Draft</option>
+                          <option value="archived">Archived</option>
+                        </select>
+                        <button type="submit" className="rounded-full bg-maroon px-5 py-1.5 text-sm font-semibold text-white transition hover:bg-maroon-dark">
+                          Save Changes
+                        </button>
+                      </div>
+                    </div>
                   </form>
-                  <form action={softDeleteVideo}>
-                    <input type="hidden" name="id" value={row.id} />
-                    <button type="submit" className="rounded-full border border-red-200 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50">
-                      Delete
-                    </button>
-                  </form>
-                </div>
+                </details>
               </li>
             ))}
           </ul>

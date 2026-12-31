@@ -1,5 +1,6 @@
 import * as Astronomy from "astronomy-engine";
 import type { Locale } from "@/lib/i18n";
+import { getStotra } from "@/lib/stotras";
 
 // Vaidehinagar, Vanasthalipuram, Hyderabad
 const HYDERABAD_LAT = 17.3347;
@@ -32,6 +33,11 @@ export interface PanchangamData {
   gulikaKalam: string;
   abhijitMuhurtham: string;
   special: BilingualLabel | null;
+  stotra: {
+    id: string;
+    title: BilingualLabel;
+    author: BilingualLabel;
+  } | null;
   festival: BilingualLabel | null;
   notes: BilingualLabel | null;
   hasOverride: boolean;
@@ -57,20 +63,59 @@ const AYANAM_NAMES: { uttarayanam: BilingualLabel; dakshinayanam: BilingualLabel
   dakshinayanam: { te: "దక్షిణాయణం", en: "Dakshinayanam" },
 };
 
-// Monthly Sanatana Dharma observances by 0-based Tithi index (0..14 Shukla, 15..29 Krishna)
-const SANATANA_SPECIAL_BY_TITHI: Partial<Record<number, BilingualLabel>> = {
-  3: { te: "వినాయక చతుర్థి", en: "Vinayaka Chaturthi" },
-  5: { te: "స్కంద షష్ఠి", en: "Skanda Shashthi" },
-  7: { te: "దుర్గాష్టమి", en: "Durgashtami" },
-  10: { te: "శుక్ల ఏకాదశి", en: "Shukla Ekadashi" },
-  12: { te: "ప్రదోషం", en: "Pradosham" },
-  14: { te: "పౌర్ణమి", en: "Pournami" },
-  18: { te: "సంకష్టహర చతుర్థి", en: "Sankashti Chaturthi" },
-  22: { te: "కాలాష్టమి", en: "Kalashtami" },
-  25: { te: "కృష్ణ ఏకాదశి", en: "Krishna Ekadashi" },
-  27: { te: "ప్రదోషం", en: "Pradosham" },
-  28: { te: "మాస శివరాత్రి", en: "Masa Shivaratri" },
-  29: { te: "అమావాస్య", en: "Amavasya" },
+// Monthly Sanatana Dharma observances by 0-based Tithi index (0..14 Shukla, 15..29 Krishna),
+// each linked to the stotra traditionally read on that day.
+const SANATANA_SPECIAL_BY_TITHI: Partial<
+  Record<number, { name: BilingualLabel; stotraId: string }>
+> = {
+  3: {
+    name: { te: "వినాయక చతుర్థి", en: "Vinayaka Chaturthi" },
+    stotraId: "ganesh-pancharatnam",
+  },
+  5: {
+    name: { te: "స్కంద షష్ఠి", en: "Skanda Shashthi" },
+    stotraId: "subrahmanya-bhujangam",
+  },
+  7: {
+    name: { te: "దుర్గాష్టమి", en: "Durgashtami" },
+    stotraId: "devi-aparadha-kshamapana",
+  },
+  10: {
+    name: { te: "శుక్ల ఏకాదశి", en: "Shukla Ekadashi" },
+    stotraId: "vishnu-sahasranamam",
+  },
+  12: {
+    name: { te: "ప్రదోషం", en: "Pradosham" },
+    stotraId: "linga-ashtakam",
+  },
+  14: {
+    name: { te: "పౌర్ణమి", en: "Pournami" },
+    stotraId: "kanaka-dhara-stotram",
+  },
+  18: {
+    name: { te: "సంకష్టహర చతుర్థి", en: "Sankashti Chaturthi" },
+    stotraId: "ganesh-pancharatnam",
+  },
+  22: {
+    name: { te: "కాలాష్టమి", en: "Kalashtami" },
+    stotraId: "kalabhairava-ashtakam",
+  },
+  25: {
+    name: { te: "కృష్ణ ఏకాదశి", en: "Krishna Ekadashi" },
+    stotraId: "vishnu-sahasranamam",
+  },
+  27: {
+    name: { te: "ప్రదోషం", en: "Pradosham" },
+    stotraId: "linga-ashtakam",
+  },
+  28: {
+    name: { te: "మాస శివరాత్రి", en: "Masa Shivaratri" },
+    stotraId: "linga-ashtakam",
+  },
+  29: {
+    name: { te: "అమావాస్య", en: "Amavasya" },
+    stotraId: "devi-aparadha-kshamapana",
+  },
 };
 
 // Solar ingress (Sankramanam) names indexed by entered sidereal Rashi (0=Mesha..11=Meena)
@@ -390,7 +435,12 @@ export function calculatePanchangam(dateStr?: string): PanchangamData {
   const startSign = Math.floor(sunAtDayStart / 30) % 12;
   const endSign = Math.floor(sunAtDayEnd / 30) % 12;
   const sankramanam = startSign !== endSign ? SANKRAMANAM_BY_SIGN[endSign] : null;
-  const tithiSpecial = SANATANA_SPECIAL_BY_TITHI[tithiIdx] ?? null;
+  const specialDef = SANATANA_SPECIAL_BY_TITHI[tithiIdx] ?? null;
+  const tithiSpecial = specialDef?.name ?? null;
+  const stotraInfo = specialDef ? getStotra(specialDef.stotraId) : null;
+  const stotra = stotraInfo
+    ? { id: stotraInfo.id, title: stotraInfo.title, author: stotraInfo.author }
+    : null;
 
   const specialParts = [sankramanam, tithiSpecial].filter(Boolean) as BilingualLabel[];
   const special: BilingualLabel | null =
@@ -448,6 +498,7 @@ export function calculatePanchangam(dateStr?: string): PanchangamData {
     gulikaKalam: makeSegmentRange(GULIKA_SEGMENT[weekday]),
     abhijitMuhurtham,
     special,
+    stotra,
     festival: null,
     notes: null,
     hasOverride: false,

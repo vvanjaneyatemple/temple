@@ -52,6 +52,51 @@ export async function createVideo(formData: FormData) {
   revalidateVideoPages();
 }
 
+export async function updateVideo(formData: FormData) {
+  const ctx = await requireAdmin();
+  const supabase = await createSupabaseServerClient();
+
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+
+  const urlInput = String(formData.get("youtube_url") ?? "").trim();
+  const parsed = parseYoutubeUrl(urlInput);
+  if (!parsed) {
+    throw new Error("Please paste a valid YouTube video or playlist link.");
+  }
+
+  const title_te = String(formData.get("title_te") ?? "").trim() || null;
+  const title_en = String(formData.get("title_en") ?? "").trim() || null;
+  const is_featured = formData.get("is_featured") === "on";
+  const statusRaw = String(formData.get("status") ?? "published");
+  const status = ["published", "draft", "archived"].includes(statusRaw) ? statusRaw : "draft";
+
+  const { error } = await supabase
+    .from("youtube_videos")
+    .update({
+      youtube_video_id: parsed.id,
+      title_te,
+      title_en,
+      video_type: parsed.type,
+      thumbnail_url: youtubeThumbnailUrl(parsed.id, parsed.type),
+      is_featured,
+      status,
+      updated_by: ctx.profile.id,
+    })
+    .eq("id", id)
+    .is("deleted_at", null);
+
+  if (error) {
+    throw new Error(
+      error.message.includes("duplicate")
+        ? "Another saved video already uses this YouTube link."
+        : error.message,
+    );
+  }
+
+  revalidateVideoPages();
+}
+
 export async function setVideoStatus(formData: FormData) {
   const ctx = await requireAdmin();
   const supabase = await createSupabaseServerClient();
