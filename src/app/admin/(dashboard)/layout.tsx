@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import {
+  BookOpen,
   CalendarDays,
   Clock,
   HeartHandshake,
@@ -11,6 +12,7 @@ import {
   PlayCircle,
   ScrollText,
   Sparkles,
+  Sun,
   Users,
 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth/require-admin";
@@ -61,8 +63,20 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
             >
               <Images className="h-4 w-4" /> Photo Gallery
             </Link>
+            <Link
+              href="/admin/panchangam"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+            >
+              <Sun className="h-4 w-4" /> Panchangam
+            </Link>
             {isSuper ? (
               <>
+                <Link
+                  href="/admin/history"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"
+                >
+                  <BookOpen className="h-4 w-4" /> Temple History
+                </Link>
                 <Link
                   href="/admin/festivals"
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-sand hover:text-maroon"

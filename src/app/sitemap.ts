@@ -9,6 +9,7 @@ const PAGES = [
   "about",
   "deities",
   "poojas",
+  "panchangam",
   "festivals",
   "gallery",
   "videos",

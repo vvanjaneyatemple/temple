@@ -10,16 +10,19 @@ import {
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { isLocale, ui, type Locale } from "@/lib/i18n";
-import { DEITIES, TEMPLE } from "@/lib/sample-data";
+import { TEMPLE } from "@/lib/sample-data";
 import {
   getPublicAnnouncements,
+  getPublicDeities,
   getPublicFestivals,
   getPublicLiveStatus,
   getPublicVideos,
 } from "@/lib/queries/public";
 import { DonationSection } from "@/components/donation-section";
+import { PanchangamCard } from "@/components/panchangam-card";
 import { YoutubeEmbed } from "@/components/youtube-embed";
 import { TimingsSection } from "@/components/timings-section";
+import { getPanchangamForDate } from "@/lib/queries/panchangam";
 
 export const revalidate = 300;
 
@@ -59,12 +62,17 @@ export default async function HomePage({
   if (!isLocale(rawLocale)) notFound();
   const locale: Locale = rawLocale;
   const t = ui[locale];
-  const [announcements, festivals, videos, live] = await Promise.all([
+  const [announcements, deities, festivals, videos, live, panchangam] = await Promise.all([
     getPublicAnnouncements(),
+    getPublicDeities(),
     getPublicFestivals(),
     getPublicVideos(),
     getPublicLiveStatus(),
+    getPanchangamForDate(),
   ]);
+  const mainDeity = deities.find((d) => d.isMain) ?? deities[0];
+  const heroImage = mainDeity?.image ?? "/images/hanuman.jpg";
+  const featuredDeities = deities.filter((d) => Boolean(d.image));
   const featuredVideo = videos.find((video) => video.isFeatured) ?? videos[0];
 
   return (
@@ -130,7 +138,7 @@ export default async function HomePage({
           <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl ring-2 ring-gold/50 shadow-lg">
             <div className="relative w-full" style={{ aspectRatio: "4 / 3" }}>
               <Image
-                src="/images/hanuman.jpg"
+                src={heroImage}
                 alt={TEMPLE.name[locale]}
                 fill
                 priority
@@ -186,6 +194,11 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* Today's Panchangam */}
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <PanchangamCard data={panchangam} locale={locale} />
+      </section>
+
       {/* Festivals */}
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <SectionHeading
@@ -216,7 +229,7 @@ export default async function HomePage({
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading title={t.featuredPhotos} href={`/${locale}/gallery`} linkLabel={t.viewAll} />
           <div className="grid gap-4 sm:grid-cols-2">
-            {DEITIES.map((deity) => (
+            {featuredDeities.map((deity) => (
               <Link
                 key={deity.slug}
                 href={`/${locale}/gallery`}
@@ -225,7 +238,7 @@ export default async function HomePage({
               >
                 <div className="relative aspect-[16/10]">
                   <Image
-                    src={deity.image}
+                    src={deity.image!}
                     alt={deity.name[locale]}
                     fill
                     sizes="360px"

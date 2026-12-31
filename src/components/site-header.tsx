@@ -11,6 +11,7 @@ const NAV_KEYS = [
   ["navAbout", "about"],
   ["navDeities", "deities"],
   ["navPoojas", "poojas"],
+  ["navPanchangam", "panchangam"],
   ["navFestivals", "festivals"],
   ["navGallery", "gallery"],
   ["navVideos", "videos"],

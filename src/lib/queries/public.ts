@@ -1,6 +1,8 @@
 import { createSupabasePublicClient } from "@/lib/supabase/public";
+import { galleryPublicUrl } from "@/lib/storage";
 import {
   ANNOUNCEMENTS,
+  DEITIES,
   DONATION,
   FESTIVALS,
   type Announcement,
@@ -170,5 +172,88 @@ export async function getPublicLiveStatus(): Promise<PublicLiveStatus> {
     };
   } catch {
     return fallback;
+  }
+}
+
+export interface PublicDeity {
+  slug: string;
+  name: LocalizedText;
+  description: LocalizedText;
+  image: string | null;
+  isMain: boolean;
+}
+
+export function resolveDeityImageUrl(imageKey: string | null | undefined): string | null {
+  if (!imageKey) return null;
+  const trimmed = imageKey.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("/") || trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  return galleryPublicUrl(trimmed);
+}
+
+export async function getPublicDeities(): Promise<PublicDeity[]> {
+  try {
+    const supabase = createSupabasePublicClient();
+    const { data, error } = await supabase
+      .from("deities")
+      .select("slug, name_te, name_en, description_te, description_en, image_key, is_main")
+      .eq("status", "published")
+      .is("deleted_at", null)
+      .order("is_main", { ascending: false })
+      .order("display_order", { ascending: true })
+      .order("created_at", { ascending: true });
+
+    if (error || !data || data.length === 0) return DEITIES;
+
+    return data.map((row) => ({
+      slug: row.slug,
+      name: {
+        te: row.name_te || row.name_en || "",
+        en: row.name_en || row.name_te || "",
+      },
+      description: {
+        te: row.description_te || row.description_en || "",
+        en: row.description_en || row.description_te || "",
+      },
+      image: resolveDeityImageUrl(row.image_key),
+      isMain: Boolean(row.is_main),
+    }));
+  } catch {
+    return DEITIES;
+  }
+}
+
+export interface PublicTempleHistory {
+  title: LocalizedText;
+  content: LocalizedText;
+}
+
+export async function getPublicTempleHistory(): Promise<PublicTempleHistory | null> {
+  try {
+    const supabase = createSupabasePublicClient();
+    const { data, error } = await supabase
+      .from("temple_pages")
+      .select("title_te, title_en, content_te, content_en")
+      .eq("page_slug", "history")
+      .eq("status", "published")
+      .is("deleted_at", null)
+      .maybeSingle();
+
+    if (error || !data || (!data.content_te && !data.content_en)) return null;
+
+    return {
+      title: {
+        te: data.title_te || data.title_en || "దేవాలయ చరిత్ర",
+        en: data.title_en || data.title_te || "Temple History",
+      },
+      content: {
+        te: data.content_te || data.content_en || "",
+        en: data.content_en || data.content_te || "",
+      },
+    };
+  } catch {
+    return null;
   }
 }
