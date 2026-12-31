@@ -35,12 +35,12 @@ create policy panchangam_overrides_public_read on public.panchangam_overrides
 
 create policy panchangam_overrides_admin_read on public.panchangam_overrides
   for select to authenticated
-  using (private.is_active_admin());
+  using (private.is_admin());
 
 create policy panchangam_overrides_admin_write on public.panchangam_overrides
   for all to authenticated
-  using (private.is_active_admin())
-  with check (private.is_active_admin());
+  using (private.is_admin())
+  with check (private.is_admin());
 
 drop trigger if exists trg_panchangam_overrides_audit on public.panchangam_overrides;
 create trigger trg_panchangam_overrides_audit
