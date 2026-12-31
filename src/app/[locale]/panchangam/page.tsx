@@ -287,9 +287,9 @@ export default async function PanchangamPage({
           </div>
 
           <div className="bg-ivory/50 px-5 py-6 sm:px-8">
-            {stotraInfo.text ? (
+            {stotraInfo.text?.[locale] ? (
               <div className="mx-auto max-w-3xl space-y-5 text-center">
-                {stotraInfo.text
+                {stotraInfo.text[locale]
                   .split(/\n\s*\n/)
                   .map((verse) => verse.trim())
                   .filter(Boolean)
@@ -312,7 +312,7 @@ export default async function PanchangamPage({
 
             <p className="mx-auto mt-6 max-w-xl rounded-xl bg-white px-4 py-2.5 text-center text-xs leading-relaxed text-stone-500 ring-1 ring-sand">
               {isTe
-                ? "॥ స్తోత్రం IAST లిప్యంతరీకరణలో ఇవ్వబడింది — భక్తితో పఠించండి ॥"
+                ? "॥ భక్తితో పఠించండి ॥"
                 : "॥ Stotra shown in IAST transliteration — please recite with devotion ॥"}
             </p>
           </div>
