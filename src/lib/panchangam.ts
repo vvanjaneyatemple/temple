@@ -151,7 +151,7 @@ const SANATANA_SPECIAL_BY_TITHI: Partial<
   },
   5: {
     name: { te: "స్కంద షష్ఠి", en: "Skanda Shashthi" },
-    stotraId: "subrahmanya-bhujangam",
+    stotraId: "subrahmanya-ashtakam",
   },
   7: {
     name: { te: "దుర్గాష్టమి", en: "Durgashtami" },
@@ -159,7 +159,7 @@ const SANATANA_SPECIAL_BY_TITHI: Partial<
   },
   10: {
     name: { te: "శుక్ల ఏకాదశి", en: "Shukla Ekadashi" },
-    stotraId: "vishnu-sahasranamam",
+    stotraId: "achyuta-ashtakam",
   },
   12: {
     name: { te: "ప్రదోషం", en: "Pradosham" },
@@ -167,7 +167,7 @@ const SANATANA_SPECIAL_BY_TITHI: Partial<
   },
   14: {
     name: { te: "పౌర్ణమి", en: "Pournami" },
-    stotraId: "kanaka-dhara-stotram",
+    stotraId: "mahalakshmi-ashtakam",
   },
   18: {
     name: { te: "సంకష్టహర చతుర్థి", en: "Sankashti Chaturthi" },
@@ -179,7 +179,7 @@ const SANATANA_SPECIAL_BY_TITHI: Partial<
   },
   25: {
     name: { te: "కృష్ణ ఏకాదశి", en: "Krishna Ekadashi" },
-    stotraId: "vishnu-sahasranamam",
+    stotraId: "achyuta-ashtakam",
   },
   27: {
     name: { te: "ప్రదోషం", en: "Pradosham" },

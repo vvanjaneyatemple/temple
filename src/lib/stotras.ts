@@ -271,207 +271,391 @@ na hi mātā samupekṣate sutam || 11 ||
 matsamaḥ pātakī nāsti pāpaghnī tvatsamā na hi |
 evaṃ jñātvā mahādevi yathāyogyaṃ tathā kuru || 12 ||`;
 
-const SUBRAHMANYA_BHUJANGAM_TE = `సదా బాలరూపాపి విఘ్నాద్రిహంత్రీ మహాదంతివక్త్రాపి పంచాస్యమాన్యా ।
-విధీంద్రాదిమృగ్యా గణేశాభిధా మే విధత్తాం శ్రియం కాపి కళ్యాణమూర్తిః ॥ 1 ॥
+const SUBRAHMANYA_ASHTAKAM_TE = `హే స్వామినాథ కరుణాకర దీనబంధో
+శ్రీపార్వతీశముఖపంకజపద్మబంధో ।
+శ్రీశాదిదేవగణపూజితపాదపద్మ
+వల్లీశనాథ మమ దేహి కరావలంబమ్ ॥ 1 ॥
+
+దేవాదిదేవనుత దేవగణాధినాథ
+దేవేంద్రవంద్య మృదుపంకజమంజుపాద ।
+దేవర్షినారదమునీంద్రసుగీతకీర్తే
+వల్లీశనాథ మమ దేహి కరావలంబమ్ ॥ 2 ॥
+
+నిత్యాన్నదాననిరతాఖిలలోకనాథ
+నిత్యాదిదేవనుత నిర్మలచిత్తరూప ।
+నిత్యోత్సవప్రద నిరంతరభక్తపోష
+వల్లీశనాథ మమ దేహి కరావలంబమ్ ॥ 3 ॥
+
+క్రౌంచాసురేంద్రపరిఖండన శక్తిశూల
+చాపాదిశస్త్రపరిమండితదివ్యపాణే ।
+శ్రీకుండలీశ ధృతతుండ శిఖీంద్రవాహ
+వల్లీశనాథ మమ దేహి కరావలంబమ్ ॥ 4 ॥
+
+దేవాదిదేవరథమండలమధ్యవేద్య
+దేవేంద్రపీఠనగరం దృఢచాపహస్తమ్ ।
+శూరం నిహత్య సురకోటిభిరీడ్యమాన
+వల్లీశనాథ మమ దేహి కరావలంబమ్ ॥ 5 ॥
+
+హీరాదిరత్నవరయుక్తకిరీటహార
+కేయూరకుండలలసత్కవచాభిరామ ।
+హే వీర తారకజయాఽమరబృందవంద్య
+వల్లీశనాథ మమ దేహి కరావలంబమ్ ॥ 6 ॥
+
+పంచాక్షరాదిమనుమంత్రితగాంగతోయైః
+పంచామృతైః ప్రముదితేంద్రముఖైర్మునీంద్రైః ।
+పట్టాభిషిక్త హరియుక్త పరాసనాథ
+వల్లీశనాథ మమ దేహి కరావలంబమ్ ॥ 7 ॥
 
-న జానామి శబ్దం న జానామి చార్థం న జానామి పద్యం న జానామి గద్యమ్ ।
-చిదేకా షడాస్యా హృది ద్యోతతే మే ముఖాన్నిఃసరంతే గిరశ్చాపి చిత్రమ్ ॥ 2 ॥
+శ్రీకార్తికేయ కరుణామృతపూర్ణదృష్ట్యా
+కామాదిరోగకలుషీకృతదుష్టచిత్తమ్ ।
+సిక్త్వా తు మామవ కళాధర కాంతికాంత్యా
+వల్లీశనాథ మమ దేహి కరావలంబమ్ ॥ 8 ॥
 
-మయూరాధిరూఢం మహావాక్యగూఢం మనోహారిదేహం మహచ్చిత్తగేహమ్ ।
-మహీదేవదేవం మహావేదభావం మహాదేవబాలం భజే లోకపాలమ్ ॥ 3 ॥
+సుబ్రహ్మణ్యాష్టకం పుణ్యం యే పఠంతి ద్విజోత్తమాః ।
+తే సర్వే ముక్తిమాయాంతి సుబ్రహ్మణ్యప్రసాదతః ॥ 9 ॥`;
 
-యదా సన్నిధానం గతా మానవా మే భవాంభోధిపారం గతాస్తే తదైవ ।
-ఇతి వ్యంజయన్ సింధుతీరే య ఆస్తే తమూడే పవిత్రం పరాశక్తిపుత్రమ్ ॥ 4 ॥
+const SUBRAHMANYA_ASHTAKAM_EN = `he svāminātha karuṇākara dīnabandho
+śrīpārvatīśamukhapaṅkajapadmabandho |
+śrīśādidevagaṇapūjitapādapadma
+vallīśanātha mama dehi karāvalambam || 1 ||
 
-యథాబ్ధేస్తరంగా లయం యాంతి తుంగాస్తథైవాపదః సన్నిధౌ సేవతాం మే ।
-ఇతీవోర్మిపంక్తీర్నృణాం దర్శయంతం సదా భావయే హృత్సరోజే గుహం తమ్ ॥ 5 ॥
+devādidevanuta devagaṇādhinātha
+devendravandya mṛdupaṅkajamañjupāda |
+devarṣināradamunīndrasugītakīrte
+vallīśanātha mama dehi karāvalambam || 2 ||
 
-గిరౌ మన్నివాసే నరా యేఽధిరూఢాస్తదా పర్వతే రాజతే తేఽధిరూఢాః ।
-ఇతీవ బ్రువన్ గంధశైలాధిరూఢః స దేవో ముదే మే సదా షణ్ముఖోఽస్తు ॥ 6 ॥
+nityānnadānaniratākhilalokanātha
+nityādidevanuta nirmalacittarūpa |
+nityotsavaprada nirantarabhaktapoṣa
+vallīśanātha mama dehi karāvalambam || 3 ||
 
-మహాంభోధితీరే మహాపాపచోరే మునీంద్రానుకూలే సుగంధాఖ్యశైలే ।
-గుహాయాం వసంతం స్వభాసా లసంతం జనార్తిం హరంతం శ్రయామో గుహం తమ్ ॥ 7 ॥
+krauñcāsurendraparikhaṇḍana śaktiśūla
+cāpādiśastraparimaṇḍitadivyapāṇe |
+śrīkuṇḍalīśa dhṛtatuṇḍa śikhīndravāha
+vallīśanātha mama dehi karāvalambam || 4 ||
 
-లసత్స్వర్ణగేహే నృణాం కామదోహే సుమస్తోమసంచ్ఛన్నమాణిక్యమంచే ।
-సముద్యత్సహస్రార్కతుల్యప్రకాశం సదా భావయే కార్తికేయం సురేశమ్ ॥ 8 ॥
+devādidevarathamaṇḍalamadhyavedya
+devendrapīṭhanagaraṃ dṛḍhacāpahastam |
+śūraṃ nihatya surakoṭibhirīḍyamāna
+vallīśanātha mama dehi karāvalambam || 5 ||
 
-రణద్ధంసకే మంజులేఽత్యంతశోణే మనోహారిలావణ్యపీయూషపూర్ణే ।
-మనఃషట్పదో మే భవక్లేశతప్తః సదా మోదతాం స్కంద తే పాదపద్మే ॥ 9 ॥
+hīrādiratnavarayuktakirīṭahāra
+keyūrakuṇḍalalasatkavacābhirāma |
+he vīra tārakajayā'maravṛndavandya
+vallīśanātha mama dehi karāvalambam || 6 ||
 
-సువర్ణాభదివ్యాంబరైర్భాసమానాం క్వణత్కింకిణీమేఖలాశోభమానామ్ ।
-లసద్ధేమపట్టేన విద్యోతమానాం కటిం భావయే స్కంద తే దీప్యమానామ్ ॥ 10 ॥
+pañcākṣarādimanumantritagāṅgatoyaiḥ
+pañcāmṛtaiḥ pramuditendramukhairmunīndraiḥ |
+paṭṭābhiṣikta hariyukta parāsanātha
+vallīśanātha mama dehi karāvalambam || 7 ||
 
-భుజంగాఖ్యవృత్తేన క్లృప్తం స్తవం యః పఠేద్భక్తియుక్తో గుహం సంప్రణమ్య ।
-స పుత్రాన్ కళత్రం ధనం దీర్ఘమాయుర్లభేత్స్కందసాయుజ్యమంతే నరః సః ॥`;
+śrīkārtikeya karuṇāmṛtapūrṇadṛṣṭyā
+kāmādirogakaluṣīkṛtaduṣṭacittam |
+siktvā tu māmava kalādhara kāntikāntyā
+vallīśanātha mama dehi karāvalambam || 8 ||
 
-const SUBRAHMANYA_BHUJANGAM_EN = `sadā bālarūpāpi vighnādrihantrī mahādantivaktrāpi pañcāsyamānyā |
-vidhīndrādimṛgyā gaṇeśābhidhā me vidhattāṃ śriyaṃ kāpi kalyāṇamūrtiḥ || 1 ||
+subrahmaṇyāṣṭakaṃ puṇyaṃ ye paṭhanti dvijottamāḥ |
+te sarve muktimāyānti subrahmaṇyaprasādataḥ || 9 ||`;
 
-na jānāmi śabdaṃ na jānāmi cārthaṃ na jānāmi padyaṃ na jānāmi gadyam |
-cidekā ṣaḍāsyā hṛdi dyotate me mukhānniḥsarante giraścāpi citram || 2 ||
+const MAHALAKSHMI_ASHTAKAM_TE = `నమస్తేఽస్తు మహామాయే శ్రీపీఠే సురపూజితే ।
+శంఖచక్రగదాహస్తే మహాలక్ష్మి నమోఽస్తు తే ॥ 1 ॥
 
-mayūrādhirūḍhaṃ mahāvākyagūḍhaṃ manohāridehaṃ mahaccittageham |
-mahīdevadevaṃ mahāvedabhāvaṃ mahādevabālaṃ bhaje lokapālam || 3 ||
+నమస్తే గరుడారూఢే కోలాసురభయంకరి ।
+సర్వపాపహరే దేవి మహాలక్ష్మి నమోఽస్తు తే ॥ 2 ॥
 
-yadā sannidhānaṃ gatā mānavā me bhavāmbhodhipāraṃ gatāste tadaiva |
-iti vyañjayan sindhutīre ya āste tamīḍe pavitraṃ parāśaktiputram || 4 ||
+సర్వజ్ఞే సర్వవరదే సర్వదుష్టభయంకరి ।
+సర్వదుఃఖహరే దేవి మహాలక్ష్మి నమోఽస్తు తే ॥ 3 ॥
 
-yathābdhestaraṅgā layaṃ yānti tuṅgāstathaivāpadaḥ sannidhau sevatāṃ me |
-itīvormipaṅktīrnṛṇāṃ darśayantaṃ sadā bhāvaye hṛtsaroje guhaṃ tam || 5 ||
+సిద్ధిబుద్ధిప్రదే దేవి భుక్తిముక్తిప్రదాయిని ।
+మంత్రమూర్తే సదా దేవి మహాలక్ష్మి నమోఽస్తు తే ॥ 4 ॥
 
-girau mannivāse narā ye'dhirūḍhāstadā parvate rājate te'dhirūḍhāḥ |
-itīva bruvan gandhaśailādhirūḍhaḥ sa devo mude me sadā ṣaṇmukho'stu || 6 ||
+ఆద్యంతరహితే దేవి ఆద్యశక్తి మహేశ్వరి ।
+యోగజే యోగసంభూతే మహాలక్ష్మి నమోఽస్తు తే ॥ 5 ॥
 
-mahāmbhodhitīre mahāpāpacore munīndrānukūle sugandhākhyaśaile |
-guhāyāṃ vasantaṃ svabhāsā lasantaṃ janārtiṃ harantaṃ śrayāmo guhaṃ tam || 7 ||
+స్థూలసూక్ష్మమహారౌద్రే మహాశక్తి మహోదరే ।
+మహాపాపహరే దేవి మహాలక్ష్మి నమోఽస్తు తే ॥ 6 ॥
 
-lasatsvarṇagehe nṛṇāṃ kāmadohe sumastomasañchannamāṇikyamañce |
-samudyatsahasrārkatulyaprakāśaṃ sadā bhāvaye kārtikeyaṃ sureśam || 8 ||
+పద్మాసనస్థితే దేవి పరబ్రహ్మస్వరూపిణి ।
+పరమేశి జగన్మాతర్మహాలక్ష్మి నమోఽస్తు తే ॥ 7 ॥
 
-raṇaddhaṃsake mañjule'tyantaśoṇe manohārilāvaṇyapīyūṣapūrṇe |
-manaḥṣaṭpado me bhavakleśataptaḥ sadā modatāṃ skanda te pādapadme || 9 ||
+శ్వేతాంబరధరే దేవి నానాలంకారభూషితే ।
+జగత్స్థితే జగన్మాతర్మహాలక్ష్మి నమోఽస్తు తే ॥ 8 ॥
 
-suvarṇābhadivyāmbarairbhāsamānāṃ kvaṇatkiṅkiṇīmekhalāśobhamānām |
-lasaddhemapaṭṭena vidyotamānāṃ kaṭiṃ bhāvaye skanda te dīpyamānām || 10 ||
+మహాలక్ష్మ్యష్టకం స్తోత్రం యః పఠేద్భక్తిమాన్నరః ।
+సర్వసిద్ధిమవాప్నోతి రాజ్యం ప్రాప్నోతి సర్వదా ॥ 9 ॥
 
-bhujaṅgākhyavṛttena klṛptaṃ stavaṃ yaḥ paṭhedbhaktiyukto guhaṃ sampraṇamya |
-sa putrān kalatraṃ dhanaṃ dīrghamāyurlabhetskandasāyujyamante naraḥ saḥ ||`;
+ఏకకాలే పఠేన్నిత్యం మహాపాపవినాశనమ్ ।
+ద్వికాలం యః పఠేన్నిత్యం ధనధాన్యసమన్వితః ॥ 10 ॥
 
-const KANAKADHARA_TE = `అంగం హరేః పులకభూషణమాశ్రయంతీ భృంగాంగనేవ ముకుళాభరణం తమాలమ్ ।
-అంగీకృతాఖిలవిభూతిరపాంగలీలా మాంగళ్యదాస్తు మమ మంగళదేవతాయాః ॥ 1 ॥
+త్రికాలం యః పఠేన్నిత్యం మహాశత్రువినాశనమ్ ।
+మహాలక్ష్మీర్భవేన్నిత్యం ప్రసన్నా వరదా శుభా ॥ 11 ॥`;
 
-ముగ్ధా ముహుర్విదధతీ వదనే మురారేః ప్రేమత్రపాప్రణిహితాని గతాగతాని ।
-మాలా దృశోర్మధుకరీవ మహోత్పలే యా సా మే శ్రియం దిశతు సాగరసంభవాయాః ॥ 2 ॥
+const MAHALAKSHMI_ASHTAKAM_EN = `namaste'stu mahāmāye śrīpīṭhe surapūjite |
+śaṅkhacakragadāhaste mahālakṣmi namo'stu te || 1 ||
 
-ఆమీలితాక్షమధిగమ్య ముదా ముకుందమానందకందమనిమేషమనంగతంత్రమ్ ।
-ఆకేకరస్థితకనీనికపక్ష్మనేత్రం భూత్యై భవేన్మమ భుజంగశయాంగనాయాః ॥ 3 ॥
+namaste garuḍārūḍhe kolāsurabhayaṅkari |
+sarvapāpahare devi mahālakṣmi namo'stu te || 2 ||
 
-బాహ్వంతరే మధుజితః శ్రితకౌస్తుభే యా హారావళీవ హరినీలమయీ విభాతి ।
-కామప్రదా భగవతోఽపి కటాక్షమాలా కళ్యాణమావహతు మే కమలాలయాయాః ॥ 4 ॥
+sarvajñe sarvavarade sarvaduṣṭabhayaṅkari |
+sarvaduḥkhahare devi mahālakṣmi namo'stu te || 3 ||
 
-కాలాంబుదాళిలలితోరసి కైటభారేర్ధారాధరే స్ఫురతి యా తటిదంగనేవ ।
-మాతుః సమస్తజగతాం మహనీయమూర్తిర్భద్రాణి మే దిశతు భార్గవనందనాయాః ॥ 5 ॥
+siddhibuddhiprade devi bhuktimuktipradāyini |
+mantramūrte sadā devi mahālakṣmi namo'stu te || 4 ||
 
-ప్రాప్తం పదం ప్రథమతః ఖలు యత్ప్రభావాన్మాంగళ్యభాజి మధుమాథిని మన్మథేన ।
-మయ్యాపతేత్తదిహ మంథరమీక్షణార్ధం మందాలసం చ మకరాలయకన్యకాయాః ॥ 6 ॥
+ādyantarahite devi ādyaśakti maheśvari |
+yogaje yogasambhūte mahālakṣmi namo'stu te || 5 ||
 
-విశ్వామరేంద్రపదవిభ్రమదానదక్షమానందహేతురధికం మురవిద్విషోఽపి ।
-ఈషన్నిషీదతు మయి క్షణమీక్షణార్ధమిందీవరోదరసహోదరమిందిరాయాః ॥ 7 ॥
+sthūlasūkṣmamahāraudre mahāśakti mahodare |
+mahāpāpahare devi mahālakṣmi namo'stu te || 6 ||
 
-దద్యాద్దయానుపవనో ద్రవిణాంబుధారామస్మిన్నకించనవిహంగశిశౌ విషణ్ణే ।
-దుష్కర్మఘర్మమపనీయ చిరాయ దూరం నారాయణప్రణయినీనయనాంబువాహః ॥ 8 ॥
+padmāsanasthite devi parabrahmasvarūpiṇi |
+parameśi jaganmātarmahālakṣmi namo'stu te || 7 ||
 
-నమోఽస్తు నాలీకనిభాననాయై నమోఽస్తు దుగ్ధోదధిజన్మభూమ్యై ।
-నమోఽస్తు సోమామృతసోదరాయై నమోఽస్తు నారాయణవల్లభాయై ॥ 9 ॥
+śvetāmbaradhare devi nānālaṅkārabhūṣite |
+jagatsthite jaganmātarmahālakṣmi namo'stu te || 8 ||
 
-సంపత్కరాణి సకలేంద్రియనందనాని సామ్రాజ్యదానవిభవాని సరోరుహాక్షి ।
-త్వద్వందనాని దురితోద్ధరణోద్యతాని మామేవ మాతరనిశం కలయంతు మాన్యే ॥ 10 ॥
+mahālakṣmyaṣṭakaṃ stotraṃ yaḥ paṭhedbhaktimānnaraḥ |
+sarvasiddhimavāpnoti rājyaṃ prāpnoti sarvadā || 9 ||
 
-కమలే కమలాక్షవల్లభే త్వం కరుణాపూరతరంగితైరపాంగైః ।
-అవలోకయ మామకించనానాం ప్రథమం పాత్రమకృత్రిమం దయాయాః ॥ 11 ॥
+ekakāle paṭhennityaṃ mahāpāpavināśanam |
+dvikālaṃ yaḥ paṭhennityaṃ dhanadhānyasamanvitaḥ || 10 ||
 
-స్తువంతి యే స్తుతిభిరమూభిరన్వహం త్రయీమయీం త్రిభువనమాతరం రమామ్ ।
-గుణాధికా గురుతరభాగ్యభాగినో భవంతి తే భువి బుధభావితాశయాః ॥ 12 ॥`;
+trikālaṃ yaḥ paṭhennityaṃ mahāśatruvināśanam |
+mahālakṣmīrbhavennityaṃ prasannā varadā śubhā || 11 ||`;
 
-const KANAKADHARA_EN = `aṅgaṃ hareḥ pulakabhūṣaṇamāśrayantī bhṛṅgāṅganeva mukulābharaṇaṃ tamālam |
-aṅgīkṛtākhilavibhūtirapāṅgalīlā māṅgalyadāstu mama maṅgaladevatāyāḥ || 1 ||
+const ACHYUTA_ASHTAKAM_TE = `అచ్యుతం కేశవం రామనారాయణం కృష్ణదామోదరం వాసుదేవం హరిమ్ ।
+శ్రీధరం మాధవం గోపికావల్లభం జానకీనాయకం రామచంద్రం భజే ॥ 1 ॥
 
-mugdhā muhurvidadhatī vadane murāreḥ prematrapāpraṇihitāni gatāgatāni |
-mālā dṛśormadhukarīva mahotpale yā sā me śriyaṃ diśatu sāgarasambhavāyāḥ || 2 ||
+అచ్యుతం కేశవం సత్యభామాధవం మాధవం శ్రీధరం రాధికారాధితమ్ ।
+ఇందిరామందిరం చేతసా సుందరం దేవకీనందనం నందజం సందధే ॥ 2 ॥
 
-āmīlitākṣamadhigamya mudā mukundamānandakandamanimeṣamanaṅgatantram |
-ākekarasthitakanīnikapakṣmanetraṃ bhūtyai bhavenmama bhujaṅgaśayāṅganāyāḥ || 3 ||
+విష్ణవే జిష్ణవే శంఖినే చక్రిణే రుక్మిణీరాగిణే జానకీజానయే ।
+వల్లవీవల్లభాయార్చితాయాత్మనే కంసవిధ్వంసినే వంశినే తే నమః ॥ 3 ॥
 
-bāhvantare madhujitaḥ śritakaustubhe yā hārāvalīva harinīlamayī vibhāti |
-kāmapradā bhagavato'pi kaṭākṣamālā kalyāṇamāvahatu me kamalālayāyāḥ || 4 ||
+కృష్ణ గోవింద హే రామ నారాయణ శ్రీపతే వాసుదేవాజిత శ్రీనిధే ।
+అచ్యుతానంత హే మాధవాధోక్షజ ద్వారకానాయక ద్రౌపదీరక్షక ॥ 4 ॥
 
-kālāmbudālilalitorasi kaiṭabhārerdhārādhare sphurati yā taṭidaṅganeva |
-mātuḥ samastajagatāṃ mahanīyamūrtirbhadrāṇi me diśatu bhārgavanandanāyāḥ || 5 ||
+రాక్షసక్షోభితః సీతయా శోభితో దండకారణ్యభూపుణ్యతాకారణః ।
+లక్ష్మణేనాన్వితో వానరైః సేవితోఽగస్త్యసంపూజితో రాఘవః పాతు మామ్ ॥ 5 ॥
 
-prāptaṃ padaṃ prathamataḥ khalu yatprabhāvānmāṅgalyabhāji madhumāthini manmathena |
-mayyāpatettadiha mantharamīkṣaṇārdhaṃ mandālasaṃ ca makarālayakanyakāyāḥ || 6 ||
+ధేనుకారిష్టకానిష్టకృద్ద్వేషిణాం కేశిహా కంసహృద్వంశికావాదకః ।
+పూతనాకోపకః సూరజాఖేలనో బాలగోపాలకః పాతు మాం సర్వదా ॥ 6 ॥
 
-viśvāmarendrapadavibhramadānadakṣamānandaheturadhikaṃ muravidviṣo'pi |
-īṣanniṣīdatu mayi kṣaṇamīkṣaṇārdhamindīvarodarasahodaramindirāyāḥ || 7 ||
+విద్యుదుద్యోతవత్ప్రస్ఫురద్వాససం ప్రావృడంభోదవత్ప్రోల్లసద్విగ్రహమ్ ।
+వన్యయా మాలయా శోభితోరఃస్థలం లోహితాంఘ్రిద్వయం వారిజాక్షం భజే ॥ 7 ॥
 
-dadyāddayānupavano draviṇāmbudhārāmasminnakiñcanavihaṅgaśiśau viṣaṇṇe |
-duṣkarmagharmamapanīya cirāya dūraṃ nārāyaṇapraṇayinīnayanāmbuvāhaḥ || 8 ||
+కుంచితైః కుంతలైర్భ్రాజమానాననం రత్నమౌళిం లసత్కుండలం గండయోః ।
+హారకేయూరకం కంకణప్రోజ్జ్వలం కింకిణీమంజులం శ్యామలం తం భజే ॥ 8 ॥
 
-namo'stu nālīkanibhānanāyai namo'stu dugdhodadhijanmabhūmyai |
-namo'stu somāmṛtasodarāyai namo'stu nārāyaṇavallabhāyai || 9 ||
+అచ్యుతస్యాష్టకం యః పఠేదిష్టదం ప్రేమతః ప్రత్యహం పూరుషః సస్పృహమ్ ।
+వృత్తతః సుందరం కర్తృవిశ్వంభరం తస్య వశ్యో హరిర్జాయతే సత్వరమ్ ॥ 9 ॥`;
 
-sampatkarāṇi sakalendriyanandanāni sāmrājyadānavibhavāni saroruhākṣi |
-tvadvandanāni duritoddharaṇodyatāni māmeva mātaranisaṃ kalayantu mānye || 10 ||
+const ACHYUTA_ASHTAKAM_EN = `acyutaṃ keśavaṃ rāmanārāyaṇaṃ kṛṣṇadāmodaraṃ vāsudevaṃ harim |
+śrīdharaṃ mādhavaṃ gopikāvallabhaṃ jānakīnāyakaṃ rāmacandraṃ bhaje || 1 ||
 
-kamale kamalākṣavallabhe tvaṃ karuṇāpūrataraṅgitairapāṅgaiḥ |
-avalokaya māmakiñcanānāṃ prathamaṃ pātramakṛtrimaṃ dayāyāḥ || 11 ||
+acyutaṃ keśavaṃ satyabhāmādhavaṃ mādhavaṃ śrīdharaṃ rādhikārādhitam |
+indirāmandiraṃ cetasā sundaraṃ devakīnandanaṃ nandajaṃ sandadhe || 2 ||
 
-stuvanti ye stutibhiramūbhiranvahaṃ trayīmayīṃ tribhuvanamātaraṃ ramām |
-guṇādhikā gurutarabhāgyabhāgino bhavanti te bhuvi budhabhāvitāśayāḥ || 12 ||`;
+viṣṇave jiṣṇave śaṅkhine cakriṇe rukmiṇīrāgiṇe jānakījānaye |
+vallavīvallabhāyārcitāyātmane kaṃsavidhvaṃsine vaṃśine te namaḥ || 3 ||
 
-const VISHNU_SAHASRANAMAM_TE = `శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ ।
-ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ॥ 1 ॥
+kṛṣṇa govinda he rāma nārāyaṇa śrīpate vāsudevājita śrīnidhe |
+acyutānanta he mādhavādhokṣaja dvārakānāyaka draupadīrakṣaka || 4 ||
 
-శాంతాకారం భుజగశయనం పద్మనాభం సురేశం
-విశ్వాధారం గగనసదృశం మేఘవర్ణం శుభాంగమ్ ।
-లక్ష్మీకాంతం కమలనయనం యోగిభిర్ధ్యానగమ్యం
-వందే విష్ణుం భవభయహరం సర్వలోకైకనాథమ్ ॥ 2 ॥
+rākṣasakṣobhitaḥ sītayā śobhito daṇḍakāraṇyabhūpuṇyatākāraṇaḥ |
+lakṣmaṇenānvito vānaraiḥ sevito'gastyasampūjito rāghavaḥ pātu mām || 5 ||
 
-మేఘశ్యామం పీతకౌశేయవాసం శ్రీవత్సాంకం కౌస్తుభోద్భాసితాంగమ్ ।
-పుణ్యోపేతం పుండరీకాయతాక్షం విష్ణుం వందే సర్వలోకైకనాథమ్ ॥ 3 ॥
+dhenukāriṣṭakāniṣṭakṛddveṣiṇāṃ keśihā kaṃsahṛdvaṃśikāvādakaḥ |
+pūtanākopakaḥ sūrajākhelano bālagopālakaḥ pātu māṃ sarvadā || 6 ||
 
-సశంఖచక్రం సకిరీటకుండలం సపీతవస్త్రం సరసీరుహేక్షణమ్ ।
-సహారవక్షఃస్థలశోభికౌస్తుభం నమామి విష్ణుం శిరసా చతుర్భుజమ్ ॥ 4 ॥
+vidyududyotavatprasphuradvāsasaṃ prāvṛḍambhodavatprollasadvigraham |
+vanyayā mālayā śobhitoraḥsthalaṃ lohitāṅghridvayaṃ vārijākṣaṃ bhaje || 7 ||
 
-విశ్వం విష్ణుర్వషట్కారో భూతభవ్యభవత్ప్రభుః ।
-భూతకృద్భూతభృద్భావో భూతాత్మా భూతభావనః ॥ 5 ॥
+kuñcitaiḥ kuntalairbhrājamānānanaṃ ratnamauliṃ lasatkuṇḍalaṃ gaṇḍayoḥ |
+hārakeyūrakaṃ kaṅkaṇaprojjvalaṃ kiṅkiṇīmañjulaṃ śyāmalaṃ taṃ bhaje || 8 ||
 
-పూతాత్మా పరమాత్మా చ ముక్తానాం పరమా గతిః ।
-అవ్యయః పురుషః సాక్షీ క్షేత్రజ్ఞోఽక్షర ఏవ చ ॥ 6 ॥
+acyutasyāṣṭakaṃ yaḥ paṭhediṣṭadaṃ premataḥ pratyahaṃ pūruṣaḥ saspṛham |
+vṛttataḥ sundaraṃ kartṛviśvambharaṃ tasya vaśyo harirjāyate satvaram || 9 ||`;
 
-యోగో యోగవిదాం నేతా ప్రధానపురుషేశ్వరః ।
-నారసింహవపుః శ్రీమాన్ కేశవః పురుషోత్తమః ॥ 7 ॥
+const SURYA_ASHTAKAM_TE = `ఆదిదేవ నమస్తుభ్యం ప్రసీద మమ భాస్కర ।
+దివాకర నమస్తుభ్యం ప్రభాకర నమోఽస్తు తే ॥ 1 ॥
 
-సర్వః శర్వః శివః స్థాణుర్భూతాదిర్నిధిరవ్యయః ।
-సంభవో భావనో భర్తా ప్రభవః ప్రభురీశ్వరః ॥ 8 ॥
+సప్తాశ్వరథమారూఢం ప్రచండం కశ్యపాత్మజమ్ ।
+శ్వేతపద్మధరం దేవం తం సూర్యం ప్రణమామ్యహమ్ ॥ 2 ॥
 
-శ్రీరామ రామ రామేతి రమే రామే మనోరమే ।
-సహస్రనామ తత్తుల్యం రామనామ వరాననే ॥ 9 ॥
+లోహితం రథమారూఢం సర్వలోకపితామహమ్ ।
+మహాపాపహరం దేవం తం సూర్యం ప్రణమామ్యహమ్ ॥ 3 ॥
 
-కాయేన వాచా మనసేంద్రియైర్వా బుద్ధ్యాత్మనా వా ప్రకృతేః స్వభావాత్ ।
-కరోమి యద్యత్సకలం పరస్మై నారాయణాయేతి సమర్పయామి ॥ 10 ॥`;
+త్రైగుణ్యం చ మహాశూరం బ్రహ్మవిష్ణుమహేశ్వరమ్ ।
+మహాపాపహరం దేవం తం సూర్యం ప్రణమామ్యహమ్ ॥ 4 ॥
 
-const VISHNU_SAHASRANAMAM_EN = `śuklāmbaradharaṃ viṣṇuṃ śaśivarṇaṃ caturbhujam |
-prasannavadanaṃ dhyāyet sarvavighnopaśāntaye || 1 ||
+బృంహితం తేజసాం పుంజం వాయుమాకాశమేవ చ ।
+ప్రభుం చ సర్వలోకానాం తం సూర్యం ప్రణమామ్యహమ్ ॥ 5 ॥
 
-śāntākāraṃ bhujagaśayanaṃ padmanābhaṃ sureśaṃ
-viśvādhāraṃ gaganasadṛśaṃ meghavarṇaṃ śubhāṅgam |
-lakṣmīkāntaṃ kamalanayanaṃ yogibhirdhyānagamyaṃ
-vande viṣṇuṃ bhavabhayaharaṃ sarvalokaikanātham || 2 ||
+బంధూకపుష్పసంకాశం హారకుండలభూషితమ్ ।
+ఏకచక్రధరం దేవం తం సూర్యం ప్రణమామ్యహమ్ ॥ 6 ॥
 
-meghaśyāmaṃ pītakauśeyavāsaṃ śrīvatsāṅkaṃ kaustubhodbhāsitāṅgam |
-puṇyopetaṃ puṇḍarīkāyatākṣaṃ viṣṇuṃ vande sarvalokaikanātham || 3 ||
+తం సూర్యం జగతాం నాథం జ్ఞానవిజ్ఞానమోక్షదమ్ ।
+మహాపాపహరం దేవం తం సూర్యం ప్రణమామ్యహమ్ ॥ 7 ॥
 
-saśaṅkhacakraṃ sakirīṭakuṇḍalaṃ sapītavastraṃ sarasīruhekṣaṇam |
-sahāravakṣaḥsthalaśobhikaustubhaṃ namāmi viṣṇuṃ śirasā caturbhujam || 4 ||
+సూర్యాష్టకం పఠేన్నిత్యం గ్రహపీడాప్రణాశనమ్ ।
+అపుత్రో లభతే పుత్రం దరిద్రో ధనవాన్ భవేత్ ॥ 8 ॥
 
-viśvaṃ viṣṇurvaṣaṭkāro bhūtabhavyabhavatprabhuḥ |
-bhūtakṛdbhūtabhṛdbhāvo bhūtātmā bhūtabhāvanaḥ || 5 ||
+ఆమిషం మధుపానం చ యః కరోతి రవేర్దినే ।
+సప్తజన్మ భవేద్రోగీ ప్రతిజన్మ దరిద్రతా ॥ 9 ॥`;
 
-pūtātmā paramātmā ca muktānāṃ paramā gatiḥ |
-avyayaḥ puruṣaḥ sākṣī kṣetrajño'kṣara eva ca || 6 ||
+const SURYA_ASHTAKAM_EN = `ādideva namastubhyaṃ prasīda mama bhāskara |
+divākara namastubhyaṃ prabhākara namo'stu te || 1 ||
 
-yogo yogavidāṃ netā pradhānapuruṣeśvaraḥ |
-nārasiṃhavapuḥ śrīmān keśavaḥ puruṣottamaḥ || 7 ||
+saptāśvarathamārūḍhaṃ pracaṇḍaṃ kaśyapātmajam |
+śvetapadmadharaṃ devaṃ taṃ sūryaṃ praṇamāmyaham || 2 ||
 
-sarvaḥ śarvaḥ śivaḥ sthāṇurbhūtādirnidhiravyayaḥ |
-sambhavo bhāvano bhartā prabhavaḥ prabhurīśvaraḥ || 8 ||
+lohitaṃ rathamārūḍhaṃ sarvalokapitāmaham |
+mahāpāpaharaṃ devaṃ taṃ sūryaṃ praṇamāmyaham || 3 ||
 
-śrīrāma rāma rāmeti rame rāme manorame |
-sahasranāma tattulyaṃ rāmanāma varānane || 9 ||
+traiguṇyaṃ ca mahāśūraṃ brahmaviṣṇumaheśvaram |
+mahāpāpaharaṃ devaṃ taṃ sūryaṃ praṇamāmyaham || 4 ||
 
-kāyena vācā manasendriyairvā buddhyātmanā vā prakṛteḥ svabhāvāt |
-karomi yadyatsakalaṃ parasmai nārāyaṇāyeti samarpayāmi || 10 ||`;
+bṛṃhitaṃ tejasāṃ puñjaṃ vāyumākāśameva ca |
+prabhuṃ ca sarvalokānāṃ taṃ sūryaṃ praṇamāmyaham || 5 ||
+
+bandhūkapuṣpasaṅkāśaṃ hārakuṇḍalabhūṣitam |
+ekacakradharaṃ devaṃ taṃ sūryaṃ praṇamāmyaham || 6 ||
+
+taṃ sūryaṃ jagatāṃ nāthaṃ jñānavijñānamokṣadam |
+mahāpāpaharaṃ devaṃ taṃ sūryaṃ praṇamāmyaham || 7 ||
+
+sūryāṣṭakaṃ paṭhennityaṃ grahapīḍāpraṇāśanam |
+aputro labhate putraṃ daridro dhanavān bhavet || 8 ||
+
+āmiṣaṃ madhupānaṃ ca yaḥ karoti raverdine |
+saptajanma bhavedrogī pratijanma daridratā || 9 ||`;
+
+const SHIVA_PANCHAKSHARA_TE = `నాగేంద్రహారాయ త్రిలోచనాయ భస్మాంగరాగాయ మహేశ్వరాయ ।
+నిత్యాయ శుద్ధాయ దిగంబరాయ తస్మై నకారాయ నమః శివాయ ॥ 1 ॥
+
+మందాకినీసలిలచందనచర్చితాయ నందీశ్వరప్రమథనాథమహేశ్వరాయ ।
+మందారపుష్పబహుపుష్పసుపూజితాయ తస్మై మకారాయ నమః శివాయ ॥ 2 ॥
+
+శివాయ గౌరీవదనాబ్జబృందసూర్యాయ దక్షాధ్వరనాశకాయ ।
+శ్రీనీలకంఠాయ వృషధ్వజాయ తస్మై శికారాయ నమః శివాయ ॥ 3 ॥
+
+వసిష్ఠకుంభోద్భవగౌతమార్యమునీంద్రదేవార్చితశేఖరాయ ।
+చంద్రార్కవైశ్వానరలోచనాయ తస్మై వకారాయ నమః శివాయ ॥ 4 ॥
+
+యజ్ఞస్వరూపాయ జటాధరాయ పినాకహస్తాయ సనాతనాయ ।
+దివ్యాయ దేవాయ దిగంబరాయ తస్మై యకారాయ నమః శివాయ ॥ 5 ॥
+
+పంచాక్షరమిదం పుణ్యం యః పఠేచ్ఛివసన్నిధౌ ।
+శివలోకమవాప్నోతి శివేన సహ మోదతే ॥ 6 ॥`;
+
+const SHIVA_PANCHAKSHARA_EN = `nāgendrahārāya trilocanāya bhasmāṅgarāgāya maheśvarāya |
+nityāya śuddhāya digambarāya tasmai nakārāya namaḥ śivāya || 1 ||
+
+mandākinīsalilacandanacarcitāya nandīśvarapramathanāthamaheśvarāya |
+mandārapuṣpabahupuṣpasupūjitāya tasmai makārāya namaḥ śivāya || 2 ||
+
+śivāya gaurīvadanābjabṛndasūryāya dakṣādhvaranāśakāya |
+śrīnīlakaṇṭhāya vṛṣadhvajāya tasmai śikārāya namaḥ śivāya || 3 ||
+
+vasiṣṭhakumbhodbhavagautamāryamunīndradevārcitaśekharāya |
+candrārkavaiśvānaralocanāya tasmai vakārāya namaḥ śivāya || 4 ||
+
+yajñasvarūpāya jaṭādharāya pinākahastāya sanātanāya |
+divyāya devāya digambarāya tasmai yakārāya namaḥ śivāya || 5 ||
+
+pañcākṣaramidaṃ puṇyaṃ yaḥ paṭhecchivasannidhau |
+śivalokamavāpnoti śivena saha modate || 6 ||`;
+
+const HANUMAN_PANCHARATNAM_TE = `వీతాఖిలవిషయేచ్ఛం జాతానందాశ్రుపులకమత్యచ్ఛమ్ ।
+సీతాపతిదూతాద్యం వాతాత్మజమద్య భావయే హృద్యమ్ ॥ 1 ॥
+
+తరుణారుణముఖకమలం కరుణారసపూరపూరితాపాంగమ్ ।
+సంజీవనమాశాసే మంజులమహిమానమంజనాభాగ్యమ్ ॥ 2 ॥
+
+శంబరవైరిశరాతిగమంబుజదళవిపులలోచనోదారమ్ ।
+కంబుగళమనిలదిష్టం బింబజ్వలితోష్ఠమేకమవలంబే ॥ 3 ॥
+
+దూరీకృతసీతార్తిః ప్రకటీకృతరామవైభవస్ఫూర్తిః ।
+దారితదశముఖకీర్తిః పురతో మమ భాతు హనుమతో మూర్తిః ॥ 4 ॥
+
+వానరనికరధ్యక్షం దానవకుల కుముదరవికరసదృశమ్ ।
+దీనజనావనదీక్షం పవనతపఃపాకపుంజమద్రాక్షమ్ ॥ 5 ॥
+
+ఏతత్పవనసుతస్య స్తోత్రం యః పఠతి పంచరత్నాఖ్యమ్ ।
+చిరమిహ నిఖిలాన్ భోగాన్ భుంక్త్వా శ్రీరామభక్తిభాగ్భవతి ॥ 6 ॥`;
+
+const HANUMAN_PANCHARATNAM_EN = `vītākhilaviṣayecchaṃ jātānandāśrupulakamatyaccham |
+sītāpatidūtādyaṃ vātātmajamadya bhāvaye hṛdyam || 1 ||
+
+taruṇāruṇamukhakamalaṃ karuṇārasapūrapūritāpāṅgam |
+sañjīvanamāśāse mañjulamahimānamañjanābhāgyam || 2 ||
+
+śambaravairiśarātigamambujadalavipulalocanodāram |
+kambugalamaniladiṣṭaṃ bimbajvalitoṣṭhamekamavalambe || 3 ||
+
+dūrīkṛtasītārtiḥ prakaṭīkṛtarāmavaibhavasphūrtiḥ |
+dāritadaśamukhakīrtiḥ purato mama bhātu hanumato mūrtiḥ || 4 ||
+
+vānaranikarādhyakṣaṃ dānavakulakumudaravikarasadṛśam |
+dīnajanāvanadīkṣaṃ pavanatapaḥpākapuñjamadrākṣam || 5 ||
+
+etatpavanasutasya stotraṃ yaḥ paṭhati pañcaratnākhyam |
+ciramiha nikhilān bhogān bhuṅktvā śrīrāmabhaktibhāgbhavati || 6 ||`;
+
+const GURU_ASHTAKAM_TE = `శరీరం సురూపం తథా వా కళత్రం యశశ్చారు చిత్రం ధనం మేరుతుల్యమ్ ।
+మనశ్చేన్న లగ్నం గురోరంఘ్రిపద్మే తతః కిం తతః కిం తతః కిం తతః కిమ్ ॥ 1 ॥
+
+కళత్రం ధనం పుత్రపౌత్రాది సర్వం గృహం బాంధవాః సర్వమేతద్ధి జాతమ్ ।
+మనశ్చేన్న లగ్నం గురోరంఘ్రిపద్మే తతః కిం తతః కిం తతః కిం తతః కిమ్ ॥ 2 ॥
+
+షడంగాదివేదో ముఖే శాస్త్రవిద్యా కవిత్వాది గద్యం సుపద్యం కరోతి ।
+మనశ్చేన్న లగ్నం గురోరంఘ్రిపద్మే తతః కిం తతః కిం తతః కిం తతః కిమ్ ॥ 3 ॥
+
+విదేశేషు మాన్యః స్వదేశేషు ధన్యః సదాచారవృత్తేషు మత్తో న చాన్యః ।
+మనశ్చేన్న లగ్నం గురోరంఘ్రిపద్మే తతః కిం తతః కిం తతః కిం తతః కిమ్ ॥ 4 ॥
+
+క్షమామండలే భూపభూపాలబృందైః సదా సేవితం యస్య పాదారవిందమ్ ।
+మనశ్చేన్న లగ్నం గురోరంఘ్రిపద్మే తతః కిం తతః కిం తతః కిం తతః కిమ్ ॥ 5 ॥
+
+యశో మే గతం దిక్షు దానప్రతాపాజ్జగద్వస్తు సర్వం కరే యత్ప్రసాదాత్ ।
+మనశ్చేన్న లగ్నం గురోరంఘ్రిపద్మే తతః కిం తతః కిం తతః కిం తతః కిమ్ ॥ 6 ॥
+
+న భోగే న యోగే న వా వాజిరాజౌ న కాంతాముఖే నైవ విత్తేషు చిత్తమ్ ।
+మనశ్చేన్న లగ్నం గురోరంఘ్రిపద్మే తతః కిం తతః కిం తతః కిం తతః కిమ్ ॥ 7 ॥
+
+అరణ్యే న వా స్వస్య గేహే న కార్యే న దేహే మనో వర్తతే మే త్వనర్ఘ్యే ।
+మనశ్చేన్న లగ్నం గురోరంఘ్రిపద్మే తతః కిం తతః కిం తతః కిం తతః కిమ్ ॥ 8 ॥
+
+గురోరష్టకం యః పఠేత్పుణ్యదేహీ యతిర్భూపతిర్బ్రహ్మచారీ చ గేహీ ।
+లభేద్వాంఛితార్థం పదం బ్రహ్మసంజ్ఞం గురోరుక్తవాక్యే మనో యస్య లగ్నమ్ ॥ 9 ॥`;
+
+const GURU_ASHTAKAM_EN = `śarīraṃ surūpaṃ tathā vā kalatraṃ yaśaścāru citraṃ dhanaṃ merutulyam |
+manaścenna lagnaṃ guroraṅghripadme tataḥ kiṃ tataḥ kiṃ tataḥ kiṃ tataḥ kim || 1 ||
+
+kalatraṃ dhanaṃ putrapautrādi sarvaṃ gṛhaṃ bāndhavāḥ sarvametaddhi jātam |
+manaścenna lagnaṃ guroraṅghripadme tataḥ kiṃ tataḥ kiṃ tataḥ kiṃ tataḥ kim || 2 ||
+
+ṣaḍaṅgādivedo mukhe śāstravidyā kavitvādi gadyaṃ supadyaṃ karoti |
+manaścenna lagnaṃ guroraṅghripadme tataḥ kiṃ tataḥ kiṃ tataḥ kiṃ tataḥ kim || 3 ||
+
+videśeṣu mānyaḥ svadeśeṣu dhanyaḥ sadācāravṛtteṣu matto na cānyaḥ |
+manaścenna lagnaṃ guroraṅghripadme tataḥ kiṃ tataḥ kiṃ tataḥ kiṃ tataḥ kim || 4 ||
+
+kṣamāmaṇḍale bhūpabhūpālabṛndaiḥ sadā sevitaṃ yasya pādāravindam |
+manaścenna lagnaṃ guroraṅghripadme tataḥ kiṃ tataḥ kiṃ tataḥ kiṃ tataḥ kim || 5 ||
+
+yaśo me gataṃ dikṣu dānapratāpājjagadvastu sarvaṃ kare yatprasādāt |
+manaścenna lagnaṃ guroraṅghripadme tataḥ kiṃ tataḥ kiṃ tataḥ kiṃ tataḥ kim || 6 ||
+
+na bhoge na yoge na vā vājirājau na kāntāmukhe naiva vitteṣu cittam |
+manaścenna lagnaṃ guroraṅghripadme tataḥ kiṃ tataḥ kiṃ tataḥ kiṃ tataḥ kim || 7 ||
+
+araṇye na vā svasya gehe na kārye na dehe mano vartate me tvanarghye |
+manaścenna lagnaṃ guroraṅghripadme tataḥ kiṃ tataḥ kiṃ tataḥ kiṃ tataḥ kim || 8 ||
+
+guroraṣṭakaṃ yaḥ paṭhetpuṇyadehī yatirbhūpatirbrahmacārī ca gehī |
+labhedvāñchitārthaṃ padaṃ brahmasaṃjñaṃ guroruktavākye mano yasya lagnam || 9 ||`;
 
 export const STOTRAS: Record<string, StotraInfo> = {
   "kalabhairava-ashtakam": {
@@ -492,11 +676,11 @@ export const STOTRAS: Record<string, StotraInfo> = {
     author: SHANKARA,
     text: { te: GANESH_PANCHARATNAM_TE, en: GANESH_PANCHARATNAM_EN },
   },
-  "subrahmanya-bhujangam": {
-    id: "subrahmanya-bhujangam",
-    title: { te: "శ్రీ సుబ్రహ్మణ్య భుజంగం", en: "Sri Subrahmanya Bhujangam" },
+  "subrahmanya-ashtakam": {
+    id: "subrahmanya-ashtakam",
+    title: { te: "శ్రీ సుబ్రహ్మణ్యాష్టకం (కరావలంబ స్తోత్రం)", en: "Sri Subrahmanyashtakam (Karavalamba Stotram)" },
     author: SHANKARA,
-    text: { te: SUBRAHMANYA_BHUJANGAM_TE, en: SUBRAHMANYA_BHUJANGAM_EN },
+    text: { te: SUBRAHMANYA_ASHTAKAM_TE, en: SUBRAHMANYA_ASHTAKAM_EN },
   },
   "devi-aparadha-kshamapana": {
     id: "devi-aparadha-kshamapana",
@@ -504,24 +688,64 @@ export const STOTRAS: Record<string, StotraInfo> = {
     author: SHANKARA,
     text: { te: DEVI_APARADHA_TE, en: DEVI_APARADHA_EN },
   },
-  "kanaka-dhara-stotram": {
-    id: "kanaka-dhara-stotram",
-    title: { te: "శ్రీ కనకధారా స్తోత్రం", en: "Sri Kanaka Dhara Stotram" },
+  "mahalakshmi-ashtakam": {
+    id: "mahalakshmi-ashtakam",
+    title: { te: "శ్రీ మహాలక్ష్మ్యష్టకం", en: "Sri Mahalakshmi Ashtakam" },
+    author: { te: "ఇంద్ర కృతం (పద్మ పురాణం)", en: "Indra Krutam (Padma Puranam)" },
+    text: { te: MAHALAKSHMI_ASHTAKAM_TE, en: MAHALAKSHMI_ASHTAKAM_EN },
+  },
+  "achyuta-ashtakam": {
+    id: "achyuta-ashtakam",
+    title: { te: "శ్రీ అచ్యుతాష్టకం", en: "Sri Achyutashtakam" },
     author: SHANKARA,
-    text: { te: KANAKADHARA_TE, en: KANAKADHARA_EN },
+    text: { te: ACHYUTA_ASHTAKAM_TE, en: ACHYUTA_ASHTAKAM_EN },
   },
-  "vishnu-sahasranamam": {
-    id: "vishnu-sahasranamam",
-    title: { te: "విష్ణు సహస్రనామం", en: "Vishnu Sahasranamam" },
-    author: {
-      te: "మహర్షి వేదవ్యాసులు (భాష్యం: ఆది శంకరాచార్యులు)",
-      en: "Maharshi Vedavyasa (Bhashya: Adi Shankaracharya)",
-    },
-    text: { te: VISHNU_SAHASRANAMAM_TE, en: VISHNU_SAHASRANAMAM_EN },
+  "surya-ashtakam": {
+    id: "surya-ashtakam",
+    title: { te: "శ్రీ సూర్యాష్టకం", en: "Sri Suryashtakam" },
+    author: { te: "సాంబ కృతం", en: "Samba Krutam" },
+    text: { te: SURYA_ASHTAKAM_TE, en: SURYA_ASHTAKAM_EN },
   },
+  "shiva-panchakshara": {
+    id: "shiva-panchakshara",
+    title: { te: "శ్రీ శివ పంచాక్షర స్తోత్రం", en: "Sri Shiva Panchakshara Stotram" },
+    author: SHANKARA,
+    text: { te: SHIVA_PANCHAKSHARA_TE, en: SHIVA_PANCHAKSHARA_EN },
+  },
+  "hanuman-pancharatnam": {
+    id: "hanuman-pancharatnam",
+    title: { te: "శ్రీ హనుమత్ పంచరత్నం", en: "Sri Hanumat Pancharatnam" },
+    author: SHANKARA,
+    text: { te: HANUMAN_PANCHARATNAM_TE, en: HANUMAN_PANCHARATNAM_EN },
+  },
+  "guru-ashtakam": {
+    id: "guru-ashtakam",
+    title: { te: "శ్రీ గురు అష్టకం", en: "Sri Guru Ashtakam" },
+    author: SHANKARA,
+    text: { te: GURU_ASHTAKAM_TE, en: GURU_ASHTAKAM_EN },
+  },
+};
+
+/**
+ * Day-of-week (0 = Sunday .. 6 = Saturday) stotra recommendations.
+ * Multiple stotras per weekday are supported; every stotram is 100% complete.
+ */
+export const WEEKDAY_STOTRA_IDS: Record<number, string[]> = {
+  0: ["surya-ashtakam"], // Sunday — Surya
+  1: ["shiva-panchakshara", "linga-ashtakam"], // Monday — Shiva
+  2: ["hanuman-pancharatnam", "subrahmanya-ashtakam"], // Tuesday — Hanuman & Subrahmanya
+  3: ["ganesh-pancharatnam"], // Wednesday — Ganapathi
+  4: ["guru-ashtakam"], // Thursday — Guru / Dakshinamurthy
+  5: ["mahalakshmi-ashtakam", "devi-aparadha-kshamapana"], // Friday — Devi / Lakshmi
+  6: ["hanuman-pancharatnam", "achyuta-ashtakam"], // Saturday — Hanuman & Vishnu
 };
 
 export function getStotra(id: string | null | undefined): StotraInfo | null {
   if (!id) return null;
   return STOTRAS[id] ?? null;
+}
+
+export function getWeekdayStotras(weekday: number): StotraInfo[] {
+  const ids = WEEKDAY_STOTRA_IDS[weekday] ?? [];
+  return ids.map((id) => STOTRAS[id]).filter((s): s is StotraInfo => Boolean(s));
 }
