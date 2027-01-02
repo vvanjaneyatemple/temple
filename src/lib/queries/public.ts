@@ -218,6 +218,14 @@ export function resolveDeityImageUrl(imageKey: string | null | undefined): strin
 }
 
 export async function getPublicDeities(): Promise<PublicDeity[]> {
+  const builtin: PublicDeity[] = DEITIES.map((deity) => ({
+    slug: deity.slug,
+    name: deity.name,
+    description: deity.description,
+    image: deity.image || null,
+    isMain: deity.isMain,
+  }));
+
   try {
     const supabase = createSupabasePublicClient();
     const { data, error } = await supabase
@@ -229,9 +237,9 @@ export async function getPublicDeities(): Promise<PublicDeity[]> {
       .order("display_order", { ascending: true })
       .order("created_at", { ascending: true });
 
-    if (error || !data || data.length === 0) return DEITIES;
+    if (error || !data || data.length === 0) return builtin;
 
-    return data.map((row) => ({
+    const fromDb: PublicDeity[] = data.map((row) => ({
       slug: row.slug,
       name: {
         te: row.name_te || row.name_en || "",
@@ -244,8 +252,15 @@ export async function getPublicDeities(): Promise<PublicDeity[]> {
       image: resolveDeityImageUrl(row.image_key),
       isMain: Boolean(row.is_main),
     }));
+
+    // Database rows override built-ins by slug; built-ins not yet saved
+    // to the database stay visible so editing one deity never hides another.
+    const dbSlugs = new Set(fromDb.map((deity) => deity.slug));
+    const merged = [...fromDb, ...builtin.filter((deity) => !dbSlugs.has(deity.slug))];
+    merged.sort((a, b) => Number(b.isMain) - Number(a.isMain));
+    return merged;
   } catch {
-    return DEITIES;
+    return builtin;
   }
 }
 
