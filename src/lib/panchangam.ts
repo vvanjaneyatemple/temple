@@ -21,6 +21,7 @@ export interface PanchangamData {
   sanskritVaara: BilingualLabel;
   ayanam: BilingualLabel;
   masa: BilingualLabel;
+  rutu: BilingualLabel;
   paksha: BilingualLabel;
   tithi: BilingualLabel;
   tithiEndTime: string | null;
@@ -323,6 +324,24 @@ const MASA_BY_SUN_SIGN: BilingualLabel[] = [
   { te: "చైత్ర మాసం", en: "Chaitra Masa" },
 ];
 
+// Rutu (season) indexed by Amanta Masa index in MASA_BY_SUN_SIGN order:
+// 0 Vaishakha, 1 Jyeshtha, 2 Ashadha, 3 Shravana, 4 Bhadrapada, 5 Ashwayuja,
+// 6 Kartika, 7 Margashira, 8 Pushya, 9 Magha, 10 Phalguna, 11 Chaitra.
+const RUTU_BY_MASA_IDX: BilingualLabel[] = [
+  { te: "వసంత ఋతువు", en: "Vasanta Rutu" },
+  { te: "గ్రీష్మ ఋతువు", en: "Grishma Rutu" },
+  { te: "గ్రీష్మ ఋతువు", en: "Grishma Rutu" },
+  { te: "వర్ష ఋతువు", en: "Varsha Rutu" },
+  { te: "వర్ష ఋతువు", en: "Varsha Rutu" },
+  { te: "శరద్ ఋతువు", en: "Sharad Rutu" },
+  { te: "శరద్ ఋతువు", en: "Sharad Rutu" },
+  { te: "హేమంత ఋతువు", en: "Hemanta Rutu" },
+  { te: "హేమంత ఋతువు", en: "Hemanta Rutu" },
+  { te: "శిశిర ఋతువు", en: "Shishira Rutu" },
+  { te: "శిశిర ఋతువు", en: "Shishira Rutu" },
+  { te: "వసంత ఋతువు", en: "Vasanta Rutu" },
+];
+
 // 1-based eighth-of-day indices (Sun..Sat) for Rahu, Yamagandam, Gulika
 const RAHU_SEGMENT = [8, 2, 7, 5, 6, 4, 3];
 const YAMA_SEGMENT = [5, 4, 3, 2, 1, 7, 6];
@@ -532,10 +551,11 @@ export function calculatePanchangam(dateStr?: string): PanchangamData {
   const { sun: sunAtNewMoon } = getSiderealLongitudes(prevNewMoonApprox);
   const masaIdx = Math.floor(sunAtNewMoon / 30) % 12;
   const masa = MASA_BY_SUN_SIGN[masaIdx];
+  const rutu = RUTU_BY_MASA_IDX[masaIdx];
 
   // Telugu Samvatsaram changes on Ugadi (start of Chaitra Masa, masaIdx === 11).
-  // During Jan–Apr while still in Pushya/Magha/Phalguna (masaIdx 8..10), it is the previous Ugadi's year.
-  const ugadiYear = month <= 4 && masaIdx >= 8 && masaIdx <= 10 ? year - 1 : year;
+  // During Jan–Apr while still in Margashira–Phalguna (masaIdx 7..10), it is the previous Ugadi's year.
+  const ugadiYear = month <= 4 && masaIdx >= 6 && masaIdx <= 10 ? year - 1 : year;
   const samvatsaramBase = SAMVATSARAM_NAMES[((ugadiYear - 1987) % 60 + 60) % 60];
   const samvatsaram: BilingualLabel = {
     te: `శ్రీ ${samvatsaramBase.te} నామ సంవత్సరం`,
@@ -571,6 +591,7 @@ export function calculatePanchangam(dateStr?: string): PanchangamData {
     sanskritVaara: SANSKRIT_VAARA_NAMES[weekday],
     ayanam,
     masa,
+    rutu,
     paksha,
     tithi: getTithiLabel(tithiIdx),
     tithiEndTime: tithiEnd ? formatIstTime(tithiEnd) : null,

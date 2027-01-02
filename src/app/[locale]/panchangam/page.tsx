@@ -111,7 +111,8 @@ export default async function PanchangamPage({
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-soft">
               <CalendarDays className="h-4 w-4" />
-              {data.samvatsaram[locale]} · {data.ayanam[locale]} · {data.masa[locale]} ·{" "}
+              {data.samvatsaram[locale]} · {data.ayanam[locale]} · {data.rutu[locale]} ·{" "}
+              {data.masa[locale]} ·{" "}
               {data.paksha[locale]}
             </p>
             <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
@@ -200,6 +201,10 @@ export default async function PanchangamPage({
             <div className="flex justify-between gap-4 py-3">
               <dt className="font-medium text-stone-600">{isTe ? "మాసం" : "Masa"}</dt>
               <dd className="text-right font-semibold text-stone-900">{data.masa[locale]}</dd>
+            </div>
+            <div className="flex justify-between gap-4 py-3">
+              <dt className="font-medium text-stone-600">{isTe ? "ఋతువు" : "Rutu"}</dt>
+              <dd className="text-right font-semibold text-stone-900">{data.rutu[locale]}</dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
               <dt className="font-medium text-stone-600">{isTe ? "పక్షం" : "Paksha"}</dt>
